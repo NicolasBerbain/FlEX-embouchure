@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<!--
+Les contours de la clé de sol, du dièse et du bémol de cette page proviennent de la police Bravura.
+
+Copyright © 2020, Steinberg Media Technologies GmbH (http://www.steinberg.net/), with Reserved Font Name "Bravura".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+–
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting, or substituting – in part or in whole – any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Explorateur interactif de l’embouchure de la flûte : arrière de la langue, lèvres, voyelles, notes, nuances et visualisations pédagogiques.">
+<meta name="theme-color" content="#f4f2ec">
+<title>Embouchure Lab – FlEX – Explorateur d’embouchure pour flûte</title>
+<style>
+:root{--bg-page:#f4f2ec;--bg-neutral:#e6e2d6;--text-primary:#2a251c;--text-secondary:#6b6455;--radius:8px;color-scheme:light dark}
+@media (prefers-color-scheme: dark){:root{--bg-page:#1d1b17;--bg-neutral:#2b2822;--text-primary:#ece6d6;--text-secondary:#a79f8b}}
+html,body{margin:0;min-height:100%;background:var(--bg-page);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,input{font:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #2a6fdb;outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{padding:6px;box-sizing:border-box}
+svg text{font-size:14px}
+svg text.ts{font-size:12px}
+svg text.th{font-weight:500}
+svg text.L{fill:#294657;stroke:#F7FAFC;stroke-width:1px;paint-order:stroke;font-family:system-ui,-apple-system,sans-serif}
+.hit{fill:transparent;cursor:grab;touch-action:none;outline:none}
+.hit:focus-visible{stroke:#2a6fdb;stroke-width:2}
+.vl{cursor:pointer}
+#fp{display:block;max-width:100%;user-select:none;-webkit-user-select:none}
+#app{width:100%;max-width:1500px;margin-inline:auto}
+#rcol{overflow-wrap:anywhere}
+.bar button,.regbtns button,.regrow button{min-height:36px}
+.hit{touch-action:none}
+#st,#av-txt{overflow-wrap:anywhere}
+
+#lesson{margin-top:12px}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-secondary);font-weight:700}
+.lesson-track{height:6px;border-radius:8px;background:var(--bg-neutral);overflow:hidden;margin:7px 0 12px}
+#lesson-fill{height:100%;width:16.666%;background:var(--brand);transition:width .2s}
+#lesson-title{font-size:16px;margin:10px 0 7px;color:var(--brand)}
+#lesson-text{font-size:14px;line-height:1.55}
+.lesson-tip{font-size:13px;line-height:1.45;padding:10px 12px;border-left:3px solid #b18b52;background:var(--bg-neutral);border-radius:5px;margin:12px 0}
+.lesson-actions,.lesson-nav{display:flex;gap:8px;margin-top:12px}
+.lesson-actions button,.lesson-nav button{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg-neutral);color:var(--text-primary);font:inherit;font-size:13px;cursor:pointer}
+.lesson-actions button{background:var(--brand);color:#fff;border-color:var(--brand)}
+.lesson-nav{justify-content:space-between}
+.lesson-nav button:disabled{opacity:.4;cursor:default}
+.lesson-note{font-size:11px!important;color:var(--text-secondary);margin-top:10px!important}
+.lesson-separator{border-top:1px solid var(--line);margin:16px 0 10px}
+#help-reference summary{font-size:13px;font-weight:700;color:var(--brand);cursor:pointer;padding:5px 0}
+@media(max-width:520px){main{padding:6px 4px}#app{gap:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{gap:5px}.bar button{flex:1 1 auto;min-height:40px}.more{flex:1 1 100%}.more summary{min-height:36px;display:flex;align-items:center}#advgrid{grid-template-columns:1fr}#advR .cards{grid-template-columns:repeat(2,minmax(0,1fr))}#helpbox,#regbox,#pdfbox,#bkbox{padding-bottom:max(22px,env(safe-area-inset-bottom))}}
+@media(min-width:900px){main{padding:12px}#app.land{align-items:flex-start}#rcol{max-width:900px}}
+.ctl{position:absolute;top:84.7%;height:6.75%;box-sizing:border-box;margin:0;padding:0 6px;background:#1E1A14;color:#E8CF8A;border:1px solid #6b5220;border-radius:4px;font:16px Georgia,serif}
+.ctl:focus-visible{outline:2px solid #E8CF8A;outline-offset:1px}
+button.ctl{cursor:pointer}
+#air text,#mouth text{fill:var(--text-primary)}
+@keyframes flow{to{stroke-dashoffset:-14}}
+#flow line,.mfl{animation:flow 1s linear infinite}
+@media (prefers-reduced-motion:reduce){#flow line,.mfl{animation:none}}
+#app{display:flex;flex-direction:column;gap:6px;box-sizing:border-box}
+#app.land{flex-direction:row;align-items:flex-start}
+#pcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:none}
+#wrap{flex:none}
+#fp{width:100%;height:100%}
+#rcol{min-width:0;flex:1}
+#advgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start;margin-top:6px}
+#advL svg,#advR svg{width:100%;height:auto}
+#advR .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#av-txt{font-size:11px;line-height:1.3}
+body.advon #cards1,body.advon #note,body.advon #st{display:none}
+.more summary{list-style:none;font:inherit;font-size:13px;padding:6px 10px;border-radius:var(--radius);border:1px solid var(--text-secondary);background:var(--bg-neutral);color:var(--text-primary);cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more[open]{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+#help{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+#help[hidden]{display:none}
+#helpbox{background:var(--bg-page);color:var(--text-primary);width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:14px 14px 0 0;padding:14px 16px 22px;box-sizing:border-box}
+#helphead{display:flex;justify-content:space-between;align-items:center}
+#helpbox h2{font-size:17px;margin:0}
+#helpbox h3{font-size:14px;margin:14px 0 4px}
+#helpbox p,#helpbox li{font-size:13px;line-height:1.45;margin:4px 0}
+#helpbox ul{padding-left:18px;margin:4px 0}
+#help-sources{margin-top:8px;padding:10px 11px;background:var(--bg-neutral);border:1px solid var(--line);border-radius:9px}
+#help-sources h3{margin-top:0}
+#help-sources p{margin:5px 0}
+#helpbox .help-bibliography{padding-left:20px;margin:7px 0}
+#helpbox .help-bibliography li{padding-left:2px;margin:5px 0}
+.lesson-separator{height:1px;background:var(--line);margin:12px 0}
+
+#hclose{font:inherit;font-size:16px;border:1px solid var(--text-secondary);background:var(--bg-neutral);color:var(--text-primary);border-radius:var(--radius);padding:4px 10px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#pdfdlg,#bkdlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:60}
+#pdfdlg[hidden],#bkdlg[hidden]{display:none}
+#pdfbox,#bkbox{background:var(--bg-page);color:var(--text-primary);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:14px 14px 0 0;padding:14px 16px 22px;box-sizing:border-box}
+#pdfhead,#bkhead{display:flex;justify-content:space-between;align-items:center}
+#pdfbox h2,#bkbox h2{font-size:17px;margin:0}
+#pdfbox p,#bkbox p{font-size:13px;line-height:1.45;margin:8px 0}
+.btnlink,#pclose,#bkclose{font:inherit;font-size:14px;display:inline-block;padding:8px 12px;margin:4px 6px 4px 0;border-radius:var(--radius);border:1px solid var(--text-secondary);background:var(--bg-neutral);color:var(--text-primary);cursor:pointer;text-decoration:none}
+.btnlink[hidden]{display:none}
+.bar button.on{background:var(--text-primary);color:var(--bg-page)}
+.bar button{font:inherit;font-size:13px;padding:6px 10px;border-radius:var(--radius);border:1px solid var(--text-secondary);background:var(--bg-neutral);color:var(--text-primary);cursor:pointer}
+.stl{margin:4px 0 0;font-size:12px;color:var(--text-secondary)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.cards div{background:var(--bg-neutral);border-radius:var(--radius);padding:5px 7px}
+.cards span{display:block;font-size:10px;color:var(--text-secondary)}
+.cards b{font-size:13px;font-weight:500;color:var(--text-primary)}
+#reg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+#reg[hidden]{display:none}
+#regbox{background:var(--bg-page);color:var(--text-primary);width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:14px 14px 0 0;padding:14px 16px 22px;box-sizing:border-box}
+#reghead{display:flex;justify-content:space-between;align-items:center}
+#regbox h2{font-size:17px;margin:0}
+#regbox h3{font-size:14px;margin:14px 0 4px}
+#regbox p,#regbox li{font-size:13px;line-height:1.45;margin:4px 0}
+#regbox ul{padding-left:18px;margin:4px 0}
+#rclose{font:inherit;font-size:16px;border:1px solid var(--text-secondary);background:var(--bg-neutral);color:var(--text-primary);border-radius:var(--radius);padding:4px 10px;cursor:pointer}
+.regrow{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.regrow b{min-width:88px;font-size:13px}
+.regrow span{font-size:13px}
+#regbox select,.regrow button,.regbtns button{font:inherit;font-size:14px;padding:6px 9px;border-radius:var(--radius);border:1px solid var(--text-secondary);background:var(--bg-neutral);color:var(--text-primary);cursor:pointer}
+.regbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.regbtns button:disabled{opacity:.4;cursor:default}
+
+/* Embouchure Lab — habillage visuel léger, sans dépendance externe */
+:root{
+  color-scheme:light;
+  --bg-page:#f3f5f7;
+  --bg-neutral:#edf1f4;
+  --text-primary:#182b3a;
+  --text-secondary:#61717d;
+  --radius:12px;
+  --brand:#17364a;
+  --brand-soft:#e7eff3;
+  --accent:#b4874b;
+  --line:#dce4e9;
+}
+html,body{background:var(--bg-page);color:var(--text-primary)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.005em}
+main{max-width:1480px;margin:0 auto;padding:clamp(12px,2.4vw,28px)}
+#langbar{display:flex;align-items:center;justify-content:space-between;max-width:1480px;margin:0 auto 6px;padding:9px 14px;background:var(--brand);color:#fff;border-radius:10px;box-sizing:border-box}#lang-brand{font:700 15px system-ui,-apple-system,sans-serif;letter-spacing:.04em}#lang-toggle{min-width:48px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--brand);font:700 13px system-ui;cursor:pointer}#lang-toggle:hover{background:var(--brand-soft)}
+main:before{content:none}
+main:after{content:"Flute embouchure explorer";display:block;margin:-1px 0 18px;color:var(--text-secondary);font-size:12px;letter-spacing:.035em}
+#app{gap:14px}
+#pcol,#rcol{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px rgba(24,43,58,.055)}
+#pcol{padding:10px;box-sizing:border-box;overflow:hidden}
+#wrap{width:100%;max-width:none}
+#quickactions{width:100%;max-width:510px;display:flex;flex-direction:column;gap:8px;padding:10px 2px 2px;box-sizing:border-box}
+#quickactions button{min-height:40px;padding:9px 13px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:600 14px system-ui,-apple-system,sans-serif}
+#quickactions label{display:flex;align-items:center;gap:9px;padding:4px 2px;color:#314957;font-size:13px;line-height:1.35}
+#quickactions input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--brand)}
+#rcol{padding:14px;box-sizing:border-box}
+.cards{gap:8px;margin-top:0;margin-bottom:12px}
+.cards div{background:#f2f5f7;border:1px solid #e8edf0;border-radius:11px;padding:9px 10px;min-height:43px;box-sizing:border-box}
+.cards span{font-size:10px;text-transform:uppercase;letter-spacing:.075em;color:#687b88;margin-bottom:3px}
+.cards b{font-size:14px;font-weight:650;color:#1b3445}
+.bar{gap:8px;margin-top:0;align-items:center}
+.bar button,.more summary{min-height:40px;padding:8px 13px;border-radius:10px;border:1px solid #d5dfe5;background:#f2f5f7;color:#233b4b;font-size:13px;font-weight:600;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.bar button:hover,.more summary:hover{background:#e8eef2;border-color:#b9c9d2}
+.bar button:active{transform:translateY(1px)}
+.bar #bfiche{border-color:#d8c29e;color:#76572c;background:#fbf8f2}
+.bar button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.more{position:relative}
+.more summary{display:flex;align-items:center;gap:7px}
+.more summary:after{content:"▾";font-size:11px;color:var(--text-secondary)}
+.more[open]{background:#f7f9fa;border:1px solid var(--line);border-radius:12px;padding:10px;gap:8px}
+.more[open] summary{background:#e7eff3}
+.more label{color:#314957;font-size:13px}
+.more input[type=checkbox]{accent-color:var(--brand)}
+#st{font-size:12px;color:#426477;line-height:1.4;margin:10px 0 0}
+#note{font-size:12px;line-height:1.45;color:#75838c;margin:8px 0 0}
+#adv{margin-top:12px}
+#advgrid{gap:10px}
+#advL,#advR{background:#f8fafb;border:1px solid var(--line);border-radius:13px;padding:8px;box-sizing:border-box}
+#advR .cards{margin-top:8px}
+#helpbox,#pdfbox,#bkbox,#regbox{background:#fff;color:#1b3445;border:1px solid var(--line);box-shadow:0 12px 40px rgba(16,35,49,.16)}
+#helpbox h2,#pdfbox h2,#bkbox h2,#regbox h2{color:var(--brand);font-weight:700}
+#hclose,#pclose,#bkclose,#rclose,.btnlink,.regrow button,.regbtns button{border:1px solid #d5dfe5;background:#f2f5f7;color:#233b4b;border-radius:9px}
+#helpbox h3,#regbox h3{color:#8a6738}
+#storewarn{padding:9px 11px;background:#fff5ee;border:1px solid #f0d7c8;border-radius:9px}
+#pdfdlg,#bkdlg,#reg,#help{backdrop-filter:blur(3px);background:rgba(13,29,40,.48)}
+@media(min-width:900px){
+  #app.land{gap:16px}
+  #pcol{flex:0 1 510px}
+  #rcol{padding:18px}
+}
+@media(max-width:520px){
+  main{padding:12px 9px}
+  main:after{margin-bottom:12px}
+  #app{gap:10px}
+  #pcol{padding:5px;border-radius:14px}
+  #rcol{padding:11px;border-radius:14px}
+  .cards{gap:6px;margin-bottom:10px}
+  .cards div{padding:8px;min-height:46px}
+  .bar{gap:6px}
+  .bar button{min-height:42px;padding:8px 10px}
+  .more{flex:1 1 100%}
+  .more summary{justify-content:center}
+  #advgrid{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.bar button,.more summary{transition:none}}
+
+
+/* Finition contemporaine : surfaces mates, traits fins, aucun effet métal/bois */
+.ctl{background:#17364A;color:#F7FAFC;border:1px solid #42677D;border-radius:8px;font:600 15px system-ui,-apple-system,sans-serif;box-shadow:0 2px 5px rgba(23,54,74,.12)}
+.ctl:focus-visible{outline:2px solid #B4874B;outline-offset:2px}
+#fp .th{font-family:system-ui,-apple-system,sans-serif!important;letter-spacing:.01em}
+#fp text.L{font-family:system-ui,-apple-system,sans-serif!important}
+#fp rect[stroke="#D6E1E7"]{stroke-width:1}
+
+
+/* Panneau avancé : deux schémas côte à côte, à taille maîtrisée */
+#adv{width:100%;max-width:900px;margin:10px auto 0;box-sizing:border-box}
+#advgrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  align-items:start;
+  width:100%;
+  max-width:900px;
+  margin-inline:auto;
+}
+#advL,#advR{
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px;
+  box-sizing:border-box;
+}
+#advL svg,#advR svg{
+  display:block;
+  width:100%;
+  max-width:420px;
+  height:auto;
+  max-height:250px;
+  margin:0 auto;
+  object-fit:contain;
+}
+#advL svg{aspect-ratio:380/320}
+#advR svg{aspect-ratio:380/180}
+body.advon #app{gap:8px}
+body.advon #adv{scroll-margin-top:8px}
+body.advon #badv{font-weight:700}
+@media(max-width:600px){
+  #adv{margin-top:7px}
+  #advgrid{gap:6px}
+  #advL,#advR{padding:3px}
+  #advL svg,#advR svg{max-height:180px}
+}
+body:has(#lang-toggle) main.english:after{content:"Flute embouchure explorer"}
+
+#welcome{position:fixed;inset:0;z-index:100;background:rgba(13,29,40,.72);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+#welcome[hidden]{display:none}
+#welcome-lang{display:flex;gap:6px;justify-content:flex-end;margin:-6px 0 8px}
+#welcome-lang button{padding:6px 12px;border:1px solid #aebbc1;border-radius:8px;background:#fff;color:#173f55;font:600 13px system-ui,-apple-system,sans-serif;cursor:pointer}
+#welcome-lang button[aria-pressed=true]{background:#173f55;border-color:#173f55;color:#fff}
+#welcome-card{width:100%;max-width:620px;max-height:92vh;max-height:92dvh;overflow:auto;box-sizing:border-box;background:#fff;color:#243746;border-radius:16px;padding:26px 26px 22px;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+#welcome-brand{font-size:11px;font-weight:800;letter-spacing:2px;color:#987746;margin-bottom:9px}
+#welcome-title{font-size:clamp(21px,4vw,27px);line-height:1.2;margin:0 0 15px;color:#17364a}
+#welcome-intro,#welcome-message{font-size:14px;line-height:1.65;margin:0 0 13px;color:#35434b}
+#welcome-message{margin-bottom:0}
+.welcome-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.welcome-actions button{min-height:42px;border-radius:8px;padding:9px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+#welcome-start{background:#173f55;color:#fff;border:1px solid #173f55;flex:1}
+#welcome-help{background:#fff;color:#173f55;border:1px solid #aebbc1}
+@media(max-width:520px){#welcome{padding:8px}#welcome-card{padding:21px 17px 17px;max-height:95vh;max-height:95dvh}.welcome-actions{flex-direction:column}#welcome-start,#welcome-help{width:100%}}
+
+/* Corrections téléphone */
+#notesel{left:6.5%!important;width:66%!important}
+#dynsel{left:74.5%!important;width:19.5%!important}
+.cards b{overflow-wrap:normal}
+@media(max-width:520px){#advgrid{grid-template-columns:1fr}.cards,#advR .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+  <div id="welcome-card">
+    <div id="welcome-lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" aria-pressed="true">Français</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
+    <div id="welcome-brand">EMBOUCHURE LAB</div>
+    <div id="welcome-sub" style="font-size:14px;font-weight:600;opacity:.8">FlEX</div>
+    <h2 id="welcome-title">Explorer l’embouchure de la flûte</h2>
+    <p id="welcome-intro">Embouchure Lab permet d’explorer différentes combinaisons de l’embouchure et leur influence sur le son. L’outil permet de créer des fiches PDF de repères d’embouchure : à partir du modèle par défaut, fondé sur l’étude des ouvrages cités dans l’aide, ou en personnalisant les repères avec vos propres réglages.</p>
+    <p id="welcome-message">La richesse du jeu repose ensuite sur la souplesse et la flexibilité : savoir passer naturellement d’une combinaison à une autre, selon le registre et l’expression recherchée, pour développer un jeu libre, riche et vivant.</p>
+    <div class="welcome-actions">
+      <button type="button" id="welcome-start">Commencer l’exploration</button>
+      <button type="button" id="welcome-help">Lire le guide rapide</button>
+    </div>
+  </div>
+</div>
+<main>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Embouchure Lab – Flute embouchure explorer, outil interactif : position de l’arrière de la langue, ouverture des lèvres, sélecteur de voyelles.</h1>
+<div id="langbar"><span id="lang-brand">Embouchure Lab</span><button id="lang-toggle" type="button" aria-label="Switch to English">EN</button></div><div id="app"><div id="pcol"><div id="wrap" style="position:relative"><svg id="fp" width="100%" viewBox="0 0 380 504" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#EEF3F6"/></linearGradient>
+<radialGradient id="gB" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6EC"/></radialGradient>
+<radialGradient id="gK" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#244B62"/><stop offset="1" stop-color="#17364A"/></radialGradient>
+<radialGradient id="gC" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#315E76"/><stop offset="1" stop-color="#1A3B50"/></radialGradient>
+<linearGradient id="gF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B7C9D3"/><stop offset=".5" stop-color="#E6EEF2"/><stop offset="1" stop-color="#B7C9D3"/></linearGradient>
+<radialGradient id="gS" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6EC"/></radialGradient>
+</defs>
+<rect x="8" y="8" width="364" height="488" rx="16" fill="#F7FAFC" stroke="#D8E2E8" stroke-width="1.2"/>
+<rect x="20" y="16" width="340" height="32" rx="9" fill="#EAF1F5"/>
+<text class="th" x="190" y="36" text-anchor="middle" style="fill:#17364A;font-family:system-ui,-apple-system,sans-serif;font-weight:700;letter-spacing:.3px">Flute embouchure explorer</text>
+<rect x="24" y="54" width="162" height="146" rx="6" fill="#DDE7ED" opacity=".34"/><rect x="24" y="54" width="162" height="146" rx="6" fill="none" stroke="#D6E1E7" stroke-width="1.2"/><rect x="25" y="55" width="162" height="146" rx="6" fill="none" stroke="#F7FAFC" stroke-width="1" opacity=".8"/>
+<text class="th L" x="38" y="74" text-anchor="start">Arrière de la langue</text>
+<g transform="translate(105 144) scale(.85)"><g stroke="#2E261B" stroke-width="2.6" stroke-linecap="round"><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(-90)"/><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(0)"/><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(90)"/></g><circle r="36" fill="url(#gB)" stroke="#C8D6DE" stroke-width="1.2"/><circle r="31" fill="url(#gK)"/><g id="tRot"><circle r="28.5" fill="none" stroke="#7894A4" stroke-width="1.2"/><circle r="21" fill="url(#gC)" stroke="#6E91A3" stroke-width="1"/><line x1="0" y1="-8" x2="0" y2="-27" stroke="#EAF3F7" stroke-width="3.5" stroke-linecap="round"/></g><circle class="hit" id="h-tongue" r="46" tabindex="0" role="slider" aria-label="Position de l’arrière de la langue" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="2"/></g>
+<text class="th L" x="49" y="139" text-anchor="middle">arrière</text>
+<text class="th L" x="105" y="90" text-anchor="middle">milieu</text>
+<text class="th L" x="161" y="139" text-anchor="middle">avant</text>
+<rect x="194" y="54" width="162" height="146" rx="6" fill="#DDE7ED" opacity=".34"/><rect x="194" y="54" width="162" height="146" rx="6" fill="none" stroke="#D6E1E7" stroke-width="1.2"/><rect x="195" y="55" width="162" height="146" rx="6" fill="none" stroke="#F7FAFC" stroke-width="1" opacity=".8"/>
+<text class="th L" x="208" y="74" text-anchor="start">Voyelles</text>
+<g transform="translate(275 144) scale(.85)"><g stroke="#2E261B" stroke-width="1.5" stroke-linecap="round"><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(-70)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(-60)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(-50)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(-30)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(-20)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(-10)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(10)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(20)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(30)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(50)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(60)"/><line x1="0" y1="-40" x2="0" y2="-46" transform="rotate(70)"/></g><g stroke="#2E261B" stroke-width="2.6" stroke-linecap="round"><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(-80)"/><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(-40)"/><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(0)"/><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(40)"/><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(80)"/></g><circle r="36" fill="url(#gB)" stroke="#C8D6DE" stroke-width="1.2"/><circle r="31" fill="url(#gK)"/><g id="vRot"><circle r="28.5" fill="none" stroke="#7894A4" stroke-width="1.2"/><circle r="21" fill="url(#gC)" stroke="#6E91A3" stroke-width="1"/><line x1="0" y1="-8" x2="0" y2="-27" stroke="#EAF3F7" stroke-width="3.5" stroke-linecap="round"/></g><circle class="hit" id="h-vowel" r="40" tabindex="0" role="slider" aria-label="Sélecteur de voyelles" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="4"/></g>
+<text class="th L vl" data-i="4" x="219" y="139" text-anchor="middle">oo</text>
+<text class="th L vl" data-i="3" x="238" y="103" text-anchor="middle">oh</text>
+<text class="th L vl" data-i="2" x="275" y="90" text-anchor="middle">ah</text>
+<text class="th L vl" data-i="1" x="312" y="103" text-anchor="middle">ay</text>
+<text class="th L vl" data-i="0" x="331" y="139" text-anchor="middle">ee</text>
+<text class="ts L" x="275" y="194" text-anchor="middle">progressif</text>
+<rect x="24" y="208" width="332" height="68" rx="6" fill="#DDE7ED" opacity=".34"/><rect x="24" y="208" width="332" height="68" rx="6" fill="none" stroke="#D6E1E7" stroke-width="1.2"/><rect x="25" y="209" width="332" height="68" rx="6" fill="none" stroke="#F7FAFC" stroke-width="1" opacity=".8"/>
+<text class="th L" x="38" y="221" text-anchor="start">Ouverture des lèvres</text>
+<rect x="88" y="247.5" width="204" height="12" rx="6" fill="#F6F1E2" opacity=".8"/>
+<rect x="88" y="246" width="204" height="12" rx="6" fill="#121212" stroke="#4a4432" stroke-width="1"/>
+<rect x="94" y="250" width="192" height="3" rx="1.5" fill="#000"/>
+<ellipse cx="110" cy="234" rx="17.0" ry="6.2" fill="none" stroke="#F7FAFC" stroke-width="4"/>
+<ellipse cx="110" cy="234" rx="17.0" ry="6.2" fill="#111" stroke="#111" stroke-width="2"/>
+<ellipse cx="150" cy="234" rx="15.0" ry="5.1" fill="none" stroke="#F7FAFC" stroke-width="4"/>
+<ellipse cx="150" cy="234" rx="15.0" ry="5.1" fill="#111" stroke="#111" stroke-width="2"/>
+<ellipse cx="190" cy="234" rx="13.1" ry="3.9" fill="none" stroke="#F7FAFC" stroke-width="4"/>
+<ellipse cx="190" cy="234" rx="13.1" ry="3.9" fill="#111" stroke="#111" stroke-width="2"/>
+<ellipse cx="230" cy="234" rx="11.1" ry="2.8" fill="none" stroke="#F7FAFC" stroke-width="4"/>
+<ellipse cx="230" cy="234" rx="11.1" ry="2.8" fill="#111" stroke="#111" stroke-width="2"/>
+<ellipse cx="270" cy="234" rx="9.2" ry="1.7" fill="none" stroke="#F7FAFC" stroke-width="4"/>
+<ellipse cx="270" cy="234" rx="9.2" ry="1.7" fill="#111" stroke="#111" stroke-width="2"/>
+<g id="cap"><rect x="-10" y="-8" width="26" height="24" rx="3" fill="#000" opacity=".28"/><rect x="-13" y="-12" width="26" height="24" rx="3" fill="url(#gF)" stroke="#4a3810" stroke-width="1.2"/><g stroke="#4a3810" stroke-width="1" opacity=".55"><line x1="-8" y1="-9" x2="-8" y2="9"/><line x1="-4" y1="-9" x2="-4" y2="9"/><line x1="4" y1="-9" x2="4" y2="9"/><line x1="8" y1="-9" x2="8" y2="9"/></g><line x1="0" y1="-10" x2="0" y2="10" stroke="#2b2008" stroke-width="2"/><line x1="1.5" y1="-10" x2="1.5" y2="10" stroke="#F8E9B8" stroke-width="1"/></g>
+<rect class="hit" id="h-lips" x="70" y="226" width="240" height="46" tabindex="0" role="slider" aria-label="Ouverture des lèvres" aria-orientation="horizontal" aria-valuemin="1" aria-valuemax="5"/>
+<rect x="24" y="284" width="332" height="185" rx="6" fill="#DDE7ED" opacity=".34"/><rect x="24" y="284" width="332" height="185" rx="6" fill="none" stroke="#D6E1E7" stroke-width="1.2"/><rect x="25" y="285" width="332" height="185" rx="6" fill="none" stroke="#F7FAFC" stroke-width="1" opacity=".8"/>
+<text class="th L" x="38" y="302" text-anchor="start">Registre</text>
+<text id="nname" class="th L" x="342" y="302" text-anchor="end"></text>
+<g transform="translate(7.6 -233.6) scale(.8)">
+<rect x="38" y="682" width="380" height="134" rx="3" fill="#EFE8D2" stroke="#D6E1E7" stroke-width="1"/>
+<g stroke="#2E261B" stroke-width="1.2"><line x1="46" y1="742" x2="406" y2="742"/><line x1="46" y1="751" x2="406" y2="751"/><line x1="46" y1="760" x2="406" y2="760"/><line x1="46" y1="769" x2="406" y2="769"/><line x1="46" y1="778" x2="406" y2="778"/><line x1="46" y1="742" x2="46" y2="778"/><line x1="406" y1="742" x2="406" y2="778"/></g>
+<g id="clef" transform="translate(52 769) scale(.036 -.036)"><path d="M0 87Q0 163 26.0 228.0Q52 293 94.5 350.0Q137 407 190.0 456.5Q243 506 297 551Q306 559 307.0 562.5Q308 566 306 575Q301 606 296.5 650.5Q292 695 292 739Q292 778 297.0 820.0Q302 862 313.5 903.0Q325 944 343.5 981.5Q362 1019 390 1050Q405 1067 424.5 1082.5Q444 1098 455 1098Q463 1098 479.5 1081.5Q496 1065 507 1048Q538 1003 555.0 942.0Q572 881 572 815Q572 758 557.5 705.5Q543 653 517.5 605.0Q492 557 457.5 514.5Q423 472 382 434Q377 429 375.5 426.5Q374 424 376 415L401 270Q403 256 406.5 254.0Q410 252 430 252Q485 252 529.5 232.5Q574 213 605.5 179.5Q637 146 654.0 102.5Q671 59 671 11Q671 -74 625.0 -135.5Q579 -197 503 -227Q492 -232 490.0 -233.5Q488 -235 490 -244Q494 -267 499.0 -295.5Q504 -324 508.5 -353.0Q513 -382 516.0 -409.5Q519 -437 519 -458Q519 -522 497.5 -561.0Q476 -600 445.5 -621.5Q415 -643 381.0 -650.5Q347 -658 322 -658Q265 -658 228.5 -641.5Q192 -625 170.5 -600.5Q149 -576 140.5 -547.5Q132 -519 132 -495Q132 -448 160.0 -414.0Q188 -380 239 -380Q285 -380 310.0 -410.0Q335 -440 335 -482Q335 -526 313.0 -547.5Q291 -569 268 -576Q251 -581 243.5 -584.5Q236 -588 236 -593Q236 -603 255.5 -612.5Q275 -622 316 -622Q338 -622 365.5 -617.0Q393 -612 417.5 -594.5Q442 -577 458.5 -544.5Q475 -512 475 -456Q475 -438 472.5 -414.0Q470 -390 466.0 -363.0Q462 -336 457.5 -308.0Q453 -280 448 -255Q446 -246 443.5 -245.0Q441 -244 433 -246Q418 -249 399.5 -250.5Q381 -252 364 -252Q272 -252 203.5 -223.5Q135 -195 90.0 -148.0Q45 -101 22.5 -39.5Q0 22 0 87ZM368 -216Q397 -216 424 -211Q435 -209 437.5 -207.0Q440 -205 438 -197L388 101Q386 109 383.0 110.5Q380 112 368 109Q322 96 295.0 65.5Q268 35 268 -8Q268 -43 288.0 -72.0Q308 -101 340 -115Q345 -117 350.0 -120.0Q355 -123 355 -128Q355 -139 343 -139Q338 -139 330.0 -137.0Q322 -135 316 -133Q265 -116 233.0 -70.0Q201 -24 201 44Q201 108 240.5 161.5Q280 215 346 238Q360 243 361.5 245.5Q363 248 361 262L340 390Q338 398 336.0 399.0Q334 400 326 394Q291 365 254.5 334.0Q218 303 173 252Q142 217 123.5 184.5Q105 152 95.5 123.0Q86 94 83.0 68.0Q80 42 80 20Q80 -32 100.5 -75.5Q121 -119 158.5 -150.0Q196 -181 249.0 -198.5Q302 -216 368 -216ZM343 599Q346 582 356 591Q386 617 416.5 647.0Q447 677 472.5 710.5Q498 744 514.0 781.5Q530 819 530 861Q530 903 512.5 923.0Q495 943 470 943Q447 943 423.5 925.5Q400 908 380.5 875.5Q361 843 349.0 796.5Q337 750 337 691Q337 667 338.5 643.0Q340 619 343 599ZM430 103 479 -182Q481 -191 483.5 -192.0Q486 -193 495 -188Q537 -167 563.0 -130.5Q589 -94 589 -46Q589 -13 577.5 15.5Q566 44 545.5 66.0Q525 88 498.0 101.0Q471 114 441 117Q432 118 430.0 115.0Q428 112 430 103Z" fill="#1a1a1a"/></g>
+<g id="noteG"></g>
+</g>
+</svg>
+<select id="notesel" class="ctl" aria-label="Choisir un registre" style="left:9%;width:36%"></select><select id="dynsel" class="ctl" aria-label="Choisir une nuance" style="left:46.5%;width:36%"><option>pp</option><option>p</option><option selected>mf</option><option>f</option><option>ff</option></select>
+</div>
+<div id="quickactions"><button id="bsave">Enregistrer ce réglage</button><label class="stl"><input id="allregvowel" type="checkbox"> Appliquer cette voyelle à tout le registre (pour cette nuance)</label></div>
+</div>
+<div id="rcol">
+<div class="cards" id="cards1">
+<div><span>Arrière de la langue</span><b id="o-tongue"></b></div>
+<div><span>Lèvres</span><b id="o-lips"></b></div>
+<div><span>Voyelle</span><b id="o-vowel"></b></div>
+<div><span>Registre</span><b id="o-note"></b></div>
+</div>
+<div class="bar"><button id="badv" aria-expanded="false">Schémas</button><button id="bfiche">Fiche PDF</button><button id="bhelp">Aide</button><button id="breg">Choisir le registre</button><details class="more"><summary>Plus</summary><button id="blink">Copier le lien pour mes élèves</button><button id="breset">Rétablir le modèle</button><button id="bexp">Exporter</button><button id="bimp">Importer</button><button id="bbk">Sauvegarde</button><button id="bpdf">Fiche vierge (PDF)</button><input id="fimp" type="file" accept=".json,application/json" hidden></details></div>
+<p id="storewarn" class="stl" hidden style="color:#B3261E">Ce lecteur bloque l’enregistrement automatique : vos réglages seront perdus à la fermeture. Ouvrez le fichier dans le navigateur de votre appareil (Safari, Chrome…) ou utilisez « Sauvegarde » dans « Plus ».</p>
+<p id="st" class="stl" role="status" aria-live="polite" aria-atomic="true"></p>
+<section id="adv" hidden>
+<div id="advgrid"><div id="advL"><svg id="air" width="100%" viewBox="0 0 380 320" role="img" aria-label="Coupe circulaire du tube avec la cheminée d'embouchure et le jet d'air">
+<defs><linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E6EA"/><stop offset="1" stop-color="#9EA3AC"/></linearGradient></defs>
+<rect x="0" y="0" width="380" height="320" rx="8" style="fill:var(--bg-neutral)"/>
+<g transform="translate(0 56)">
+<circle cx="200" cy="170" r="80" fill="url(#gT)" stroke="#7d828b"/>
+<rect x="146" y="58" width="8" height="52" fill="url(#gT)" stroke="#7d828b"/>
+<rect x="246" y="58" width="8" height="52" fill="url(#gT)" stroke="#7d828b"/>
+<circle cx="200" cy="170" r="76" fill="#26313d"/>
+<path d="M154 58 L246 58 L246 109.5 A76 76 0 0 0 154 109.5 Z" style="fill:var(--bg-neutral)"/>
+<path d="M150 62 C124 60 94 68 70 96" fill="none" stroke="#7d828b" stroke-width="9" stroke-linecap="round"/>
+<path d="M150 62 C124 60 94 68 70 96" fill="none" stroke="#CFD2D8" stroke-width="6" stroke-linecap="round"/>
+<path d="M250 62 C258 61.5 266 63 274 67" fill="none" stroke="#7d828b" stroke-width="9" stroke-linecap="round"/>
+<path d="M250 62 C258 61.5 266 63 274 67" fill="none" stroke="#CFD2D8" stroke-width="6" stroke-linecap="round"/>
+<polygon id="jet" fill="#4aa8ff" opacity=".55"/>
+<g id="flow" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" stroke-dasharray="7 7"><line id="f0"/><line id="f1"/><line id="f2"/></g>
+<g id="llip"><path d="M100 -24 C120 -4 146 6 164 10 C172 11 176 17 172 22 C174 32 166 46 150 56 C128 60 108 68 90 84 C76 96 66 112 60 124 L52 124 L52 40 C60 10 78 -10 100 -24 Z" fill="#D58A86" stroke="#9c5d59"/><path d="M152 8 C165 10 176 14 172 24 C170 32 164 42 156 50" fill="none" stroke="#B5605C" stroke-width="5" stroke-linecap="round"/><path d="M102 -22 C121 -2 146 8 163 12" fill="none" stroke="#D4606A" stroke-width="3.5" stroke-linecap="round" opacity=".95"/><path d="M104 -22.5 C122 -4 146 5.5 163 9.5" fill="none" stroke="#fff" stroke-width="1.35" stroke-linecap="round" opacity=".71"/></g>
+<path id="ulip" fill="#E0A09B" stroke="#9c5d59"/><path id="ulipV" fill="none" stroke="#B5605C" stroke-width="4" stroke-linecap="round"/><path id="ulipW" fill="none" stroke="#D4606A" stroke-width="3.5" stroke-linecap="round" opacity=".95"/><path id="ulipH" fill="none" stroke="#fff" stroke-width="1.35" stroke-linecap="round" opacity=".71"/>
+<line id="axis" stroke="#9aa7b5" stroke-dasharray="3 3"/>
+<path id="pin" fill="none" stroke="#4aa8ff" opacity=".85"/>
+<path id="pout" fill="none" stroke="#9ad0ff" opacity=".7"/>
+<path d="M242 54 L246 58 L242 62" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="58" r="2.2" fill="#E5484D"/>
+<text class="ts" x="98" y="-26" text-anchor="end">lèvre sup.</text>
+<text class="ts" x="6" y="146">lèvre inf.</text>
+<text class="ts" x="246" y="44" text-anchor="middle">arête</text>
+<text class="ts" x="262" y="96">cheminée</text>
+<text class="ts" x="200" y="190" text-anchor="middle" style="fill:#9aa7b5">intérieur du tube</text>
+</g>
+<text class="ts" x="10" y="300">Coupe du tube</text>
+<text class="ts" x="10" y="314">Jet d’air et cheminée d’embouchure</text>
+</svg></div>
+<div id="advR"><svg id="mouth" width="100%" viewBox="0 0 380 180" role="img" aria-label="Coupe de la cavité buccale et du pharynx montrant la partie postérieure du dos de la langue et la configuration du conduit vocal" style="display:block">
+<rect x="0" y="0" width="380" height="180" rx="8" style="fill:var(--bg-neutral)"/>
+<path d="M40 104 C60 38 230 20 322 54" fill="none" stroke="#8a8f98" stroke-width="2.5" stroke-linecap="round"/>
+<path id="mwall" fill="none" stroke="#8a8f98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<defs><clipPath id="airclip"><path id="mairC"/></clipPath></defs>
+<path id="mairF" fill="#4aa8ff" opacity=".4"/>
+<g clip-path="url(#airclip)"><path class="mfl" d="M30 30 H380" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="7 7" opacity=".6"/><path class="mfl" d="M30 46 H380" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="7 7" opacity=".6"/><path class="mfl" d="M30 62 H380" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="7 7" opacity=".6"/><path class="mfl" d="M30 78 H380" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="7 7" opacity=".6"/><path class="mfl" d="M30 94 H380" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="7 7" opacity=".6"/><path class="mfl" d="M30 110 H380" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="7 7" opacity=".6"/></g>
+<path id="tongue" fill="#E8A5A0" stroke="#B87874" stroke-width="1.5"/>
+<rect x="312" y="52" width="9" height="18" rx="2" fill="#F4F1E8" stroke="#aaa"/>
+<rect id="tlow" x="312" y="106" width="9" height="18" rx="2" fill="#F4F1E8" stroke="#aaa"/>
+<g id="mulg"><path d="M104 -50 L158 -50 C161 -38 167 -32 167 -24 C166 -20 164 -14 166 -7 C169.5 -6 173.5 -3 171 -0.5 C170 0 168.5 0 166 0 L124 0 C112 0 104 -10 104 -22 Z" fill="#E0A09B" stroke="#9c5d59" stroke-width="1.8"/><path d="M166 -7 C169.5 -6 173.5 -3 171 -0.5 C170 0 168.5 0 166 0" fill="none" stroke="#B5605C" stroke-width="5" stroke-linecap="round"/><path d="M126 -2 L166 -2" fill="none" stroke="#D4606A" stroke-width="5" stroke-linecap="round" opacity=".95"/><path d="M128 -3.6 L162 -3.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" opacity=".71"/></g>
+<g id="mllg"><path d="M100 10 L164 10 C172 11 176 17 172 22 C174 32 166 46 150 56 C156 64 160 78 154 92 C150 102 140 110 120 112 L84 112 L84 75 L100 75 Z" fill="#D58A86" stroke="#9c5d59" stroke-width="1.8"/><path d="M150 10 C165 11 176 14 172 24 C170 32 164 42 156 50" fill="none" stroke="#B5605C" stroke-width="5" stroke-linecap="round"/><path d="M112 12 L164 12" fill="none" stroke="#D4606A" stroke-width="5" stroke-linecap="round" opacity=".95"/><path d="M114 10.4 L160 10.4" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" opacity=".71"/></g>
+<text class="ts" x="190" y="14" text-anchor="middle">palais</text>
+<text id="tlabel" class="ts" text-anchor="middle" style="fill:#5a2a2a">langue</text>
+<text class="ts" x="341" y="174" text-anchor="middle">lèvres</text>
+<text class="ts" x="96" y="170">Cavité buccale et pharynx</text>
+</svg>
+
+</div></div>
+<p id="diagram-explanation" class="stl" style="margin:6px 4px 2px;line-height:1.45"><b>Repère anatomique :</b> la position de la partie postérieure du dos de la langue modifie l’espace de passage de l’air vers le pharynx et influence la configuration du conduit vocal. Le premier schéma montre le jet d’air et la cheminée d’embouchure ; le second situe la langue dans la cavité buccale et le pharynx.</p>
+</section>
+</div></div>
+</main>
+<div id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpt">
+<div id="helpbox">
+<div id="helphead"><h2 id="helpt">Aide – Embouchure Lab</h2><button id="hclose" aria-label="Fermer">✕</button></div>
+<section id="help-sources" aria-labelledby="help-sources-title">
+<h3 id="help-sources-title">Sources et démarche pédagogique</h3>
+<p>Le modèle par défaut s’appuie sur l’étude des ouvrages présentés ci-dessous. L’outil permet de générer des fiches PDF de repères d’embouchure à partir de ce modèle ou de réglages personnalisés par l’utilisateur.</p>
+<ol class="help-bibliography">
+<li>Roger Mather, <i>The Art of Playing the Flute: A Series of Workbooks</i>.</li>
+<li>Robert Dick, <i>Tone Development Through Extended Techniques</i>.</li>
+<li>Pierre-Yves Artaud, <i>Harmoniques, cahier d’exercices sur les partiels d’un son</i>, Éditions musicales transatlantiques, Paris.</li>
+<li>Marcel Moyse, <i>De la sonorité, art et technique</i>, Alphonse Leduc, Paris.</li>
+<li>Marcel Moyse, <i>Comment j’ai pu maintenir ma forme</i>, Schott.</li>
+<li>Robert Hériché, <i>Exercices journaliers pour la flûte</i>, Henry Lemoine.</li>
+<li>Werner Richter, <i>Konditionstraining für den Flötenansatz: 101 tägliche Übungen</i>, Zimmermann, Frankfurt.</li>
+<li>Neville H. Fletcher, “Acoustical Correlates of Flute Performance Technique”, <i>Journal of the Acoustical Society of America</i>, vol. 57, no. 1, 1975, pp. 233–237. DOI: 10.1121/1.380430.</li>
+</ol>
+<p class="stl">Cette bibliographie présente les ouvrages étudiés dans le cadre de l’élaboration du modèle. Les références ne sont pas attribuées individuellement à chaque valeur.</p>
+<div class="lesson-separator"></div>
+<section id="help-approach" aria-labelledby="help-approach-title">
+<h3 id="help-approach-title">L’approche pédagogique</h3>
+<p>Embouchure Lab est né d’une envie : rendre plus accessibles certaines approches de l’embouchure développées dans la littérature pédagogique.</p>
+<p>L’idée n’est pas de proposer une nouvelle méthode, ni de définir une position idéale qui conviendrait à tous. Il s’agit plutôt d’offrir un outil pour explorer concrètement trois variables de l’embouchure — la voyelle, l’ouverture entre les lèvres et la position de l’arrière de la langue — ainsi que leurs effets sur le son.</p>
+<p>Ces trois variables sont présentées séparément afin de faciliter leur observation et leur exploration. Dans le jeu, elles interagissent cependant les unes avec les autres et participent ensemble à la configuration du conduit vocal et à la formation du jet d’air.</p>
+<p>Ainsi, une modification de la position de l’arrière de la langue peut s’accompagner d’un ajustement de la mâchoire. De même, une modification de l’ouverture entre les lèvres peut influer sur la vitesse du jet d’air et, en interaction avec la voyelle et la position de l’arrière de la langue, contribuer à modifier sa direction.</p>
+<p>Ces relations ne sont pas des correspondances mécaniques systématiques : elles peuvent varier selon le registre, la dynamique et les caractéristiques propres à chaque flûtiste. L’intérêt de l’outil est précisément de permettre d’explorer ces interactions, d’observer leurs effets et de mieux comprendre comment les différentes composantes de l’embouchure contribuent ensemble au résultat sonore.</p>
+<p>Les valeurs proposées par défaut constituent le point de départ de cette exploration. Elles reposent sur un travail approfondi de réflexion pédagogique et sur l’étude des ouvrages de référence présentés dans l’aide. Je vous invite à commencer par les essayer telles qu’elles sont proposées, avant de modifier les paramètres. Prenez le temps d’observer les sensations, d’écouter les résultats et de comparer les différentes combinaisons.</p>
+<p>L’outil permet ensuite de faire varier ces combinaisons, de les adapter et de construire ses propres repères.</p>
+<p>Car l’objectif n’est pas de parvenir à une configuration unique, mais de développer une meilleure compréhension des possibilités de l’embouchure. La richesse du jeu repose aussi sur la souplesse : savoir passer naturellement d’une combinaison à une autre selon le registre, la sonorité et l’expression recherchés.</p>
+<p>Embouchure Lab est une proposition pédagogique, un support d’expérimentation et de réflexion. Il ne remplace ni l’écoute, ni le travail personnel, ni l’accompagnement d’un professeur. J’espère simplement qu’il pourra susciter de nouvelles pistes de recherche et enrichir la réflexion de celles et ceux qui auront envie de l’explorer.</p>
+</section>
+<div class="lesson-separator"></div>
+<h3>Le souffle et la pression</h3>
+<p>Le souffle doit être régulier et bien soutenu, sans souffler trop fort. Pour jouer les notes aiguës, il faut progressivement augmenter la pression de l’air, tout en adaptant la position des lèvres et la direction du souffle.</p>
+<p>En 1975, le chercheur Neville H. Fletcher a étudié la pression du souffle chez quatre flûtistes de niveaux différents : deux professionnels, un semi-professionnel expérimenté et un étudiant avancé. Malgré la diversité de leurs profils, les mesures montrent une tendance commune : la pression augmente globalement avec la hauteur des notes.</p>
+<p>À partir de ses mesures, Fletcher établit une relation médiane qui donne les ordres de grandeur suivants :</p>
+<ul>
+<li>2 mbar pour un Do grave (Do4) ;</li>
+<li>4 mbar pour un Do médium (Do5) ;</li>
+<li>8 mbar pour un Do aigu (Do6) ;</li>
+<li>17 mbar pour un Do très aigu (Do7).</li>
+</ul>
+<p>Ces valeurs sont des repères indicatifs issus d’un échantillon limité ; elles ne constituent pas des prescriptions. Fletcher observe également des différences individuelles dans la gestion de la pression selon la nuance : deux flûtistes la maintenaient presque constante du pianissimo au fortissimo, tandis que les deux autres la faisaient varier d’environ un facteur deux.</p>
+<p>Pour mieux comprendre ce qu’est la pression de l’air, imaginez que vous soufflez dans une paille plongée dans un verre d’eau. Plus vous enfoncez la paille, plus vous devez exercer de pression pour faire sortir les bulles. À 2 cm de profondeur, la pression correspond à environ 2 mbar ; à 7 cm, à environ 7 mbar.</p>
+<p>Cette expérience permet de se représenter concrètement la pression de l’air. Pour passer du grave à l’aigu, il faut donc adapter progressivement son souffle et ses lèvres, tout en conservant un souffle régulier et sans forcer.</p>
+</section>
+<div class="lesson-separator"></div>
+<h3>Parcours pédagogique</h3>
+<div id="lesson" aria-live="polite">
+  <div class="lesson-top"><span id="lesson-count">Étape 1 sur 5</span><span id="lesson-progress">● ○ ○ ○ ○</span></div>
+  <div class="lesson-track"><div id="lesson-fill"></div></div>
+  <h3 id="lesson-title">1. Choisir un registre et une nuance</h3>
+  <p id="lesson-text">Commencez par choisir une note et une nuance. Le modèle place alors les trois réglages sur les valeurs proposées pour cette combinaison.</p>
+  <div class="lesson-tip" id="lesson-tip"><b>À observer :</b> observez la position de l’arrière de la langue, la voyelle et les lèvres avant de les modifier.</div>
+  <div class="lesson-actions"><button type="button" id="lesson-target">Aller au réglage</button></div>
+  <div class="lesson-nav"><button type="button" id="lesson-prev" disabled>← Précédent</button><button type="button" id="lesson-next">Étape suivante →</button></div>
+  <p class="lesson-note">Vous pouvez avancer à votre rythme. Le parcours ne modifie aucun réglage à votre place.</p>
+</div>
+<div class="lesson-separator"></div>
+<p class="lesson-note"><b>Repère sur les voyelles :</b> les notations du sélecteur sont inspirées de sons de la langue anglaise, et non de la prononciation française : <i>ee</i> comme dans <i>bee</i>, <i>ay</i> comme dans <i>say</i>, <i>ah</i> comme dans <i>father</i>, <i>oh</i> comme dans <i>go</i>, <i>oo</i> comme dans <i>food</i>. <span>Ces exemples sont des approximations qui peuvent varier selon les accents.</span></p>
+<details id="help-reference"><summary>Consulter l’aide détaillée</summary>
+<h3>Mode d’emploi</h3>
+<ul>
+<li><b>Registre et nuance</b> : choisissez un registre et une nuance (pp à ff) dans les deux menus en bas du panneau. La portée centrale indique les notes limites du registre. Les trois réglages se placent sur les valeurs conseillées pour cette combinaison.</li>
+<li><b>Portée centrale</b> : elle conserve la clé de sol et affiche les deux notes limites du registre sélectionné — la note la plus basse, une oblique, puis la note la plus haute. L’affichage suit automatiquement le registre sélectionné.</li>
+<li><b>Arrière de la langue</b> (bouton de gauche) : ce réglage concerne exclusivement l’arrière de la langue. Trois positions sont proposées : vers l’arrière, au milieu ou vers l’avant. Il ne s’agit pas de déplacer toute la langue.</li>
+<li><b>Voyelles</b> (bouton de droite) : de oo à ee, de gauche à droite. Vous pouvez aussi toucher directement une voyelle. Les indications sont des repères inspirés de l’anglais, et non des voyelles à prononcer à la française : <i>ee</i> comme dans <i>bee</i>, <i>ay</i> comme dans <i>say</i>, <i>ah</i> comme dans <i>father</i>, <i>oh</i> comme dans <i>go</i>, <i>oo</i> comme dans <i>food</i>. Ces exemples sont approximatifs : la prononciation varie selon les accents. Ils servent à explorer la forme de la cavité buccale et la position de l’arrière de la langue ; ils ne constituent pas une transcription phonétique universelle.</li>
+<li><b>Lèvres</b> (curseur) : cinq positions, de l’ovale le plus grand (ouvert) au plus petit (serré).</li>
+<li><b>Schémas</b> : deux vues animées et complémentaires. Le premier schéma montre le jet d’air et la cheminée d’embouchure. Le second présente une coupe de la cavité buccale et du pharynx. La position de la partie postérieure du dos de la langue modifie l’espace de passage de l’air vers le pharynx et influence la configuration du conduit vocal. Le réglage représenté concerne exclusivement cette partie de la langue, et non la langue dans son ensemble. Ces schémas permettent de visualiser les relations entre les réglages et le trajet du souffle ; ils restent volontairement simplifiés et ne représentent pas exactement l’anatomie ni l’acoustique d’un flûtiste.</li>
+</ul>
+<h3>Vos réglages</h3>
+<ul>
+<li>Réglez les boutons, puis touchez <b>Enregistrer ce réglage</b> (sous le sélecteur de note et de nuance) : il est gardé pour la note et la nuance affichées. Vous pouvez cocher <b>Appliquer cette voyelle à tout le registre</b> pour propager uniquement la voyelle choisie à toutes les notes du registre, pour la nuance sélectionnée ; les réglages de l’arrière de la langue et des lèvres des autres notes sont conservés.</li>
+<li><b>Rétablir le modèle</b> efface votre réglage pour cette note et cette nuance.</li>
+<li><b>Exporter / Importer</b> : sauvegarde et rechargement de tous vos réglages dans un fichier .json.</li>
+<li><b>Registres</b> (dans « Plus ») : définissez le nombre de registres (1 à 6) et leurs notes limites. Ils servent à la fiche vierge.</li>
+<li><b>Fiche PDF</b> : génère une fiche de repères d’embouchure à partir du modèle par défaut, que vous pouvez personnaliser avec vos propres réglages. Pour chaque registre et chaque nuance, la fiche reprend le réglage enregistré sur la note la plus proche du milieu du registre ; en l’absence de réglage personnel, elle utilise la valeur par défaut du modèle.</li>
+<li><b>Fiche vierge (PDF)</b> (dans « Plus ») : génère une fiche à remplir à la main, avec vos registres, à imprimer ou à remettre à un élève.</li>
+<li>Les réglages sont gardés dans le navigateur de cet appareil. Effacer les données du navigateur les supprime : pensez à exporter.</li>
+</ul>
+<h3>À savoir</h3>
+<p>Les schémas sont simplifiés et qualitatifs : ils illustrent un principe, pas l’anatomie ou l’acoustique exactes d’une personne. L’angle du jet est donné par rapport à l’axe de la cheminée et reste entre 40° et 70°.</p>
+</details>
+<section id="about-section" aria-labelledby="about-title">
+<h3 id="about-title">À propos</h3>
+<p><b>Embouchure Lab – Flute embouchure explorer</b><br>Conception et réalisation : <b>Nicolas Berbain</b><br>Version 0.1 – 2026</p>
+<p>Remerciements à Isabelle Luberne, Seraphine Faure et Marie Crouzeix, les premiers testeurs, pour leur temps, leurs conseils et leurs avis qui ont permis de finaliser cet outil.</p>
+<p><a href="https://www.instagram.com/nicolasberbain/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" style="fill:currentColor;stroke:none"></circle></svg>Me contacter sur Instagram</a></p>
+<p><b>Outil pédagogique librement accessible et gratuit.</b></p>
+<p>© 2026 Nicolas Berbain – Tous droits réservés sur les éléments originaux de cette création.</p>
+<p>La diffusion gratuite de cet outil est autorisée, à condition de conserver cette attribution et les présentes mentions. Cette autorisation ne vaut pas cession des droits d’auteur et n’autorise pas la vente de l’outil ni la suppression de sa signature.</p>
+<p>Les ouvrages cités dans la bibliographie demeurent soumis aux droits de leurs auteurs et éditeurs respectifs. Les composants tiers, notamment la police Bravura, restent soumis à leurs licences propres.</p>
+</section>
+<p>Clé de sol, notes, dièse et bémol : glyphes de la police Bravura © 2020 Steinberg Media Technologies GmbH, licence SIL OFL 1.1 (texte complet dans le code source de la page).</p>
+</div>
+</div>
+<div id="reg" hidden role="dialog" aria-modal="true" aria-labelledby="regt">
+<div id="regbox">
+<div id="reghead"><h2 id="regt">Registres</h2><button id="rclose" aria-label="Fermer">✕</button></div>
+<p>Le choix du registre constitue une première démarche de réflexion personnelle. En définissant les limites des registres, le flûtiste fait un choix essentiel pour sa technique d’embouchure. Les registres proposés par défaut sont ceux de Roger Mather.</p><p>Définissez vos registres : leur nombre (1 à 6) et les notes limites de chacun. Ils servent à la fiche vierge (PDF).</p>
+<div id="reglist"></div>
+<div class="regbtns"><button id="regadd">Ajouter un registre</button><button id="regdef">Rétablir mes cinq registres</button></div>
+<p id="regmsg" class="stl"></p>
+<div class="regbtns"><button id="regok">Enregistrer</button></div>
+</div>
+</div>
+<div id="bkdlg" hidden role="dialog" aria-modal="true" aria-labelledby="bkt">
+<div id="bkbox">
+<div id="bkhead"><h2 id="bkt">Sauvegarde des réglages</h2><button id="bkclose" aria-label="Fermer">✕</button></div>
+<p>Cette zone contient tous vos réglages. Copiez le texte et gardez-le (notes, courriel). Pour les retrouver, collez-le ici puis touchez « Restaurer ».</p>
+<textarea id="bktxt" rows="8" spellcheck="false" style="width:100%;font:11px/1.35 monospace;box-sizing:border-box;background:var(--bg-neutral);color:var(--text-primary);border:1px solid var(--text-secondary);border-radius:6px"></textarea>
+<p><button id="bkcopy" class="btnlink">Copier</button><button id="bkrest" class="btnlink">Restaurer</button></p>
+<p id="bkmsg" class="stl"></p>
+</div>
+</div>
+<div id="pdfdlg" hidden role="dialog" aria-modal="true" aria-labelledby="pdft">
+<div id="pdfbox">
+<div id="pdfhead"><h2 id="pdft">Fiche PDF</h2><button id="pclose" aria-label="Fermer">✕</button></div>
+<p id="pdfmsg">La fiche PDF est prête. Touchez « Télécharger le PDF » pour l’enregistrer, ou utilisez « Partager… » si cette option est disponible.</p>
+<p><a id="pdfl1" class="btnlink">Télécharger le PDF</a><button id="pdfsh" class="btnlink" hidden>Partager…</button></p>
+<p id="pdferr" class="stl"></p>
+<img id="pdfimg" alt="Aperçu de la fiche" hidden style="width:100%;height:auto;border:1px solid var(--text-secondary);border-radius:6px;background:#fff">
+</div>
+</div>
+<script>
+/* Embouchure Lab — embedded application script
+   Sections: state/model · controls · diagrams · PDF worksheets · storage · help · bilingual UI */
+const $=id=>document.getElementById(id);
+const svg=$('fp');
+const S={tongue:.5,lips:.3,vowel:.5};
+const R={tongue:{cx:105,cy:144,min:-90,max:90},vowel:{cx:275,cy:144,min:-80,max:80,inv:true}};
+const V=['ee','ay','ah','oh','oo'];
+let drag=null,applyFrame=0;
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+const qL=l=>(Math.min(4,Math.floor(clamp(l,0,.9999)*5))+.5)/5;
+const qT=t=>t<.34?0:t<.67?.5:1;
+const toAng=(k,v)=>R[k].inv?R[k].max-(R[k].max-R[k].min)*v:R[k].min+(R[k].max-R[k].min)*v;
+const fromAng=(k,a)=>R[k].inv?(R[k].max-a)/(R[k].max-R[k].min):(a-R[k].min)/(R[k].max-R[k].min);
+function snap(){S.tongue=qT(S.tongue);S.lips=qL(S.lips);}
+function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function ang(p,r){return Math.atan2(p.x-r.cx,-(p.y-r.cy))*180/Math.PI;}
+function render(){
+  const ta=R.tongue.min+(R.tongue.max-R.tongue.min)*S.tongue;
+  const va=toAng('vowel',S.vowel);
+  $('tRot').setAttribute('transform','rotate('+ta.toFixed(1)+')');
+  $('vRot').setAttribute('transform','rotate('+va.toFixed(1)+')');
+  $('cap').setAttribute('transform','translate('+(90+200*S.lips).toFixed(1)+' 252)');
+  $('o-tongue').textContent=['arrière','milieu','avant'][Math.round(S.tongue*2)];
+  $('o-lips').textContent='ouverture '+(5-Math.min(4,Math.floor(S.lips*5)))+' / 5';
+  const pos=S.vowel*4,i=Math.min(3,Math.floor(pos)),f=pos-i;
+  $('o-vowel').textContent=f<.12?V[i]:f>.88?V[i+1]:V[i]+' → '+V[i+1]+' ('+Math.round(f*100)+' %)';
+  $('h-tongue').setAttribute('aria-valuemin','0');$('h-tongue').setAttribute('aria-valuemax','2');$('h-tongue').setAttribute('aria-valuenow',String(Math.round(S.tongue*2)));$('h-tongue').setAttribute('aria-valuetext',['arrière','milieu','avant'][Math.round(S.tongue*2)]);
+  $('h-lips').setAttribute('aria-valuemin','1');$('h-lips').setAttribute('aria-valuemax','5');$('h-lips').setAttribute('aria-valuenow',String(5-Math.min(4,Math.floor(S.lips*5))));$('h-lips').setAttribute('aria-valuetext','Ouverture '+(5-Math.min(4,Math.floor(S.lips*5)))+' sur 5');
+  $('h-vowel').setAttribute('aria-valuemin','0');$('h-vowel').setAttribute('aria-valuemax','4');$('h-vowel').setAttribute('aria-valuenow',String(Math.round(S.vowel*4)));$('h-vowel').setAttribute('aria-valuetext',V[Math.round(S.vowel*4)]);
+  if(!$('adv').hidden)drawAir();
+}
+function down(k,e){
+  e.preventDefault();
+  drag=k;
+  if(R[k]){R[k].last=ang(pt(e),R[k]);R[k].acc=toAng(k,S[k]);}
+  svg.setPointerCapture(e.pointerId);
+  move(e);
+}
+function move(e){
+  if(!drag)return;
+  const p=pt(e);
+  if(drag==='lips'){S.lips=qL(clamp((p.x-90)/200,0,1));}
+  else{
+    const r=R[drag];
+    const a=ang(p,r);
+    let d=a-r.last;
+    if(d>180)d-=360;
+    if(d<-180)d+=360;
+    r.last=a;
+    r.acc=clamp((r.acc===undefined?toAng(drag,S[drag]):r.acc)+d,r.min,r.max);
+    S[drag]=fromAng(drag,r.acc);
+    if(drag==='tongue')S.tongue=Math.round(S.tongue*2)/2;
+  }
+  render();
+  touched();
+}
+['tongue','lips','vowel'].forEach(k=>{
+  const h=$('h-'+k);
+  h.addEventListener('pointerdown',e=>down(k,e));
+  h.addEventListener('keydown',e=>{
+    const u={tongue:.5,lips:.2,vowel:.05}[k];
+    const s=(e.key==='ArrowRight'||e.key==='ArrowUp')?u:(e.key==='ArrowLeft'||e.key==='ArrowDown')?-u:0;
+    if(s){e.preventDefault();S[k]=clamp(S[k]+(k==='vowel'?-s:s),0,1);snap();render();touched();}
+  });
+});
+svg.addEventListener('pointermove',move);
+svg.addEventListener('pointerup',()=>{drag=null;});
+svg.addEventListener('pointercancel',()=>{drag=null;});
+document.querySelectorAll('.vl').forEach(t=>t.addEventListener('click',()=>{S.vowel=Number(t.dataset.i)/4;render();touched();}));
+const FR=['do','ré','mi','fa','sol','la','si'],EN='CDEFGAB';
+const LS=[0,0,1,1,2,3,3,4,4,5,5,6],LF=[0,1,1,2,2,3,4,4,5,5,6,6],AC=[0,1,0,1,0,0,1,0,1,0,1,0];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+let flats=false,midi=69;
+const sel=$('notesel');
+function opt(m){
+  const s=m%12,o=Math.floor(m/12)-1;
+  return AC[s]?cap(FR[LS[s]])+'♯'+o+' / '+cap(FR[LF[s]])+'♭'+o:cap(FR[LS[s]])+o;
+}
+function syncRegSelector(){
+  sel.innerHTML='';
+  REGS.forEach((r,i)=>{
+    const e=document.createElement('option');
+    e.value=i;
+    e.textContent='Registre '+(i+1)+' · '+nmS(r[0])+' – '+nmS(r[1]);
+    sel.appendChild(e);
+  });
+  const active=Math.max(0,regOf(midi)-1);
+  sel.value=String(active);
+}
+function drawNote(){
+  const s=midi%12,o=Math.floor(midi/12)-1;
+  const L=flats?LF[s]:LS[s];
+  const acc=AC[s]?(flats?'♭':'♯'):'';
+  const step=(o-4)*7+L-2;
+  const yb=778,cx=228,cy=yb-step*4.5;
+  let g='';
+  const led=y=>'<line x1="'+(cx-11)+'" x2="'+(cx+11)+'" y1="'+y+'" y2="'+y+'" stroke="#2E261B" stroke-width="1.4"/>';
+  if(step<0)for(let k=-2;k>=step;k-=2)g+=led(yb-k*4.5);
+  if(step>=10)for(let k=10;k<=step;k+=2)g+=led(yb-k*4.5);
+  g+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="6.3" ry="4.5" transform="rotate(-20 '+cx+' '+cy+')" fill="#1a1a1a"/>';
+  const up=step<4,sx=up?cx+5.9:cx-5.9;
+  g+='<line x1="'+sx+'" x2="'+sx+'" y1="'+cy+'" y2="'+(up?cy-31:cy+31)+'" stroke="#1a1a1a" stroke-width="1.5"/>';
+  if(acc==='♯')g+='<g transform="translate('+(cx-20)+' '+cy+')" stroke="#1a1a1a" fill="none" stroke-linecap="round"><line x1="-2.5" y1="-11" x2="-2.5" y2="10" stroke-width="1.3"/><line x1="2.5" y1="-12" x2="2.5" y2="9" stroke-width="1.3"/><line x1="-6" y1="-2.5" x2="6" y2="-5" stroke-width="3"/><line x1="-6" y1="4.5" x2="6" y2="2" stroke-width="3"/></g>';
+  if(acc==='♭')g+='<g transform="translate('+(cx-22)+' '+cy+')" stroke="#1a1a1a" fill="none" stroke-linecap="round"><path d="M0 -14 L0 4 C10 -1 9 -9 0 -5" stroke-width="1.7"/></g>';
+  g+='<text x="'+cx+'" y="810" text-anchor="middle" style="font:italic 700 20px Georgia,serif;fill:#1a1a1a">'+dyn+'</text>';
+  // Affichage central : les deux notes limites du registre actif, séparées par une oblique.
+  const ri=regOf(midi), rr=REGS[ri-1];
+  function rangeNote(mm,cx){
+    const ss=mm%12,oo=Math.floor(mm/12)-1, ll=flats?LF[ss]:LS[ss], aa=AC[ss]?(flats?'♭':'♯'):'';
+    const st=(oo-4)*7+ll-2, yy=778-st*4.5;
+    let z='';
+    const ledger=y=>'<line x1="'+(cx-(aa?10:11.2))+'" x2="'+(cx+11.2)+'" y1="'+y+'" y2="'+y+'" stroke="#2E261B" stroke-width="1.4"/>';
+    if(st<0)for(let k=-2;k>=st;k-=2)z+=ledger(778-k*4.5);
+    if(st>=10)for(let k=10;k<=st;k+=2)z+=ledger(778-k*4.5);
+    z+='<path class="head" transform="translate('+(cx-7.60)+' '+yy+') scale(.036 -.036)" fill="#1a1a1a" d="M216 125C83 125 0 70 0 2C0 -65 57 -125 206 -125C370 -125 422 -68 422 2C422 73 309 125 216 125ZM111 63C122 98 159 103 190 103C259 103 314 29 314 -31C314 -38 313 -44 312 -50C307 -75 293 -92 268 -98C258 -101 247 -102 237 -102C228 -102 220 -101 211 -98C194 -93 178 -84 164 -72C156 -65 149 -58 143 -50C123 -27 108 7 108 39C108 47 109 55 111 63Z"/>';
+    // Glyphes Bravura (SMuFL) : 250 unités = 1 interligne ; écart de 0,25 interligne avant la tête.
+    if(aa){
+      const G=aa==='♯'?{w:249,d:'M237 118C244 121 249 129 249 135V206C249 211 246 214 242 214C240 214 239 214 237 213C237 213 217 205 212 204C205 204 198 209 198 217V339C198 345 192 350 184 350C174 350 168 345 168 339V209C167 199 164 186 155 180C143 173 109 159 92 155C83 155 80 167 80 175V295C80 301 73 306 66 306C56 306 50 301 50 295V160C50 146 44 136 38 133C32 130 12 122 12 122C5 120 0 112 0 106V35C0 29 3 26 8 26C9 26 11 27 12 27C12 27 27 33 34 37C35 37 36 38 37 38C44 38 50 28 50 20V-79C50 -90 45 -99 39 -102C33 -104 12 -113 12 -113C5 -115 0 -123 0 -129V-200C0 -206 3 -209 8 -209C9 -209 11 -208 12 -208C12 -208 26 -202 35 -199C36 -198 37 -198 38 -198C45 -198 50 -209 50 -214V-337C50 -343 56 -348 63 -348C73 -348 80 -343 80 -337V-198C80 -185 85 -178 90 -176L151 -151C152 -151 154 -150 155 -150C163 -150 168 -162 168 -168V-293C168 -299 174 -304 181 -304C192 -304 198 -299 198 -293V-151C198 -143 202 -131 209 -128C216 -125 237 -117 237 -117C244 -114 249 -106 249 -100V-29C249 -24 246 -21 242 -21C240 -21 239 -21 237 -22L211 -32C205 -32 198 -26 198 -14V79C198 86 203 105 211 108ZM168 -45C162 -65 115 -85 92 -85C86 -85 81 -83 80 -80C78 -76 77 -54 77 -30C77 1 78 36 80 44C82 61 128 82 153 82C160 82 166 80 168 76C170 71 172 46 172 19C172 -8 170 -36 168 -45Z'}:{w:226,d:'M12 -170C15 -174 18 -175 21 -175C24 -175 27 -173 27 -173C57 -156 81 -129 106 -112C195 -50 226 11 226 57C226 114 182 150 136 153C129 153 122 152 115 150C104 147 92 143 81 136C75 131 64 122 59 122C57 122 56 122 54 123C47 126 43 133 43 140C44 162 50 402 50 422C50 433 41 439 31 439C17 439 1 429 0 411C0 411 4 -160 12 -170ZM47 -81C47 -81 44 -21 44 19C44 35 45 47 46 51C50 63 76 85 90 93C99 98 108 100 116 100C126 100 135 96 141 89C151 78 157 61 157 42C157 24 152 3 140 -18C127 -42 98 -74 68 -93C64 -95 61 -96 58 -96C49 -96 47 -86 47 -81Z'};
+      z+='<path class="alt" transform="translate('+(cx-7.60-3.6-G.w*.036)+' '+yy+') scale(.036 -.036)" fill="#1a1a1a" d="'+G.d+'"/>';
+    }
+    return z;
+  }
+  const lowStep=(Math.floor(rr[0]/12)-1-4)*7+(flats?LF[rr[0]%12]:LS[rr[0]%12])-2;
+  const highStep=(Math.floor(rr[1]/12)-1-4)*7+(flats?LF[rr[1]%12]:LS[rr[1]%12])-2;
+  const lowY=778-lowStep*4.5, highY=778-highStep*4.5;
+  // Oblique dynamique : alignée sur les centres des deux notes, quelle que soit
+  // leur distance verticale. Elle s'arrête avant les têtes de notes pour ne pas les toucher.
+  const noteX1=165, noteX2=290, gap=24, slashX1=noteX1+gap, slashX2=noteX2-gap;
+  const yOnAxis=x=>lowY+(highY-lowY)*((x-noteX1)/(noteX2-noteX1));
+  const slash='<line x1="'+slashX1+'" y1="'+yOnAxis(slashX1)+'" x2="'+slashX2+'" y2="'+yOnAxis(slashX2)+'" stroke="#6b6455" stroke-width=".8" stroke-linecap="round"/>';
+  g=rangeNote(rr[0],165)+slash+rangeNote(rr[1],290);
+  $('noteG').innerHTML=g;
+  const nm=cap(FR[L])+acc+o+' · '+EN[L]+acc+o;
+  const regLabel='Registre '+ri+' · '+cap(nmS(rr[0]))+' – '+cap(nmS(rr[1]));
+  $('nname').textContent=regLabel;
+  $('o-note').textContent=regLabel+' · '+dyn;
+}
+sel.addEventListener('change',()=>{const r=REGS[Number(sel.value)];if(r)midi=r[0];drawNote();applyNote();});
+
+const DY=['pp','p','mf','f','ff'];
+let dyn='mf',dirty=false,custom={};
+function cleanCustom(source){
+  const out={};if(!source||typeof source!=='object'||Array.isArray(source))return out;
+  for(const [k,c] of Object.entries(source)){
+    if(!/^\d{2,3}_(pp|p|mf|f|ff)$/.test(k)||Number(k.split('_')[0])<60||Number(k.split('_')[0])>96||!c||typeof c!=='object')continue;
+    const a=Number(c.tongue),b=Number(c.lips),v=Number(c.vowel);
+    if([a,b,v].every(Number.isFinite))out[k]={tongue:clamp(a,0,1),lips:clamp(b,0,1),vowel:clamp(v,0,1)};
+  }return out;
+}
+try{custom=cleanCustom(JSON.parse(localStorage.getItem('flute-panel-v1')));}catch(e){custom={};}
+const key=()=>midi+'_'+dyn;
+const DEF={"60_pp":[0.0,0.5,0.5],"61_pp":[0.0,0.5,0.5],"62_pp":[0.0,0.5,0.5],"63_pp":[0.0,0.5,0.5],"64_pp":[0.0,0.5,0.5],"65_pp":[0.0,0.5,0.5],"66_pp":[0.0,0.5,0.5],"67_pp":[0.5,0.5,0.25],"60_p":[0.0,0.5,0.75],"61_p":[0.0,0.5,0.75],"62_p":[0.0,0.5,0.75],"63_p":[0.0,0.5,0.75],"64_p":[0.0,0.5,0.75],"65_p":[0.0,0.5,0.75],"66_p":[0.0,0.5,0.75],"67_p":[0.5,0.5,0.5],"60_mf":[0.0,0.3,1.0],"61_mf":[0.0,0.3,1.0],"62_mf":[0.0,0.3,1.0],"63_mf":[0.0,0.3,1.0],"64_mf":[0.0,0.3,1.0],"65_mf":[0.0,0.3,1.0],"66_mf":[0.0,0.3,1.0],"67_mf":[0.5,0.3,0.75],"60_f":[0.0,0.1,1.0],"61_f":[0.0,0.1,1.0],"62_f":[0.0,0.1,1.0],"63_f":[0.0,0.1,1.0],"64_f":[0.0,0.1,1.0],"65_f":[0.0,0.1,1.0],"66_f":[0.0,0.1,1.0],"67_f":[0.5,0.3,0.75],"60_ff":[0.0,0.1,1.0],"61_ff":[0.0,0.1,1.0],"62_ff":[0.0,0.1,1.0],"63_ff":[0.0,0.1,1.0],"64_ff":[0.0,0.1,1.0],"65_ff":[0.0,0.1,1.0],"66_ff":[0.0,0.1,1.0],"67_ff":[0.5,0.1,1.0],"68_pp":[0.5,0.5,0.25],"69_pp":[0.5,0.5,0.25],"70_pp":[0.5,0.5,0.25],"71_pp":[0.5,0.5,0.25],"72_pp":[0.5,0.5,0.25],"73_pp":[0.5,0.5,0.25],"74_pp":[0.5,0.5,0.25],"68_p":[0.5,0.5,0.5],"69_p":[0.5,0.5,0.5],"70_p":[0.5,0.5,0.5],"71_p":[0.5,0.5,0.5],"72_p":[0.5,0.5,0.5],"73_p":[0.5,0.5,0.5],"74_p":[0.5,0.5,0.5],"68_mf":[0.5,0.3,0.75],"69_mf":[0.5,0.3,0.75],"70_mf":[0.5,0.3,0.75],"71_mf":[0.5,0.3,0.75],"72_mf":[0.5,0.3,0.75],"73_mf":[0.5,0.3,0.75],"74_mf":[0.5,0.3,0.75],"68_f":[0.5,0.3,0.75],"69_f":[0.5,0.3,0.75],"70_f":[0.5,0.3,0.75],"71_f":[0.5,0.3,0.75],"72_f":[0.5,0.3,0.75],"73_f":[0.5,0.3,0.75],"74_f":[0.5,0.3,0.75],"68_ff":[0.5,0.1,1.0],"69_ff":[0.5,0.1,1.0],"70_ff":[0.5,0.1,1.0],"71_ff":[0.5,0.1,1.0],"72_ff":[0.5,0.1,1.0],"73_ff":[0.5,0.1,1.0],"74_ff":[0.5,0.1,1.0],"75_pp":[0.5,0.7,0.0],"76_pp":[0.5,0.7,0.0],"77_pp":[0.5,0.7,0.0],"78_pp":[0.5,0.7,0.0],"79_pp":[0.5,0.7,0.0],"75_p":[0.5,0.5,0.25],"76_p":[0.5,0.5,0.25],"77_p":[0.5,0.5,0.25],"78_p":[0.5,0.5,0.25],"79_p":[0.5,0.5,0.25],"75_mf":[0.5,0.5,0.5],"76_mf":[0.5,0.5,0.5],"77_mf":[0.5,0.5,0.5],"78_mf":[0.5,0.5,0.5],"79_mf":[0.5,0.5,0.5],"75_f":[0.5,0.3,0.5],"76_f":[0.5,0.3,0.5],"77_f":[0.5,0.3,0.5],"78_f":[0.5,0.3,0.5],"79_f":[0.5,0.3,0.5],"75_ff":[0.5,0.1,0.75],"76_ff":[0.5,0.1,0.75],"77_ff":[0.5,0.1,0.75],"78_ff":[0.5,0.1,0.75],"79_ff":[0.5,0.1,0.75],"80_pp":[1.0,0.9,0.0],"81_pp":[1.0,0.9,0.0],"82_pp":[1.0,0.9,0.0],"83_pp":[1.0,0.9,0.0],"84_pp":[1.0,0.9,0.0],"85_pp":[1.0,0.9,0.0],"86_pp":[1.0,0.9,0.0],"87_pp":[1.0,0.9,0.0],"88_pp":[1.0,0.9,0.0],"89_pp":[1.0,0.9,0.0],"90_pp":[1.0,0.9,0.0],"91_pp":[1.0,0.9,0.0],"80_p":[1.0,0.7,0.0],"81_p":[1.0,0.7,0.0],"82_p":[1.0,0.7,0.0],"83_p":[1.0,0.7,0.0],"84_p":[1.0,0.7,0.0],"85_p":[1.0,0.7,0.0],"86_p":[1.0,0.7,0.0],"87_p":[1.0,0.7,0.0],"88_p":[1.0,0.7,0.0],"89_p":[1.0,0.7,0.0],"90_p":[1.0,0.7,0.0],"91_p":[1.0,0.7,0.0],"80_mf":[1.0,0.5,0.25],"81_mf":[1.0,0.5,0.25],"82_mf":[1.0,0.5,0.25],"83_mf":[1.0,0.5,0.25],"84_mf":[1.0,0.5,0.25],"85_mf":[1.0,0.5,0.25],"86_mf":[1.0,0.5,0.25],"87_mf":[1.0,0.5,0.25],"88_mf":[1.0,0.5,0.25],"89_mf":[1.0,0.5,0.25],"90_mf":[1.0,0.5,0.25],"91_mf":[1.0,0.5,0.25],"80_f":[1.0,0.3,0.25],"81_f":[1.0,0.3,0.25],"82_f":[1.0,0.3,0.25],"83_f":[1.0,0.3,0.25],"84_f":[1.0,0.3,0.25],"85_f":[1.0,0.3,0.25],"86_f":[1.0,0.3,0.25],"87_f":[1.0,0.3,0.25],"88_f":[1.0,0.3,0.25],"89_f":[1.0,0.3,0.25],"90_f":[1.0,0.3,0.25],"91_f":[1.0,0.3,0.25],"80_ff":[1.0,0.1,0.5],"81_ff":[1.0,0.1,0.5],"82_ff":[1.0,0.1,0.5],"83_ff":[1.0,0.1,0.5],"84_ff":[1.0,0.1,0.5],"85_ff":[1.0,0.1,0.5],"86_ff":[1.0,0.1,0.5],"87_ff":[1.0,0.1,0.5],"88_ff":[1.0,0.1,0.5],"89_ff":[1.0,0.1,0.5],"90_ff":[1.0,0.1,0.5],"91_ff":[1.0,0.1,0.5],"92_pp":[1.0,0.9,0.0],"93_pp":[1.0,0.9,0.0],"94_pp":[1.0,0.9,0.0],"95_pp":[1.0,0.9,0.0],"96_pp":[1.0,0.9,0.0],"92_p":[1.0,0.9,0.0],"93_p":[1.0,0.9,0.0],"94_p":[1.0,0.9,0.0],"95_p":[1.0,0.9,0.0],"96_p":[1.0,0.9,0.0],"92_mf":[1.0,0.7,0.0],"93_mf":[1.0,0.7,0.0],"94_mf":[1.0,0.7,0.0],"95_mf":[1.0,0.7,0.0],"96_mf":[1.0,0.7,0.0],"92_f":[1.0,0.5,0.0],"93_f":[1.0,0.5,0.0],"94_f":[1.0,0.5,0.0],"95_f":[1.0,0.5,0.0],"96_f":[1.0,0.5,0.0],"92_ff":[1.0,0.5,0.24],"93_ff":[1.0,0.5,0.24],"94_ff":[1.0,0.5,0.24],"95_ff":[1.0,0.5,0.24],"96_ff":[1.0,0.5,0.24]};
+const DEFREG=[[60,66],[67,74],[75,79],[80,91],[92,96]];
+/* Valeurs de l'enseignant : note exacte, sinon première note renseignée du même registre. */
+function model(m=midi,dn=dyn){
+  let h=DEF[m+'_'+dn];
+  if(!h){const g=DEFREG.find(x=>m>=x[0]&&m<=x[1]);if(g)for(let n=g[0];n<=g[1]&&!h;n++)h=DEF[n+'_'+dn];}
+  if(h)return {tongue:qT(h[0]),lips:qL(h[1]),vowel:h[2]};
+  const p=(m-60)/36,d=DY.indexOf(dn)-2;
+  let v=.9-.8*p;
+  v+=(.5-v)*.08*d;
+  const r={tongue:.15+.7*p-.04*d,lips:.2+.6*p-.06*d,vowel:v};
+  for(const c in r)r[c]=Math.round(clamp(r[c],0,1)*100)/100;
+  r.tongue=qT(r.tongue);r.lips=qL(r.lips);
+  return r;
+}
+function st(){
+  const nm=$('nname').textContent.split(' · ')[0];
+  $('st').textContent=nm+' · '+dyn+' : '+(dirty?'réglage modifié, non enregistré':custom[key()]?'réglage enregistré par vous':'modèle par défaut');
+}
+function touched(){
+  const g=REGS.find(x=>midi>=x[0]&&midi<=x[1])||[midi,midi];
+  for(let n=g[0];n<=g[1];n++)custom[n+'_'+dyn]={tongue:S.tongue,lips:S.lips,vowel:S.vowel};
+  persist();dirty=false;st();
+}
+function applyNote(now){
+  if(applyFrame)cancelAnimationFrame(applyFrame);
+  const cs=custom[key()],t=cs?{tongue:qT(cs.tongue),lips:qL(cs.lips),vowel:cs.vowel}:model();
+  const a={tongue:S.tongue,lips:S.lips,vowel:S.vowel},t0=performance.now();
+  dirty=false;
+  const f=n=>{
+    const k=now?1:Math.min(1,(n-t0)/300),e=k*(2-k);
+    for(const c in t)S[c]=a[c]+(t[c]-a[c])*e;
+    render();
+    if(k<1)applyFrame=requestAnimationFrame(f);else applyFrame=0;
+  };
+  f(t0);
+  st();
+}
+function persist(){try{localStorage.setItem('flute-panel-v1',JSON.stringify(custom));}catch(e){}}
+$('dynsel').addEventListener('change',e=>{dyn=e.target.value;drawNote();applyNote();});
+$('bsave').onclick=()=>{
+  const spread=$('allregvowel').checked;
+  custom[key()]={tongue:S.tongue,lips:S.lips,vowel:S.vowel};
+  let count=1;
+  if(spread){
+    const reg=REGS.find(r=>midi>=r[0]&&midi<=r[1]);
+    if(reg){
+      for(let m=reg[0];m<=reg[1];m++){
+        if(m===midi)continue;
+        const k=m+'_'+dyn,old=custom[k],base=old||model(m,dyn);
+        custom[k]={tongue:base.tongue,lips:base.lips,vowel:S.vowel};count++;
+      }
+    }
+  }
+  persist();dirty=false;st();
+  if(spread){const reg=REGS.find(r=>midi>=r[0]&&midi<=r[1]);$('st').textContent+=reg?' · voyelle appliquée à '+count+' notes du registre ('+dyn+')':' · note hors registre : réglage enregistré uniquement pour cette note';}
+};
+$('breset').onclick=()=>{const g=REGS.find(x=>midi>=x[0]&&midi<=x[1])||[midi,midi];for(let n=g[0];n<=g[1];n++)delete custom[n+'_'+dyn];persist();applyNote();};
+$('bexp').onclick=()=>{
+  const out={};
+  for(const k in custom){const c=custom[k];out[k]={langue:Math.round(c.tongue*100),levres:Math.round(c.lips*100),voyelle:Math.round(c.vowel*100)};}
+  const blob=new Blob([JSON.stringify({format:'embouchure-lab',version:1,registres:REGS.map(r=>({debut:r[0],fin:r[1]})),legende:'clé = numéro MIDI_nuance ; arrière de la langue 0=position arrière 100=position avant ; levres 0=grand ovale 100=petit ovale ; voyelle 0=ee 100=oo',reglages:out},null,1)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='embouchure-lab-reglages.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+$('bimp').onclick=()=>$('fimp').click();
+$('fimp').onchange=e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(rd.result),r=d.reglages||{};
+      if(Array.isArray(d.registres)){const nr=d.registres.map(x=>[x.debut,x.fin]);if(regValid(nr)){REGS=nr;try{localStorage.setItem('flute-regs',JSON.stringify(REGS));}catch(e){}syncRegSelector();}}
+      for(const k in r){
+        const c=r[k];
+        if(!/^\d{2,3}_(pp|p|mf|f|ff)$/.test(k)||!c||typeof c!=='object'||![c.langue,c.levres,c.voyelle].every(x=>Number.isFinite(Number(x))))continue;
+        custom[k]={tongue:clamp(Number(c.langue)/100,0,1),lips:clamp(Number(c.levres)/100,0,1),vowel:clamp(Number(c.voyelle)/100,0,1)};
+      }
+      persist();applyNote();
+    }catch(x){$('st').textContent='Fichier illisible.';}
+  };
+  rd.readAsText(f);
+  e.target.value='';
+};
+
+/* Diagrams and acoustic/airflow visualisation */
+function palY(x){
+  let lo=0,hi=1;
+  for(let i=0;i<22;i++){
+    const m=(lo+hi)/2,u=1-m;
+    const bx=u*u*u*40+3*u*u*m*60+3*u*m*m*230+m*m*m*322;
+    if(bx<x)lo=m;else hi=m;
+  }
+  const m=(lo+hi)/2,u=1-m;
+  return u*u*u*104+3*u*u*m*38+3*u*m*m*20+m*m*m*54;
+}
+function drawAir(){
+  const d=DY.indexOf(dyn)-2;
+  const jx=-8*(1-S.tongue);
+  $('llip').setAttribute('transform','translate('+jx.toFixed(1)+' 0)');
+  const t=clamp(3+9*(1-S.lips)+.6*d,2,13);
+  const s=.6*S.vowel+.4*(1-S.tongue),alpha=70-30*s,th=(90-alpha)*Math.PI/180;
+  const sp=clamp(.45+.55*S.lips+.25*S.tongue+.12*d,.3,1.6);
+  const x0=170+jx,yl=36,xe=246,yE=58,y0=yl-t/2,len=(xe-x0)/Math.cos(th);
+  const ux=Math.cos(th),uy=Math.sin(th),nx=-uy,ny=ux,w1=t+len*.07;
+  const P=(s,o)=>[x0+ux*s+nx*o,y0+uy*s+ny*o];
+  const f=q=>q[0].toFixed(1)+','+q[1].toFixed(1);
+  const a=P(-22,-t/2),b=P(len,-w1/2),c=P(len,w1/2),e=P(-22,t/2);
+  $('jet').setAttribute('points',[a,b,c,e].map(f).join(' '));
+  const yb=yl-t;
+  $('ulip').setAttribute('d','M104 -50 L158 -50 C161 '+(yb-38)+' 167 '+(yb-32)+' 167 '+(yb-24)+' C166 '+(yb-20)+' 164 '+(yb-14)+' 166 '+(yb-7)+' C169.5 '+(yb-6)+' 173.5 '+(yb-3)+' 171 '+(yb-0.5)+' C170 '+yb+' 168.5 '+yb+' 166 '+yb+' L124 '+yb+' C112 '+yb+' 104 '+(yb-10)+' 104 '+(yb-22)+' Z');
+  $('ulipW').setAttribute('d','M126 '+(yb-2)+' L166 '+(yb-2));
+  $('ulipH').setAttribute('d','M128 '+(yb-3.3)+' L162 '+(yb-3.3));
+  $('ulipV').setAttribute('d','M166 '+(yb-7)+' C169.5 '+(yb-6)+' 173.5 '+(yb-3)+' 171 '+(yb-0.5)+' C170 '+yb+' 168.5 '+yb+' 166 '+yb);
+  const ax=$('axis');ax.setAttribute('x1',x0);ax.setAttribute('x2',x0);ax.setAttribute('y1',y0-6);ax.setAttribute('y2',y0+62);
+  [-.5,0,.5].forEach((k,i)=>{
+    const p=P(-22,k*t),q=P(len,k*w1),l=$('f'+i);
+    l.setAttribute('x1',p[0]);l.setAttribute('y1',p[1]);l.setAttribute('x2',q[0]);l.setAttribute('y2',q[1]);
+    l.style.animationDuration=(1.1/sp).toFixed(2)+'s';
+  });
+  const top=b[1],bot=c[1],fi=clamp((bot-yE)/(bot-top),0,1);
+  const yi=(Math.max(top,yE)+bot)/2,yo=(top+Math.min(bot,yE))/2;
+  const pin=$('pin'),pout=$('pout');
+  pin.setAttribute('d','M'+(xe-6)+' '+yi.toFixed(1)+' Q'+(xe-1)+' '+(yi+24).toFixed(1)+' '+(xe-14)+' '+(yi+54).toFixed(1));
+  pin.setAttribute('stroke-width',(fi*w1).toFixed(1));
+  pin.style.display=fi>.04?'inline':'none';
+  const to=Math.tan(Math.min(th-35*Math.PI/180,0));
+  pout.setAttribute('d','M'+(xe+2)+' '+yo.toFixed(1)+' L'+(xe+36)+' '+(yo+36*to).toFixed(1));
+  pout.setAttribute('stroke-width',((1-fi)*w1).toFixed(1));
+  pout.style.display=fi<.96?'inline':'none';
+  const off=(top+bot)/2-yE;
+  const xr=48+26*S.tongue,hx=110+150*S.tongue,hh=.2+.8*Math.pow(Math.abs(2*S.vowel-1),1.1);
+  const pal=palY(hx),hy=Math.min(122,pal+10+56*(1-hh)),tx=304+jx;
+  $('tongue').setAttribute('d','M'+xr.toFixed(1)+' 138 C'+(xr+4).toFixed(1)+' 114 '+(hx-62).toFixed(1)+' '+(hy+16).toFixed(1)+' '+hx.toFixed(1)+' '+hy.toFixed(1)+' C'+(hx+44).toFixed(1)+' '+(hy-2).toFixed(1)+' 278 112 '+tx+' 114 L'+tx+' 138 Z');
+  const tl=$('tlabel');
+  tl.setAttribute('x',hx.toFixed(1));tl.setAttribute('y',(hy+(138-hy)/2+4).toFixed(1));
+  const T=[];
+  const bz=(p0,p1,p2,p3)=>{for(let i=0;i<=40;i++){const m=i/40,u=1-m;T.push([u*u*u*p0[0]+3*u*u*m*p1[0]+3*u*m*m*p2[0]+m*m*m*p3[0],u*u*u*p0[1]+3*u*u*m*p1[1]+3*u*m*m*p2[1]+m*m*m*p3[1]]);}};
+  bz([xr,138],[xr+4,114],[hx-62,hy+16],[hx,hy]);
+  bz([hx,hy],[hx+44,hy-2],[278,112],[tx,114]);
+  const topY=x=>{let y=138;for(const q of T)if(Math.abs(q[0]-x)<5&&q[1]<y)y=q[1];return y;};
+  const g=.55*t,yu=86-g/2,yt=86+g/2;
+  const pts=[];
+  for(let x=42;x<=306;x+=6)pts.push([x,palY(x)+1]);
+  pts.push([311,palY(311)+1],[311,70],[322,70],[322,yu],[362,yu],[362,yt],[322+jx,yt],[322+jx,106],[312+jx,106],[312+jx,138],[tx,138],[tx,114]);
+  for(let x=Math.floor(tx/6)*6-6;x>=xr+4;x-=6)pts.push([x,topY(x)-1]);
+  pts.push([xr,138],[xr+4,176],[42,176]);
+  const ad='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z';
+  $('mairF').setAttribute('d',ad);$('mairC').setAttribute('d',ad);
+  document.querySelectorAll('.mfl').forEach(l=>{l.style.animationDuration=(1.1/sp).toFixed(2)+'s';});
+  $('mulg').setAttribute('transform','translate(265.9 '+yu.toFixed(1)+') scale(.55)');
+  $('mllg').setAttribute('transform','translate('+(265.4+jx).toFixed(1)+' '+(yt-5.5).toFixed(1)+') scale(.55)');
+  $('mwall').setAttribute('d','M40 104 L40 176 M'+(xr+4).toFixed(1)+' 176 L'+xr.toFixed(1)+' 138 L322 138');
+  $('tlow').setAttribute('x',(312+jx).toFixed(1));
+}
+$('badv').onclick=()=>{
+  const a=$('adv');
+  a.hidden=!a.hidden;
+  $('badv').classList.toggle('on',!a.hidden);
+  $('badv').setAttribute('aria-expanded',String(!a.hidden));
+  $('badv').textContent=a.hidden?'Schémas':'Fermer les schémas';
+  document.body.classList.toggle('advon',!a.hidden);
+  if(!a.hidden)drawAir();
+  fit();
+};
+function fit(){
+  const vw=document.documentElement.clientWidth,vh=window.innerHeight;
+  const land=vw>vh*1.15;
+  $('app').classList.toggle('land',land);
+  let pw,ph;
+  if(land){ph=Math.max(220,vh-12);pw=ph*380/504;}else{const pc=$('pcol'),cs=getComputedStyle(pc);const pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);pw=Math.max(220,$('app').clientWidth-pad);ph=pw*504/380;}
+  const w=$('wrap');
+  w.style.height=ph+'px';w.style.width=pw+'px';
+  const fs=Math.max(11,Math.round(16*pw/380));
+  document.querySelectorAll('.ctl').forEach(c=>{c.style.fontSize=(c.id==='acc'?Math.round(fs*1.1):fs)+'px';});
+}
+window.addEventListener('resize',fit,{passive:true});
+window.addEventListener('orientationchange',()=>setTimeout(fit,250),{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',fit,{passive:true});
+if(window.ResizeObserver)new ResizeObserver(fit).observe($('rcol'));
+$('rcol').addEventListener('toggle',fit,true);
+
+/* Pedagogical learning pathway (FR) */
+const lessonSteps=[
+ {title:'1. Choisir un registre et une nuance',text:'Choisissez un registre, puis une nuance (de pp à ff). Les trois réglages se placent sur les valeurs conseillées par le modèle pour cette combinaison.',tip:'À observer : repérez les positions de départ avant de toucher aux commandes.',target:'notesel',label:'Choisir le registre'},
+ {title:'2. Observer la position de l’arrière de la langue',text:'Explorez les trois positions proposées pour l’arrière de la langue : vers l’arrière, au milieu et vers l’avant. Le réglage concerne uniquement cette partie de la langue, et non la langue entière. Observez le changement sur le schéma et notez ce que vous ressentez lorsque vous jouez.',tip:'Essayez de ne modifier que la position de l’arrière de la langue pendant cette étape, afin de mieux percevoir son influence.',target:'h-tongue',label:'Régler l’arrière de la langue'},
+ {title:'3. Explorer les voyelles',text:'Faites varier la voyelle de oo à ee. Vous pouvez utiliser le sélecteur ou toucher directement une voyelle. Comparez les positions sans chercher une valeur universelle.',tip:'Question d’écoute : le son vous paraît-il plus ouvert, plus focalisé ou simplement différent ?',target:'h-vowel',label:'Choisir une voyelle'},
+ {title:'4. Ajuster l’ouverture des lèvres',text:'Essayez les cinq positions, de l’ovale le plus grand au plus petit. Procédez par petits changements et observez le schéma.',tip:'Gardez la note, la nuance et les autres réglages constants pour comparer plus clairement.',target:'h-lips',label:'Régler les lèvres'},
+ {title:'5. Observer, enregistrer et poursuivre',text:'Ouvrez les schémas pour observer les coupes du tube et de la bouche. Quand vous avez trouvé une combinaison intéressante, touchez « Enregistrer ce réglage » pour le registre et la nuance sélectionnés.',tip:'Exportez régulièrement vos réglages pour les conserver.',target:'badv',label:'Ouvrir les schémas'}
+];
+let lessonIndex=0;
+function renderLesson(){
+ const step=lessonSteps[lessonIndex];
+ $('lesson-count').textContent='Étape '+(lessonIndex+1)+' sur '+lessonSteps.length;
+ $('lesson-progress').textContent=lessonSteps.map((_,i)=>i<=lessonIndex?'●':'○').join(' ');
+ $('lesson-fill').style.width=((lessonIndex+1)/lessonSteps.length*100)+'%';
+ $('lesson-title').textContent=step.title;$('lesson-text').textContent=step.text;
+ $('lesson-tip').innerHTML='<b>À retenir :</b> '+step.tip;
+ $('lesson-target').textContent=step.label;
+ $('lesson-prev').disabled=lessonIndex===0;
+ $('lesson-next').textContent=lessonIndex===lessonSteps.length-1?'Recommencer ↻':'Étape suivante →';
+}
+$('lesson-prev').onclick=()=>{if(lessonIndex>0){lessonIndex--;renderLesson();}};
+$('lesson-next').onclick=()=>{lessonIndex=lessonIndex===lessonSteps.length-1?0:lessonIndex+1;renderLesson();};
+$('lesson-target').onclick=()=>{
+ const id=lessonSteps[lessonIndex].target;
+ $('help').hidden=true;
+ if(id==='badv'){$('badv').click();return;}
+ const target=$(id);if(target){target.focus();target.scrollIntoView({behavior:'smooth',block:'center'});}
+};
+renderLesson();
+
+$('bhelp').onclick=()=>{$('help').hidden=false;$('hclose').focus();};
+$('hclose').onclick=()=>{$('help').hidden=true;};
+$('help').addEventListener('click',e=>{if(e.target===$('help'))$('help').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('help').hidden=true;$('reg').hidden=true;}});
+
+const REGDEF=[[60,66],[67,74],[75,79],[80,91],[92,96]];
+function regValid(a){return Array.isArray(a)&&a.length>=1&&a.length<=6&&a.every((r,i)=>Array.isArray(r)&&Number.isInteger(r[0])&&Number.isInteger(r[1])&&r[0]>=60&&r[1]<=96&&r[0]<=r[1]&&(i===0||r[0]>a[i-1][1]));}
+let REGS=REGDEF.map(r=>r.slice());
+try{const sr=JSON.parse(localStorage.getItem('flute-regs'));if(regValid(sr))REGS=sr.map(r=>[r[0],r[1]]);}catch(e){}
+const nmS=m=>FR[LS[m%12]]+(AC[m%12]?'♯':'')+(Math.floor(m/12)-1);
+function regOf(m){const i=REGS.findIndex(r=>m>=r[0]&&m<=r[1]);return i<0?0:i+1;}
+syncRegSelector();
+let regDraft=[];
+function regBuild(){
+  const L=$('reglist');L.innerHTML='';
+  regDraft.forEach((r,i)=>{
+    const row=document.createElement('div');row.className='regrow';
+    row.innerHTML='<b>Registre '+(i+1)+'</b>';
+    ['de','à'].forEach((lab,k)=>{
+      const t=document.createElement('span');t.textContent=lab;row.appendChild(t);
+      const s=document.createElement('select');
+      for(let m=60;m<=96;m++){const o=document.createElement('option');o.value=m;o.textContent=nmS(m);s.appendChild(o);}
+      s.value=r[k];s.onchange=()=>{r[k]=Number(s.value);};row.appendChild(s);
+    });
+    if(regDraft.length>1){const b=document.createElement('button');b.textContent='Supprimer';b.onclick=()=>{regDraft.splice(i,1);regBuild();};row.appendChild(b);}
+    L.appendChild(row);
+  });
+  $('regadd').disabled=regDraft.length>=6;
+}
+$('breg').onclick=()=>{regDraft=REGS.map(r=>r.slice());$('regmsg').textContent='';regBuild();$('reg').hidden=false;$('rclose').focus();};
+$('rclose').onclick=()=>{$('reg').hidden=true;};
+$('reg').addEventListener('click',e=>{if(e.target===$('reg'))$('reg').hidden=true;});
+$('regadd').onclick=()=>{
+  const last=regDraft[regDraft.length-1];
+  if(last[1]>=96){$('regmsg').textContent='Il n’y a plus de notes disponibles après do7.';return;}
+  const a=last[1]+1;regDraft.push([a,Math.min(96,a+4)]);$('regmsg').textContent='';regBuild();
+};
+$('regdef').onclick=()=>{regDraft=REGDEF.map(r=>r.slice());$('regmsg').textContent='';regBuild();};
+$('regok').onclick=()=>{
+  if(!regValid(regDraft)){$('regmsg').textContent='Limites incorrectes : chaque registre doit commencer après la fin du précédent, et sa première note ne peut pas dépasser sa dernière.';return;}
+  const oldRegs=REGS,upd={};
+  regDraft.forEach((g,k)=>{
+    const moved=[];let ref=null;
+    for(let n=g[0];n<=g[1];n++){
+      const was=oldRegs.findIndex(x=>n>=x[0]&&n<=x[1]);
+      if(was===k){if(ref===null)ref=n;}else moved.push(n);
+    }
+    if(ref===null||!moved.length)return;
+    for(const dy of DY){const c=custom[ref+'_'+dy]||model(ref,dy);moved.forEach(n=>upd[n+'_'+dy]={tongue:c.tongue,lips:c.lips,vowel:c.vowel});}
+  });
+  Object.assign(custom,upd);
+  REGS=regDraft.map(r=>r.slice());
+  try{localStorage.setItem('flute-regs',JSON.stringify(REGS));}catch(e){}
+  syncRegSelector();drawNote();persist();applyNote();$('reg').hidden=true;st();
+};
+
+const PDF_WH=[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 761, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500],PDF_WB=[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 761, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556];
+const PDF_G={"clef": "0 87 m 0 138 9 185 26 228 c 43 271 66 312 94 350 c 123 388 155 424 190 456 c 225 490 261 521 297 551 c 303 556 306 560 307 562 c 308 565 307 569 306 575 c 303 596 300 621 296 650 c 294 680 292 710 292 739 c 292 765 294 792 297 820 c 300 848 306 876 314 903 c 321 930 331 956 344 982 c 356 1006 371 1029 390 1050 c 400 1061 412 1072 424 1082 c 438 1093 448 1098 455 1098 c 460 1098 468 1092 480 1082 c 490 1070 500 1059 507 1048 c 528 1018 544 983 555 942 c 566 901 572 859 572 815 c 572 777 567 740 558 706 c 548 670 534 637 518 605 c 500 573 480 543 458 514 c 434 486 409 459 382 434 c 379 431 376 428 376 426 c 374 425 375 421 376 415 c 401 270 l 402 261 404 255 406 254 c 409 253 417 252 430 252 c 467 252 500 246 530 232 c 559 220 584 202 606 180 c 626 157 643 132 654 102 c 665 74 671 43 671 11 c 671 -46 656 -94 625 -136 c 594 -176 554 -207 503 -227 c 496 -230 491 -232 490 -234 c 489 -234 489 -238 490 -244 c 493 -259 496 -276 499 -296 c 502 -314 506 -334 508 -353 c 512 -372 514 -391 516 -410 c 518 -428 519 -444 519 -458 c 519 -501 512 -535 498 -561 c 483 -587 466 -607 446 -622 c 425 -636 404 -646 381 -650 c 358 -656 339 -658 322 -658 c 284 -658 253 -652 228 -642 c 204 -630 185 -617 170 -600 c 156 -584 146 -566 140 -548 c 135 -528 132 -511 132 -495 c 132 -464 141 -437 160 -414 c 179 -391 205 -380 239 -380 c 270 -380 293 -390 310 -410 c 327 -430 335 -454 335 -482 c 335 -511 328 -533 313 -548 c 298 -562 283 -571 268 -576 c 257 -579 248 -582 244 -584 c 238 -587 236 -590 236 -593 c 236 -600 242 -606 256 -612 c 268 -619 289 -622 316 -622 c 331 -622 347 -620 366 -617 c 384 -614 401 -606 418 -594 c 434 -583 448 -566 458 -544 c 470 -523 475 -493 475 -456 c 475 -444 474 -430 472 -414 c 471 -398 469 -381 466 -363 c 463 -345 460 -327 458 -308 c 454 -289 451 -272 448 -255 c 447 -249 445 -246 444 -245 c 442 -244 438 -245 433 -246 c 423 -248 412 -250 400 -250 c 387 -252 375 -252 364 -252 c 303 -252 249 -242 204 -224 c 158 -204 120 -179 90 -148 c 60 -117 38 -80 22 -40 c 8 2 0 44 0 87 c h 368 -216 m 387 -216 406 -214 424 -211 c 431 -210 436 -208 438 -207 c 439 -206 439 -202 438 -197 c 388 101 l 387 106 385 110 383 110 c 381 112 376 111 368 109 c 337 100 313 86 295 66 c 277 45 268 21 268 -8 c 268 -31 275 -53 288 -72 c 301 -91 319 -106 340 -115 c 343 -116 347 -118 350 -120 c 353 -122 355 -125 355 -128 c 355 -135 351 -139 343 -139 c 340 -139 335 -138 330 -137 c 325 -136 320 -134 316 -133 c 282 -122 254 -101 233 -70 c 212 -39 201 -1 201 44 c 201 87 214 126 240 162 c 267 197 302 223 346 238 c 355 241 360 244 362 246 c 362 247 362 253 361 262 c 340 390 l 339 395 337 398 336 399 c 335 400 331 398 326 394 c 303 375 279 355 254 334 c 230 313 203 286 173 252 c 152 229 136 206 124 184 c 111 163 102 142 96 123 c 89 104 85 85 83 68 c 81 51 80 35 80 20 c 80 -15 87 -46 100 -76 c 114 -104 134 -129 158 -150 c 184 -171 214 -187 249 -198 c 284 -210 324 -216 368 -216 c h 343 599 m 345 588 349 585 356 591 c 376 608 396 627 416 647 c 437 667 456 688 472 710 c 490 733 503 756 514 782 c 525 806 530 833 530 861 c 530 889 524 910 512 923 c 501 936 487 943 470 943 c 455 943 439 937 424 926 c 408 914 394 897 380 876 c 368 854 357 828 349 796 c 341 766 337 730 337 691 c 337 675 338 659 338 643 c 340 627 341 612 343 599 c h 430 103 m 479 -182 l 480 -188 482 -191 484 -192 c 485 -193 489 -191 495 -188 c 523 -174 546 -155 563 -130 c 580 -106 589 -78 589 -46 c 589 -24 585 -4 578 16 c 570 34 559 51 546 66 c 532 81 516 92 498 101 c 480 110 461 115 441 117 c 435 118 431 117 430 115 c 429 113 429 109 430 103 c h", "note": "216 125 m 239 125 263 122 288 116 c 312 110 334 102 354 90 c 374 80 390 66 403 52 c 416 36 422 20 422 2 c 422 -15 418 -32 412 -48 c 404 -63 392 -77 376 -88 c 358 -99 336 -108 309 -115 c 282 -122 247 -125 206 -125 c 169 -125 137 -122 111 -114 c 85 -108 64 -98 47 -86 c 30 -75 18 -61 11 -46 c 4 -31 0 -15 0 2 c 0 36 19 65 58 89 c 97 113 149 125 216 125 c h 108 39 m 108 23 111 7 118 -9 c 125 -25 133 -39 143 -50 c 154 -64 168 -76 184 -86 c 202 -97 219 -102 237 -102 c 249 -102 259 -101 268 -98 c 285 -94 296 -86 304 -73 c 310 -60 314 -46 314 -31 c 314 -16 311 -1 304 15 c 298 31 289 46 278 58 c 267 72 254 82 238 90 c 224 99 207 103 190 103 c 175 103 159 101 143 96 c 127 91 116 80 111 63 c 109 55 108 47 108 39 c h", "sharp": "0 -129 m 0 -126 1 -122 4 -120 c 6 -116 9 -114 12 -113 c 16 -111 20 -109 23 -108 c 26 -107 30 -106 32 -104 c 36 -104 38 -103 39 -102 c 46 -99 50 -91 50 -79 c 50 20 l 50 24 49 28 46 32 c 43 36 40 38 37 38 c 36 38 36 38 36 38 c 35 37 35 37 34 37 c 33 36 28 34 22 30 c 14 28 10 26 8 26 c 3 26 0 29 0 35 c 0 106 l 0 109 1 112 4 116 c 6 118 9 121 12 122 c 16 123 20 125 23 126 c 31 130 36 132 38 133 c 46 137 50 146 50 160 c 50 295 l 50 302 55 306 66 306 c 69 306 72 305 76 303 c 78 301 80 298 80 295 c 80 175 l 80 171 81 167 82 162 c 84 157 87 155 92 155 c 101 157 112 161 126 166 c 139 172 149 177 155 180 c 160 183 163 188 164 193 c 166 198 167 204 168 209 c 168 339 l 168 346 173 350 184 350 c 193 350 198 346 198 339 c 198 217 l 198 213 200 210 202 208 c 206 205 209 204 212 204 c 213 205 215 205 218 206 c 221 207 223 208 226 209 c 229 210 233 212 237 213 c 238 214 240 214 242 214 c 247 214 249 211 249 206 c 249 135 l 249 127 245 121 237 118 c 211 108 l 207 107 204 102 202 95 c 199 88 198 82 198 79 c 198 -14 l 198 -20 199 -24 202 -28 c 205 -30 208 -32 211 -32 c 237 -22 l 238 -21 240 -21 242 -21 c 247 -21 249 -24 249 -29 c 249 -100 l 249 -108 245 -114 237 -117 c 233 -118 229 -120 226 -121 c 219 -125 213 -127 209 -128 c 206 -129 203 -132 201 -138 c 199 -142 198 -147 198 -151 c 198 -293 l 198 -300 192 -304 181 -304 c 172 -304 168 -300 168 -293 c 168 -168 l 168 -165 167 -161 164 -156 c 162 -152 159 -150 155 -150 c 154 -150 154 -150 153 -150 c 152 -151 152 -151 151 -151 c 90 -176 l 83 -179 80 -186 80 -198 c 80 -337 l 80 -344 74 -348 63 -348 c 54 -348 50 -344 50 -337 c 50 -214 l 50 -211 49 -208 46 -204 c 44 -200 41 -198 38 -198 c 37 -198 36 -198 35 -199 c 33 -200 31 -201 28 -202 c 25 -203 23 -204 20 -205 c 17 -206 15 -207 12 -208 c 11 -208 11 -208 10 -208 c 9 -209 9 -209 8 -209 c 3 -209 0 -206 0 -200 c h 80 -80 m 81 -83 85 -85 92 -85 c 98 -85 105 -84 113 -82 c 121 -79 129 -76 136 -72 c 144 -69 151 -65 157 -60 c 163 -55 167 -50 168 -45 c 169 -40 170 -32 171 -20 c 172 -7 172 6 172 19 c 172 32 172 44 171 56 c 170 66 169 73 168 76 c 166 80 161 82 153 82 c 147 82 140 81 132 78 c 123 76 115 73 108 70 c 101 66 94 62 89 57 c 84 52 81 48 80 44 c 79 40 78 30 78 16 c 77 0 77 -15 77 -30 c 77 -42 77 -53 78 -62 c 78 -72 79 -78 80 -80 c h"};
+let lastPdfContent='';
+function makeSheetPdf(D){
+  const M=72/25.4,PW=841.89,PH=595.28,o=[];
+  const f=n=>(+n).toFixed(2);
+  const MAP={'–':150,'’':146,'‘':145,'“':147,'”':148,'…':133};
+  const enc=ch=>{const c=ch.charCodeAt(0);return (c>=32&&c<=126)||(c>=160&&c<=255)?c:(MAP[ch]||63);};
+  const cw_=(c,b)=>(b?PDF_WB:PDF_WH)[c-32]||500;
+  const tok=s=>s.split(/(→|♯)/).filter(x=>x!=='');
+  const tw=(s,size,b)=>tok(s).reduce((a,t)=>t==='→'?a+size*0.9:t==='♯'?a+size*0.34:a+[...t].reduce((q,ch)=>q+cw_(enc(ch),b),0)*size/1000,0);
+  const esc=s=>[...s].map(ch=>{const x=String.fromCharCode(enc(ch));return (x==='('||x===')'||x==='\\')?'\\'+x:x;}).join('');
+  const rgb=h=>[1,3,5].map(i=>f(parseInt(h.substr(i,2),16)/255)).join(' ');
+  let cf='0 0 0';
+  const fillc=h=>{cf=rgb(h);o.push(cf+' rg');},strokec=h=>o.push(rgb(h)+' RG');
+  const lw=w=>o.push(f(w)+' w'),dash=a=>o.push(a?'['+a+' '+a+'] 0 d':'[] 0 d');
+  const X=v=>f(v*M);
+  const L=(x1,y1,x2,y2)=>o.push(X(x1)+' '+X(y1)+' m '+X(x2)+' '+X(y2)+' l S');
+  const R=(x,y,w,h,op)=>o.push(X(x)+' '+X(y)+' '+X(w)+' '+X(h)+' re '+op);
+  const E=(cx,cy,rx,ry,op)=>{const k=.5523,a=cx*M,b=cy*M,p=rx*M,q=ry*M,P=(u,v)=>f(u)+' '+f(v);
+    o.push(P(a+p,b)+' m '+P(a+p,b+k*q)+' '+P(a+k*p,b+q)+' '+P(a,b+q)+' c '+P(a-k*p,b+q)+' '+P(a-p,b+k*q)+' '+P(a-p,b)+' c '+P(a-p,b-k*q)+' '+P(a-k*p,b-q)+' '+P(a,b-q)+' c '+P(a+k*p,b-q)+' '+P(a+p,b-k*q)+' '+P(a+p,b)+' c h '+op);};
+  const RR=(x,y,w,h,r,op)=>{x*=M;y*=M;w*=M;h*=M;r*=M;const k=.5523*r,P=(u,v)=>f(u)+' '+f(v);
+    o.push(P(x+r,y)+' m '+P(x+w-r,y)+' l '+P(x+w-r+k,y)+' '+P(x+w,y+r-k)+' '+P(x+w,y+r)+' c '+P(x+w,y+h-r)+' l '+P(x+w,y+h-r+k)+' '+P(x+w-r+k,y+h)+' '+P(x+w-r,y+h)+' c '+P(x+r,y+h)+' l '+P(x+r-k,y+h)+' '+P(x,y+h-r+k)+' '+P(x,y+h-r)+' c '+P(x,y+r)+' l '+P(x,y+r-k)+' '+P(x+r-k,y)+' '+P(x+r,y)+' c h '+op);};
+  const G=(k,size,x,y)=>{const sc=(size/1000).toFixed(5);o.push('q '+sc+' 0 0 '+sc+' '+X(x)+' '+X(y)+' cm '+PDF_G[k]+' f Q');};
+  const PDF_EN={
+    'Fiche d’embouchure par registres':'Embouchure worksheet by register','Enseignant :':'Teacher:','Élève :':'Student:','Date :':'Date:',
+    'Titre ou objectif :':'Title or objective:',
+    
+    'Registre ':'Register ','et plus':'and above','Voyelle':'Vowel cue','à écrire (ex. ee, ay→ah)':'write in (e.g. ee, ay→ah)',
+    'Arrière de la':'Back of the','langue':'tongue','cocher une position':'mark one position','Lèvres':'Lip aperture','noircir un ovale':'shade one oval',
+    'Origine':'Setting source','arrière':'back','milieu':'middle','avant':'front','Modèle par défaut':'Default model','Enseignant':'Teacher-set','Source :':'Source:',
+    'réglages de l’enseignant':'teacher-set settings','modèle par défaut':'default model','enseignant + modèle par défaut':'teacher-set + default model',
+    'taille relative de':'relative size of','l’ouverture entre':'the aperture between','les lèvres':'the lips','(noircir un ovale)':'(shade one oval)',
+    'Système de voyelles :':'Vowel-cue system:','anglais (ee, ay, ah, oh, oo)':'English vowel cues (ee, ay, ah, oh, oo)','autre :':'other:',
+    'Une flèche (ee→ay) indique un mélange entre deux voyelles.':'An arrow (ee→ay) indicates a blend between two vowel cues.',
+    'Commentaires de l’enseignant':'Teacher’s notes'};
+  const T=(s,x,y,size,font,al)=>{
+    if(APP_LANG==='en') s=PDF_EN[s]||(s.startsWith('Registre ')?'Register '+s.slice(9):s);
+    const b=font==='B',w=tw(s,size,b)/M;let cx=al==='c'?x-w/2:al==='r'?x-w:x;
+    for(const t of tok(s)){
+      if(t==='→'){const aw=size*0.9/M,yy=y+size*0.33/M,hd=size*0.26/M;
+        o.push('q '+cf+' RG '+f(size*0.06)+' w '+X(cx+aw*0.06)+' '+X(yy)+' m '+X(cx+aw*0.9)+' '+X(yy)+' l S '+X(cx+aw*0.94)+' '+X(yy)+' m '+X(cx+aw*0.94-hd)+' '+X(yy+hd*0.6)+' l '+X(cx+aw*0.94-hd)+' '+X(yy-hd*0.6)+' l h f Q');cx+=aw;}
+      else if(t==='♯'){G('sharp',size*1.07,cx+size*0.03/M,y+size*0.34/M);cx+=size*0.34/M;}
+      else{o.push('BT /'+(b?'F2':'F1')+' '+f(size)+' Tf '+X(cx)+' '+X(y)+' Td ('+esc(t)+') Tj ET');cx+=[...t].reduce((q,ch)=>q+cw_(enc(ch),b),0)*size/1000/M;}
+    }};
+  const INK='#2E261B',GREY='#6b6455',WHITE='#FFFFFF';
+  const FR=['do','ré','mi','fa','sol','la','si'],EN=['C','D','E','F','G','A','B'],LS=[0,0,1,1,2,3,3,4,4,5,5,6],AC=[0,1,0,1,0,0,1,0,1,0,1,0];
+  const nm=m=>(APP_LANG==='en'?EN:FR)[LS[m%12]]+(AC[m%12]?'♯':'')+(Math.floor(m/12)-1);
+  const DYO=['ff','f','mf','p','pp'],Wm=297,Hm=210;
+  fillc(INK);T('Flute Embouchure Explorer',10,Hm-12,15,'B','l');
+  fillc(INK);T('Fiche d’embouchure par registres',10,Hm-19,12,'B','l');
+  fillc(GREY);strokec(GREY);lw(.4);
+  ['Enseignant :','Élève :','Date :'].forEach((t,i)=>{const y=Hm-9-i*5;T(t,Wm-82,y,8,'N','l');L(Wm-82+tw(t,8,false)/M+1.5,y-.8,Wm-10,y-.8);});
+  T('Titre ou objectif :',10,Hm-25,8,'N','l');L(10+tw('Titre ou objectif :',8,false)/M+1.5,Hm-25.8,Wm-10,Hm-25.8);
+    const s=2.4,half=1.2,yb=Hm-72,x0=12,x1=Wm-12;
+  strokec(INK);lw(.5);for(let k=0;k<5;k++)L(x0,yb+k*s,x1,yb+k*s);
+  fillc(INK);G('clef',4*s*M,x0+2,yb+s);
+  const REG=REGS,NZ=REG.length,zx0=x0+22,zw=(x1-zx0)/NZ;
+  const step=m=>(Math.floor(m/12)-1-4)*7+LS[m%12]-2;
+  const note=(xc,m,mode,suf)=>{const n=step(m),y=yb+n*half;strokec(INK);lw(.5);
+    const ks=[];if(n<0)for(let k=-2;k>=n;k-=2)ks.push(k);if(n>=10)for(let k=10;k<=n;k+=2)ks.push(k);
+    ks.forEach(k=>L(xc-1.45*s,yb+k*half,xc+1.45*s,yb+k*half));
+    fillc(INK);G('note',4*s*M,xc-0.844*s,y);if(AC[m%12])G('sharp',4*s*M,xc-0.844*s-1.3*s,y);
+    const lab=nm(m)+(suf||''),lw_=tw(lab,7.5,false)/M;let lx,ly,al;if(mode==='b'){lx=xc;ly=y-5.4;al='c';}else if(mode==='a'){lx=xc;ly=y+2.4;al='c';}else{lx=xc+1.7*s;ly=y-1;al='l';}
+    fillc(WHITE);R((al==='c'?lx-lw_/2:lx)-0.5,ly-0.7,lw_+1,3.4,'f');fillc(GREY);T(lab,lx,ly,7.5,'N',al);};
+  const ybr=yb+28,ty=yb-12,hh=6.5,rh=[9,9,16],oy=ty-hh-34-14;
+  REG.forEach((r,i)=>{const a=r[0],b=r[1],xl=zx0+i*zw+8,xr=zx0+(i+1)*zw-14,last=(i===NZ-1&&b>=96),asc=step(a)<=step(b);
+    note(xl,a,(asc&&step(a)<10)?'b':'a');note(xr,b,'r',last?(APP_LANG==='en'?' and above':' et plus'):'');
+    strokec(GREY);lw(.45);L(xl+0.95*s,yb+step(a)*half,xr-0.95*s,yb+step(b)*half);
+    strokec(INK);lw(.8);L(xl-1.5*s,ybr,xr+1.5*s,ybr);L(xl-1.5*s,ybr,xl-1.5*s,ybr-2);L(xr+1.5*s,ybr,xr+1.5*s,ybr-2);
+    fillc(INK);T('Registre '+(i+1),(xl+xr)/2,ybr+2.2,9.5,'B','c');
+    fillc(GREY);T(nm(a)+' – '+nm(b)+(last?(APP_LANG==='en'?' and above':' et plus'):''),(xl+xr)/2,ybr+6.3,7.5,'N','c');
+    if(i){strokec('#BDB59A');lw(.5);dash(2);const xs=zx0+i*zw;L(xs,ybr+9,xs,oy-1);dash(0);}
+  });
+  const ROWS=[['Voyelle','à écrire (ex. ee, ay→ah)'],['Arrière de la langue','cocher une position'],['Lèvres','noircir un ovale']];
+  ROWS.forEach((r,k)=>{const yy=ty-hh-rh.slice(0,k).reduce((a,b)=>a+b,0);fillc(INK);
+    if(k===1){T('Arrière de la',zx0-2.5,yy-rh[k]/2+2.4,7.8,'B','r');T('langue',zx0-2.5,yy-rh[k]/2-0.4,7.8,'B','r');fillc(GREY);T(r[1],zx0-2.5,yy-rh[k]/2-3.2,5.6,'N','r');}
+    else if(k===2){T(r[0],zx0-2.5,yy-rh[k]/2+4.6,9.5,'B','r');}
+    else{T(r[0],zx0-2.5,yy-rh[k]/2+0.8,9.5,'B','r');fillc(GREY);T(r[1],zx0-2.5,yy-rh[k]/2-2.2,5.6,'N','r');}});
+  fillc(INK);T('Origine',zx0-2.5,oy+5,9.5,'B','r');
+  const OV=0.95*0.95;
+  for(let i=0;i<NZ;i++){const zl=zx0+i*zw+1,cw=(zw-2)/5;
+    for(let j=0;j<5;j++){const xx=zl+j*cw;fillc('#E9DFC6');strokec(INK);lw(.4);R(xx,ty-hh,cw,hh,'B');fillc(INK);T(DYO[j],xx+cw/2,ty-hh+2,9.5,'B','c');}
+    const yv=ty-hh-rh[0];fillc(WHITE);strokec(INK);lw(.4);
+    for(let j=0;j<5;j++)R(zl+j*cw,yv,cw,rh[0],'B');
+    if(D)for(let j=0;j<5;j++){const t=vTxt(D.reg[i].per[DYO[j]].vowel),sz=Math.min(9,(cw-1.8)/(tw(t,1,false)/M));fillc(INK);T(t,zl+j*cw+cw/2,yv+rh[0]/2-1.1,sz,'N','c');}
+    const yt=yv-rh[1];fillc(WHITE);strokec(INK);lw(.4);R(zl,yt,5*cw,rh[1],'B');
+    const fz=zw<45?6.6:7.8;
+    ['arrière','milieu','avant'].forEach((lb,k)=>{const tt=3.4+tw(lb,fz,false)/M,xk=zl+5*cw*(2*k+1)/6-tt/2+1.3;strokec(INK);lw(.6);E(xk,yt+rh[1]/2,1.3,1.3,'S');fillc(INK);if(D&&k===Math.round(D.reg[i].tong*2))E(xk,yt+rh[1]/2,0.8,0.8,'f');T(lb,xk+2.1,yt+rh[1]/2-1,fz,'N','l');});
+    const yl=yt-rh[2];
+    for(let j=0;j<5;j++){const xx=zl+j*cw;fillc(WHITE);strokec(INK);lw(.4);R(xx,yl,cw,rh[2],'B');
+      let ytop=yl+rh[2]-0.9;const qs=D?5-Math.round(D.reg[i].per[DYO[j]].lips*4):0;
+      [5,4,3,2,1].forEach(q=>{const ew=(4.2+0.9*(q-1))*OV*0.82,eh=(0.8+0.55*(q-1))*OV*0.82,cy=ytop-eh/2;ytop-=eh+0.45;lw(.45);fillc(D&&q===qs?INK:WHITE);E(xx+cw/2,cy,ew/2,eh/2,'B');});}
+    const ow=zw-2;strokec(GREY);lw(.6);RR(zl,oy,ow,12,1.5,'S');
+    strokec(INK);lw(.6);R(zl+2,oy+7.3,2.6,2.6,'S');fillc(INK);T('Modèle par défaut',zl+5.3,oy+7.6,7.2,'N','l');
+    R(zl+ow/2+1,oy+7.3,2.6,2.6,'S');T('Enseignant',zl+ow/2+4.3,oy+7.6,7.2,'N','l');
+    fillc(GREY);T('Source :',zl+2,oy+2.2,6.6,'N','l');strokec(GREY);lw(.4);L(zl+2+tw('Source :',6.6,false)/M+1,oy+2,zl+ow-2,oy+2);
+    if(D){const g=D.reg[i];fillc(INK);if(g.hasDef)R(zl+2.5,oy+7.8,1.6,1.6,'f');if(g.anyCustom)R(zl+ow/2+1.5,oy+7.8,1.6,1.6,'f');
+      const st=g.anyCustom&&!g.hasDef?'réglages de l’enseignant':g.hasDef&&!g.anyCustom?'modèle par défaut':'enseignant + modèle par défaut',x=zl+2+tw('Source :',6.6,false)/M+1.6,av=zl+ow-2-x,sz=Math.min(6.6,av/(tw(st,1,false)/M));fillc(GREY);T(st,x,oy+2.5,sz,'N','l');}
+  }
+  const y2=ty-hh-rh[0]-rh[1];
+  for(let q=1;q<=5;q++){const ew=(4.2+0.9*(q-1))*0.62*OV,eh=(0.8+0.55*(q-1))*0.62*OV;fillc(INK);E(zx0-19.5+(q-1)*3.6,y2-rh[2]/2+1.6,ew/2,eh/2,'f');}
+  fillc(GREY);['taille relative de','l’ouverture entre','les lèvres','(noircir un ovale)'].forEach((t,i)=>T(t,zx0-2.5,y2-rh[2]/2-1.2-i*2,5.4,'N','r'));
+  const ny=oy-6;fillc(INK);T('Système de voyelles :',10,ny,8,'N','l');
+  const xa=10+tw('Système de voyelles :',8,false)/M+2;strokec(INK);lw(.6);R(xa,ny-0.6,2.6,2.6,'S');if(D){fillc(INK);R(xa+0.5,ny-0.1,1.6,1.6,'f');fillc(INK);}T('anglais (ee, ay, ah, oh, oo)',xa+3.8,ny,8,'N','l');
+  const xb=xa+3.8+tw('anglais (ee, ay, ah, oh, oo)',8,false)/M+6;R(xb,ny-0.6,2.6,2.6,'S');T('autre :',xb+3.8,ny,8,'N','l');
+  const xe=xb+3.8+tw('autre :',8,false)/M+1.5;strokec(GREY);lw(.4);L(xe,ny-0.8,xe+70,ny-0.8);T('Une flèche (ee→ay) indique un mélange entre deux voyelles.',xe+75,ny,8,'N','l');
+  const cy2=ny-4;strokec(GREY);lw(.6);RR(10,13,Wm-20,cy2-13,2,'S');fillc(GREY);T('Commentaires de l’enseignant',13,cy2-5,8.5,'B','l');
+  strokec('#D8D2BF');lw(.3);for(let y=cy2-12;y>16;y-=7)L(13,y,Wm-13,y);
+  fillc(GREY);T(APP_LANG==='en'?'Embouchure Lab – '+(D?'personalised worksheet':'blank worksheet')+'. Notation: Bravura font © 2020 Steinberg Media Technologies GmbH, SIL OFL 1.1 licence. Version 0.1, December 2026.':'Embouchure Lab – '+(D?'fiche personnalisée':'fiche vierge')+'. Notation : police Bravura © 2020 Steinberg Media Technologies GmbH, licence SIL OFL 1.1. Version 0.1, décembre 2026.',10,6,7,'N','l');
+  const content=o.join('\n');lastPdfContent=content;
+  const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> /ExtGState << /GS1 8 0 R >> >> /Contents 4 0 R >>',
+    '<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+    '<< /Title (Embouchure Lab - '+(APP_LANG==='en'?'embouchure worksheet ':'fiche d\'embouchure ')+(D?(APP_LANG==='en'?'personalised':'personnalisée'):(APP_LANG==='en'?'blank':'vierge'))+') /Creator (Embouchure Lab) >>','<< /ca 0.12 /CA 0.12 >>'];
+  let pdf='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];
+  objs.forEach((t,i)=>{off.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+t+'\nendobj\n';});
+  const xr0=pdf.length;
+  pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R /Info 7 0 R >>\nstartxref\n'+xr0+'\n%%EOF';
+  const u8=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)u8[i]=pdf.charCodeAt(i)&255;
+  return new Blob([u8],{type:'application/pdf'});
+}
+
+const makeBlankPdf=()=>makeSheetPdf(null);
+function vTxt(v){const pos=v*4,i=Math.min(3,Math.floor(pos)),f=pos-i;return f<.2?V[i]:f>.8?V[i+1]:V[i]+'→'+V[i+1];}
+function sheetData(){
+  const D={reg:[],prov:false},sm=midi,sd=dyn;
+  REGS.forEach(r=>{
+    const lo=r[0],hi=r[1],mid=Math.round((lo+hi)/2),per={};let anyCustom=false,hasDef=false;
+    DY.forEach(dn=>{
+      let best=null,bd=1e9;
+      for(let m=lo;m<=hi;m++){const c=custom[m+'_'+dn];if(c&&Math.abs(m-mid)<bd){bd=Math.abs(m-mid);best=c;}}
+      if(best){per[dn]={tongue:qT(best.tongue),lips:qL(best.lips),vowel:best.vowel,custom:true};anyCustom=true;}
+      else{midi=mid;dyn=dn;const mo=model();per[dn]={tongue:mo.tongue,lips:mo.lips,vowel:mo.vowel,custom:false};hasDef=true;}
+    });
+    const first=DY.map(d=>per[d]).find(x=>x.custom);
+    const tong=per.mf.custom?per.mf.tongue:(first?first.tongue:per.mf.tongue);
+    D.reg.push({per,tong,anyCustom,hasDef});
+    
+  });
+  midi=sm;dyn=sd;
+  return D;
+}
+function pdfPreview(content){
+  const PW=841.89,PH=595.28,K=2.2,cv=document.createElement('canvas');cv.width=Math.round(PW*K);cv.height=Math.round(PH*K);
+  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.setTransform(K,0,0,-K,0,PH*K);
+  const tk=content.match(/\((?:\\[\s\S]|[^\\)])*\)|\[[^\]]*\]|\/\w+|-?\d*\.?\d+|[A-Za-z]+/g)||[];
+  const U=c=>({150:'–',146:'’',145:'‘',147:'“',148:'”',133:'…'}[c]||String.fromCharCode(c));
+  let st=[],p=new Path2D(),font='F1',size=10,tx=0,ty=0;
+  const col=a=>'rgb('+a.map(v=>Math.round(v*255)).join(',')+')';
+  for(const t of tk){
+    const c0=t[0];
+    if(c0==='('||c0==='['||c0==='/'||/^[-\d.]/.test(t)){st.push(t);continue;}
+    const nums=st.map(parseFloat),L=nums.length;
+    switch(t){
+      case 'rg':g.fillStyle=col(nums.slice(-3));break;
+      case 'RG':g.strokeStyle=col(nums.slice(-3));break;
+      case 'w':g.lineWidth=nums[L-1];break;
+      case 'd':{const m=(st[L-2]||'').match(/[\d.]+/g);g.setLineDash(m?m.map(Number):[]);break;}
+      case 'm':p.moveTo(nums[L-2],nums[L-1]);break;
+      case 'l':p.lineTo(nums[L-2],nums[L-1]);break;
+      case 'c':p.bezierCurveTo(...nums.slice(-6));break;
+      case 're':p.rect(...nums.slice(-4));break;
+      case 'h':p.closePath();break;
+      case 'S':g.stroke(p);p=new Path2D();break;
+      case 'f':g.fill(p);p=new Path2D();break;
+      case 'B':g.fill(p);g.stroke(p);p=new Path2D();break;
+      case 'q':g.save();break;
+      case 'Q':g.restore();break;
+      case 'cm':g.transform(...nums.slice(-6));break;
+      case 'BT':tx=0;ty=0;break;
+      case 'Tf':font=st[L-2];size=nums[L-1];break;
+      case 'Td':tx=nums[L-2];ty=nums[L-1];break;
+      case 'Tj':{const s=st[L-1].slice(1,-1).replace(/\\([\s\S])/g,'$1');let str='';for(const ch of s)str+=U(ch.charCodeAt(0));
+        g.save();g.translate(tx,ty);g.scale(1,-1);g.font=(font==='/F2'?'bold ':'')+size+'px Helvetica, Arial, sans-serif';g.fillText(str,0,0);g.restore();break;}
+      default:break;
+    }
+    st=[];
+  }
+  return cv.toDataURL('image/png');
+}
+function pdfFail(msg){
+  $('pdferr').textContent=msg;$('pdfimg').hidden=true;
+  ['pdfl1','pdfsh'].forEach(id=>{$(id).hidden=true;});$('pdfmsg').hidden=true;$('pdfdlg').hidden=false;
+}
+function savePdf(blob,name){
+  const url=URL.createObjectURL(blob);
+  $('pdferr').textContent='';$('pdfmsg').hidden=false;
+  $('pdfl1').hidden=false;
+  const a1=$('pdfl1');a1.href=url;a1.download=name;
+  let file=null;try{file=new File([blob],name,{type:'application/pdf'});}catch(e){}
+  try{$('pdfimg').src=pdfPreview(lastPdfContent);$('pdfimg').hidden=false;}catch(e){$('pdfimg').hidden=true;$('pdferr').textContent='Aperçu indisponible : '+(e&&e.message||e);}
+  const sh=$('pdfsh');sh.hidden=!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+  sh.onclick=()=>{navigator.share({files:[file],title:name}).catch(()=>{});};
+  $('pdfdlg').hidden=false;
+  // Aucun téléchargement ni partage automatique : l'utilisateur choisit lui-même l'action.
+  setTimeout(()=>URL.revokeObjectURL(url),600000);
+}
+function runPdf(make,name){try{savePdf(make(),name);}catch(e){pdfFail('La génération a échoué : '+(e&&e.message||e));}}
+$('bfiche').onclick=()=>runPdf(()=>makeSheetPdf(sheetData()),'embouchure-lab-ma-fiche.pdf');
+$('bpdf').onclick=()=>runPdf(makeBlankPdf,'embouchure-lab-fiche-vierge.pdf');
+$('pclose').onclick=()=>{$('pdfdlg').hidden=true;};
+$('pdfdlg').addEventListener('click',e=>{if(e.target===$('pdfdlg'))$('pdfdlg').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pdfdlg').hidden=true;});
+
+
+/* Local persistence and import/export */
+const STORE_KEY='embouchure-lab-etat';
+let storeOK=false;
+try{localStorage.setItem('__t','1');localStorage.removeItem('__t');storeOK=true;}catch(e){}
+function buildState(){
+  return {v:2,custom,regs:REGS,last:{midi,dyn,flats,tongue:S.tongue,lips:S.lips,vowel:S.vowel,dirty,adv:!$('adv').hidden}};
+}
+function saveAll(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(buildState()));return true;}catch(e){return false;}
+}
+let saveTimer=null;
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveAll,250);}
+function readState(){try{const o=JSON.parse(localStorage.getItem(STORE_KEY));return o&&typeof o==='object'?o:null;}catch(e){return null;}}
+function applyState(o){
+  if(o.custom&&typeof o.custom==='object'&&!Array.isArray(o.custom))custom=cleanCustom(o.custom);
+  if(regValid(o.regs))REGS=o.regs.map(r=>[r[0],r[1]]);syncRegSelector();
+  const l=o.last;
+  if(l){
+    if(Number.isInteger(l.midi)&&l.midi>=60&&l.midi<=96){midi=l.midi;sel.value=String(Math.max(0,regOf(midi)-1));}
+    if(DY.includes(l.dyn)){dyn=l.dyn;$('dynsel').value=dyn;}
+    flats=!!l.flats;
+    S.tongue=qT(Number.isFinite(Number(l.tongue))?Number(l.tongue):.5);S.lips=qL(Number.isFinite(Number(l.lips))?Number(l.lips):.3);S.vowel=clamp(Number.isFinite(Number(l.vowel))?Number(l.vowel):.5,0,1);dirty=!!l.dirty;
+  }
+}
+const _render=render;render=function(){_render();scheduleSave();};
+const _drawNote=drawNote;drawNote=function(){_drawNote();scheduleSave();};
+const _persist=persist;persist=function(){_persist();scheduleSave();};
+['badv','regok','regdef'].forEach(id=>{const e=$(id);if(e){e.addEventListener('change',scheduleSave);e.addEventListener('click',scheduleSave);}});
+window.addEventListener('pagehide',saveAll);
+window.addEventListener('beforeunload',saveAll);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveAll();});
+$('bbk').onclick=()=>{$('bktxt').value=JSON.stringify(buildState());$('bkmsg').textContent='';$('bkdlg').hidden=false;};
+$('bkclose').onclick=()=>{$('bkdlg').hidden=true;};
+$('bkdlg').addEventListener('click',e=>{if(e.target===$('bkdlg'))$('bkdlg').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('bkdlg').hidden=true;});
+$('bkcopy').onclick=async()=>{const t=$('bktxt');t.focus();t.select();
+  try{await navigator.clipboard.writeText(t.value);$('bkmsg').textContent='Copié.';}
+  catch(e){let ok=false;try{ok=document.execCommand('copy');}catch(e2){}$('bkmsg').textContent=ok?'Copié.':'Le texte est sélectionné : copiez-le manuellement.';}};
+$('bkrest').onclick=()=>{
+  try{const o=JSON.parse($('bktxt').value);if(!o||typeof o!=='object'||!(o.custom||o.regs||o.last))throw 0;
+    applyState(o);render();drawNote();st();persist();saveAll();$('bkmsg').textContent='Réglages restaurés.';}
+  catch(e){$('bkmsg').textContent='Texte non reconnu : collez le texte complet de la sauvegarde.';}
+};
+const ST0=readState();
+if(ST0)applyState(ST0);
+if(!storeOK)$('storewarn').hidden=false;
+if(ST0&&ST0.last)st();else applyNote(true);
+fit();
+render();
+drawNote();
+if(ST0&&ST0.last&&ST0.last.adv&&$('adv').hidden)$('badv').click();
+st();
+
+/* Bilingual interface layer: changes labels only; model values and audio logic remain untouched. */
+let APP_LANG='fr';
+const EN_TEXT={
+'L’approche pédagogique':'The teaching approach',
+'Embouchure Lab est né d’une envie : rendre plus accessibles certaines approches de l’embouchure développées dans la littérature pédagogique.':'Embouchure Lab grew out of a wish to make certain approaches to flute embouchure found in pedagogical literature more accessible.',
+'L’idée n’est pas de proposer une nouvelle méthode, ni de définir une position idéale qui conviendrait à tous. Il s’agit plutôt d’offrir un outil pour explorer concrètement trois variables de l’embouchure — la voyelle, l’ouverture entre les lèvres et la position de l’arrière de la langue — ainsi que leurs effets sur le son.':'The aim is not to propose a new method or to define an ideal position that would suit everyone. Rather, the tool offers a way to explore three embouchure variables — the vowel, the opening between the lips and the position of the back of the tongue — and their effects on the sound.',
+'Ces trois variables sont présentées séparément afin de faciliter leur observation et leur exploration. Dans le jeu, elles interagissent cependant les unes avec les autres et participent ensemble à la configuration du conduit vocal et à la formation du jet d’air.':'These three variables are presented separately to make them easier to observe and explore. In playing, however, they interact with one another and work together in shaping the vocal tract and the formation of the air jet.',
+'Ainsi, une modification de la position de l’arrière de la langue peut s’accompagner d’un ajustement de la mâchoire. De même, une modification de l’ouverture entre les lèvres peut influer sur la vitesse du jet d’air et, en interaction avec la voyelle et la position de l’arrière de la langue, contribuer à modifier sa direction.':'For example, a change in the position of the back of the tongue may be accompanied by an adjustment of the jaw. Likewise, changing the opening between the lips may affect the speed of the air jet and, in interaction with the vowel and the position of the back of the tongue, contribute to changing its direction.',
+'Ces relations ne sont pas des correspondances mécaniques systématiques : elles peuvent varier selon le registre, la dynamique et les caractéristiques propres à chaque flûtiste. L’intérêt de l’outil est précisément de permettre d’explorer ces interactions, d’observer leurs effets et de mieux comprendre comment les différentes composantes de l’embouchure contribuent ensemble au résultat sonore.':'These relationships are not fixed mechanical correspondences: they may vary according to register, dynamics and each flutist’s individual characteristics. The purpose of the tool is precisely to make it possible to explore these interactions, observe their effects and gain a better understanding of how the different components of the embouchure work together to shape the sound.',
+'Les valeurs proposées par défaut constituent le point de départ de cette exploration. Elles reposent sur un travail approfondi de réflexion pédagogique et sur l’étude des ouvrages de référence présentés dans l’aide. Je vous invite à commencer par les essayer telles qu’elles sont proposées, avant de modifier les paramètres. Prenez le temps d’observer les sensations, d’écouter les résultats et de comparer les différentes combinaisons.':'The default values provide the starting point for this exploration. They are based on careful pedagogical consideration and on the study of the reference books listed in the Help section. I invite you to try them as they are before changing any of the controls. Take time to notice the physical sensations, listen to the results and compare the different combinations.',
+'L’outil permet ensuite de faire varier ces combinaisons, de les adapter et de construire ses propres repères.':'You can then vary and adapt these combinations and develop your own reference points.',
+'Car l’objectif n’est pas de parvenir à une configuration unique, mais de développer une meilleure compréhension des possibilités de l’embouchure. La richesse du jeu repose aussi sur la souplesse : savoir passer naturellement d’une combinaison à une autre selon le registre, la sonorité et l’expression recherchés.':'The aim is not to arrive at a single configuration, but to develop a better understanding of the possibilities of the embouchure. Musical richness also depends on flexibility: learning to move naturally from one combination to another according to the register, the desired tone and the musical expression.',
+'Embouchure Lab est une proposition pédagogique, un support d’expérimentation et de réflexion. Il ne remplace ni l’écoute, ni le travail personnel, ni l’accompagnement d’un professeur. J’espère simplement qu’il pourra susciter de nouvelles pistes de recherche et enrichir la réflexion de celles et ceux qui auront envie de l’explorer.':'Embouchure Lab is an educational proposal and a tool for experimentation and reflection. It is not a substitute for listening, individual practice or guidance from a teacher. I simply hope it will inspire new avenues of exploration and enrich the thinking of those who wish to try it.',
+
+'· Flûte traversière':'· Concert flute','Arrière de la langue':'Back of the tongue','arrière':'back','milieu':'middle','avant':'front','Voyelles':'Vowels','progressif':'continuous','Ouverture des lèvres':'Lip aperture','Sélecteur de registre':'Register selector','Enregistrer ce réglage':'Save this setting','Appliquer cette voyelle à tout le registre (pour cette nuance)':'Apply this vowel cue throughout the register (for this dynamic)','Arrière de la langue':'Back of the tongue','Lèvres':'Lips','Voyelle':'Vowel','Note':'Note','Schémas':'Diagrams','Fiche PDF':'PDF worksheet','Aide':'Help','Plus':'More','Rétablir le modèle':'Restore model defaults','Exporter':'Export','Importer':'Import','Registres':'Registers','Sauvegarde':'Backup','Fiche vierge (PDF)':'Blank worksheet (PDF)','Ce lecteur bloque l’enregistrement automatique : vos réglages seront perdus à la fermeture. Ouvrez le fichier dans le navigateur de votre appareil (Safari, Chrome…) ou utilisez « Sauvegarde » dans « Plus ».':'This viewer blocks automatic saving: your settings will be lost when it closes. Open the file in your device browser (Safari, Chrome…) or use “Backup” under “More”.','lèvre sup.':'upper lip','lèvre inf.':'lower lip','arête':'edge','cheminée':'embouchure-hole chimney','intérieur du tube':'inside the headjoint','Coupe du tube':'Headjoint cross-section','palais':'palate','langue':'tongue','lèvres':'lips','Coupe de la bouche':'Oral-cavity cross-section','Aide – Embouchure Lab':'Help – Embouchure Lab','Sources et démarche pédagogique':'Sources and teaching approach','Le modèle par défaut s’appuie sur l’étude des ouvrages présentés ci-dessous. L’outil permet de générer des fiches PDF de repères d’embouchure à partir de ce modèle ou de réglages personnalisés par l’utilisateur.':'The default model is based on the study of the books listed below. The tool can generate PDF worksheets showing embouchure reference points, either from this model or from settings personalised by the user.','Cette bibliographie présente les ouvrages étudiés dans le cadre de l’élaboration du modèle. Les références ne sont pas attribuées individuellement à chaque valeur.':'This bibliography lists the books studied when developing the model. Individual references are not assigned to specific values.',
+'Le souffle et la pression':'Breath and blowing pressure',
+'Le souffle doit être régulier et bien soutenu, sans souffler trop fort. Pour jouer les notes aiguës, il faut progressivement augmenter la pression de l’air, tout en adaptant la position des lèvres et la direction du souffle.':'The airstream should be steady and well supported, without blowing too hard. To play higher notes, gradually increase the air pressure while also adjusting the position of the lips and the direction of the airstream.',
+'En 1975, le chercheur Neville H. Fletcher a étudié la pression du souffle chez quatre flûtistes de niveaux différents : deux professionnels, un semi-professionnel expérimenté et un étudiant avancé. Malgré la diversité de leurs profils, les mesures montrent une tendance commune : la pression augmente globalement avec la hauteur des notes.':'In 1975, researcher Neville H. Fletcher studied blowing pressure in four flute players of different levels: two professionals, one experienced semi-professional, and one advanced student. Despite their different backgrounds, the measurements showed a common trend: blowing pressure generally increases with pitch.',
+'À partir de ses mesures, Fletcher établit une relation médiane qui donne les ordres de grandeur suivants :':'From his measurements, Fletcher derived a median relationship that gives the following approximate values:',
+'Ces valeurs sont des repères indicatifs issus d’un échantillon limité ; elles ne constituent pas des prescriptions. Fletcher observe également des différences individuelles dans la gestion de la pression selon la nuance : deux flûtistes la maintenaient presque constante du pianissimo au fortissimo, tandis que les deux autres la faisaient varier d’environ un facteur deux.':'These figures are indicative reference points from a limited sample, not prescriptions. Fletcher also observed individual differences in the way players managed pressure across dynamics: two players kept it almost constant from pianissimo to fortissimo, while the other two varied it by approximately a factor of two.',
+'Par exemple, selon ses résultats, la pression est approximativement de :':'For example, according to his results, the pressure is approximately:',
+'2 mbar pour un Do grave (Do4) ;':'2 mbar for a low C (C4);',
+'4 mbar pour un Do médium (Do5) ;':'4 mbar for a middle C (C5);',
+'8 mbar pour un Do aigu (Do6) ;':'8 mbar for a high C (C6);',
+'17 mbar pour un Do très aigu (Do7).':'17 mbar for a very high C (C7).',
+'Ces valeurs sont indicatives : elles peuvent varier d’un flûtiste à l’autre.':'These values are approximate and may vary from one flute player to another.',
+'Pour mieux comprendre ce qu’est la pression de l’air, imaginez que vous soufflez dans une paille plongée dans un verre d’eau. Plus vous enfoncez la paille, plus vous devez exercer de pression pour faire sortir les bulles. À 2 cm de profondeur, la pression correspond à environ 2 mbar ; à 7 cm, à environ 7 mbar.':'To better understand air pressure, imagine blowing through a straw immersed in a glass of water. The deeper you put the straw, the more pressure you need to make bubbles come out. At a depth of 2 cm, the pressure is about 2 mbar; at 7 cm, it is about 7 mbar.',
+'Cette expérience permet de se représenter concrètement la pression de l’air. Pour passer du grave à l’aigu, il faut donc adapter progressivement son souffle et ses lèvres, tout en conservant un souffle régulier et sans forcer.':'This experiment gives you a concrete sense of air pressure. To move from the low to the high register, gradually adjust your airstream and lips while keeping the airstream steady and avoiding excessive force.',
+'Parcours pédagogique':'Learning pathway','Étape 1 sur 5':'Step 1 of 5','1. Choisir un registre et une nuance':'1. Choose a register and a dynamic','Commencez par choisir un registre et une nuance. Le modèle place alors les trois réglages sur les valeurs proposées pour cette combinaison.':'First choose a register and a dynamic. The model then sets the three controls to the suggested values for that combination.','À observer :':'Observe:','observez la position de l’arrière de la langue, la voyelle et les lèvres avant de les modifier.':'Observe the back-of-the-tongue position, vowel cue and lip position before changing them.','Aller au réglage':'Go to control','← Précédent':'← Previous','Étape suivante →':'Next step →','Vous pouvez avancer à votre rythme. Le parcours ne modifie aucun réglage à votre place.':'Work at your own pace. The pathway does not change any settings for you.','Repère sur les voyelles :':'Vowel reference:','les notations du sélecteur sont inspirées de sons de la langue anglaise, et non de la prononciation française :':'the selector labels are shorthand cues based on English vowel sounds, not French vowel names or French pronunciation:',
+'Ces exemples sont des approximations qui peuvent varier selon les accents.':'These examples are approximate and may vary depending on accent.',
+'Ces exemples sont approximatifs : la prononciation varie selon les accents.':'These examples are approximate; pronunciation varies by accent.',
+'Ils servent à explorer la forme de la cavité buccale et la position de l’arrière de la langue ; ils ne constituent pas une transcription phonétique universelle.':'They are intended to help explore the shape of the oral cavity and the position of the back of the tongue; they are not a universal phonetic transcription.','les notations du sélecteur sont inspirées de sons de la langue anglaise, et non de la prononciation française :':'The selector labels are shorthand cues based on English vowel sounds, not French vowel names or French pronunciation:','comme dans':'as in','Consulter l’aide détaillée':'Read the detailed help','Mode d’emploi':'How to use the tool','Registre et nuance': 'Register and dynamic',' : choisissez un registre et une nuance (pp à ff) dans les deux menus en bas du panneau. La portée centrale indique les notes limites du registre. Les trois réglages se placent sur les valeurs conseillées.':': choose a register and a dynamic (pp to ff) using the two menus at the bottom of the panel. The central staff shows the register limits. The three controls move to the suggested values.','(bouton de gauche) : ce réglage concerne exclusivement l’arrière de la langue. Trois positions sont proposées : vers l’arrière, au milieu ou vers l’avant. Il ne s’agit pas de déplacer toute la langue.':'(left control): this setting concerns only the back of the tongue. Three positions are available: towards the back, in the middle and towards the front. It does not involve moving the tongue as a whole.','(bouton de droite) : de oo à ee, de gauche à droite. Vous pouvez aussi toucher directement une voyelle. Les indications sont des repères inspirés de l’anglais, et non des voyelles à prononcer à la française :':'(right control): from oo to ee, from left to right. You can also tap a cue directly. These are shorthand cues based on English vowel sounds; do not read them according to French pronunciation:','(curseur) : cinq positions, de l’ovale le plus grand (ouvert) au plus petit (serré).':'(slider): five positions, from the largest (open) oval to the smallest (narrow) oval.',' : deux vues animées et complémentaires. Le premier schéma montre le jet d’air et la cheminée d’embouchure. Le second présente une coupe de la cavité buccale et du pharynx. La position de la partie postérieure du dos de la langue modifie l’espace de passage de l’air vers le pharynx et influence la configuration du conduit vocal. Le réglage représenté concerne exclusivement cette partie de la langue, et non la langue dans son ensemble. Ces schémas permettent de visualiser les relations entre les réglages et le trajet du souffle ; ils restent volontairement simplifiés et ne représentent pas exactement l’anatomie ni l’acoustique d’un flûtiste.':': two complementary animated views. The first diagram shows the air jet and the embouchure-hole chimney. The second shows a cross-section of the oral cavity and pharynx. The position of the posterior part of the tongue dorsum changes the space through which air passes towards the pharynx and influences the configuration of the vocal tract. The control shown concerns only this part of the tongue, not the tongue as a whole. These diagrams help visualise the relationship between the controls and the airstream; they are deliberately simplified and do not represent any individual player’s exact anatomy or acoustics.','Vos réglages':'Your settings','Réglez les boutons, puis touchez':'Adjust the controls, then tap','(sous le sélecteur de note et de nuance) : il est gardé pour la note et la nuance affichées. Vous pouvez cocher':'(below the note and dynamic selectors): the setting is saved for the displayed note and dynamic. You can tick','pour propager uniquement la voyelle choisie à toutes les notes du registre, pour la nuance sélectionnée ; les réglages de l’arrière de la langue et des lèvres des autres notes sont conservés.':'to apply only the selected vowel to every note in that register for the selected dynamic; the back-of-the-tongue and lip settings for the other notes are preserved.','efface votre réglage pour cette note et cette nuance.':'removes your setting for this note and dynamic.',' : sauvegarde et rechargement de tous vos réglages dans un fichier .json.':': save and restore all your settings using a .json file.','(dans « Plus ») : définissez le nombre de registres (1 à 6) et leurs notes limites. Ils servent à la fiche vierge.':'(under “More”): define the number of registers (1 to 6) and their note limits. These are used in the blank worksheet.',' : génère une fiche de repères d’embouchure à partir du modèle par défaut, que vous pouvez personnaliser avec vos propres réglages. Pour chaque registre et chaque nuance, la fiche reprend le réglage enregistré sur la note la plus proche du milieu du registre ; en l’absence de réglage personnel, elle utilise la valeur par défaut du modèle.':': creates an embouchure reference worksheet from the default model, which you can personalise with your own settings. For each register and dynamic, it uses the setting saved for the note closest to the middle of that register; if no personal setting has been saved, it uses the model default.','(dans « Plus ») : génère une fiche à remplir à la main, avec vos registres, à imprimer ou à remettre à un élève.':'(under “More”): creates a blank worksheet with your registers, to fill in by hand, print or give to a student.','Les réglages sont gardés dans le navigateur de cet appareil. Effacer les données du navigateur les supprime : pensez à exporter.':'Your settings are stored in this device’s browser. Clearing browser data will delete them, so remember to export them.','À savoir':'Important notes','Les schémas sont simplifiés et qualitatifs : ils illustrent un principe, pas l’anatomie ou l’acoustique exactes d’une personne. L’angle du jet est donné par rapport à l’axe de la cheminée et reste entre 40° et 70°.':'The diagrams are simplified and qualitative: they illustrate a principle, not any individual player’s exact anatomy or acoustics. The air-jet angle is measured relative to the axis of the embouchure-hole chimney and remains between 40° and 70°.','À propos':'About','Me contacter sur Instagram':'Contact me on Instagram','Conception et réalisation :':'Designed and developed by:','Version 0.1 – 2026':'Version 0.1 – 2026','Remerciements à Isabelle Luberne, Seraphine Faure et Marie Crouzeix, les premiers testeurs, pour leur temps, leurs conseils et leurs avis qui ont permis de finaliser cet outil.':'Many thanks to Isabelle Luberne, Seraphine Faure and Marie Crouzeix, the first testers, for their time, advice and feedback in finalising this tool.','Outil pédagogique librement accessible et gratuit.':'A free educational tool, freely available to all.','© 2026 Nicolas Berbain – Tous droits réservés sur les éléments originaux de cette création.':'© 2026 Nicolas Berbain – All rights reserved for the original elements of this work.','La diffusion gratuite de cet outil est autorisée, à condition de conserver cette attribution et les présentes mentions. Cette autorisation ne vaut pas cession des droits d’auteur et n’autorise pas la vente de l’outil ni la suppression de sa signature.':'Free distribution of this tool is permitted provided this attribution and these notices are retained. This permission does not transfer copyright and does not permit selling the tool or removing its signature.','Les ouvrages cités dans la bibliographie demeurent soumis aux droits de leurs auteurs et éditeurs respectifs. Les composants tiers, notamment la police Bravura, restent soumis à leurs licences propres.':'The books listed in the bibliography remain subject to the rights of their respective authors and publishers. Third-party components, including the Bravura font, remain subject to their own licences.','Clé de sol, notes, dièse et bémol : glyphes de la police Bravura © 2020 Steinberg Media Technologies GmbH, licence SIL OFL 1.1 (texte complet dans le code source de la page).':'Treble clef: glyph from the Bravura font © 2020 Steinberg Media Technologies GmbH, SIL OFL 1.1 licence (full text in the page source).','Le choix du registre constitue une première démarche de réflexion personnelle. En définissant les limites des registres, le flûtiste fait un choix essentiel pour sa technique d’embouchure. Les registres proposés par défaut sont ceux de Roger Mather.':'Choosing a register is a first step in personal reflection. By defining register limits, the flutist makes an essential choice for their embouchure technique. The default register ranges are those proposed by Roger Mather.','Définissez vos registres : leur nombre (1 à 6) et les notes limites de chacun. Ils servent à la fiche vierge (PDF).':'Set up your ranges: choose their number (1 to 6) and the note limits for each. They are used in the blank worksheet (PDF).','Ajouter un registre':'Add a register','Rétablir mes cinq registres':'Restore the five default registers','Enregistrer':'Save','Sauvegarde des réglages':'Settings backup','Cette zone contient tous vos réglages. Copiez le texte et gardez-le (notes, courriel). Pour les retrouver, collez-le ici puis touchez « Restaurer ».':'This area contains all your settings. Copy the text and keep it somewhere safe (notes, email). To restore them, paste it here and tap “Restore”.','Copier':'Copy','Restaurer':'Restore','La fiche PDF est prête. Touchez « Télécharger le PDF » pour l’enregistrer, ou utilisez « Partager… » si cette option est disponible.':'Your PDF worksheet is ready. Tap “Download PDF” to save it, or use “Share…” if available.','Télécharger le PDF':'Download PDF','Lien de secours':'Backup link','Ouvrir':'Open','Partager…':'Share…','Octave ':'Octave ','lèvre':'lip'
+};
+/* English interface and dynamic translations */
+for(const [k,v] of Object.entries(EN_TEXT))EN_TEXT[k.trim()]=v;
+const EN_ATTR={'aria-label':{'Position de l’arrière de la langue':'Back-of-the-tongue position','Sélecteur de voyelles':'Vowel-cue selector','Ouverture des lèvres':'Lip aperture','Choisir un registre':'Choose a register','Choisir une nuance':'Choose a dynamic','Afficher les altérations en dièses ou en bémols':'Show accidentals as sharps or flats','Fermer':'Close','Aperçu de la fiche':'Worksheet preview',"Coupe circulaire du tube avec la cheminée d'embouchure et le jet d'air":'Circular cross-section of the tube showing the embouchure chimney and air jet','Coupe de la cavité buccale et du pharynx montrant la partie postérieure du dos de la langue et la configuration du conduit vocal':'Cross-section of the oral cavity and pharynx showing the posterior part of the tongue dorsum and the configuration of the vocal tract'}};
+const EN_LESSONS=[
+ {title:'1. Choose a register and dynamic',text:'Choose a register, then a dynamic (pp to ff). The three controls move to the values suggested by the model for this combination.',tip:'Observe: note the starting positions before touching the controls.',label:'Choose the register'},
+ {title:'2. Explore the position of the back of the tongue',text:'Explore the three positions available for the back of the tongue: towards the back, in the middle and towards the front. This control concerns only the back of the tongue, not the tongue as a whole. Watch the diagram change and notice what you feel while playing.',tip:'Try changing only the position of the back of the tongue during this step, so you can better notice its influence.',label:'Adjust the back of the tongue'},
+ {title:'3. Explore vowel cues',text:'Move gradually from oo to ee. Use the selector or tap a vowel cue directly. Compare the positions without looking for a universal setting.',tip:'Listening question: does the sound seem more open, more focused, or simply different?',label:'Choose a vowel cue'},
+ {title:'4. Adjust the lip aperture',text:'Try all five positions, from the largest oval (more open) to the smallest (narrower). Make small changes and observe the diagram.',tip:'Keep the note, dynamic and other settings constant to make comparison easier.',label:'Adjust the lip aperture'},
+ {title:'5. Observe, save and continue',text:'Open the diagrams to explore the headjoint and oral-cavity cross-sections. When you find an interesting combination, tap “Save this setting” for the selected register and dynamic.',tip:'Export your settings regularly to keep a copy.',label:'Open diagrams'}
+];
+function walkTranslate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const raw=n.nodeValue,trim=raw.trim();if(EN_TEXT[trim])n.nodeValue=raw.replace(trim,EN_TEXT[trim]);}}
+function setLanguage(lang){APP_LANG=lang;document.documentElement.lang=lang;document.title=lang==='en'?'Embouchure Lab – Flute Embouchure Explorer':'Embouchure Lab – Explorateur d’embouchure pour flûte';document.querySelector('meta[name="description"]').content=lang==='en'?'Interactive flute embouchure explorer: back-of-the-tongue position, lips, vowel cues, notes, dynamics and teaching diagrams.':'Explorateur interactif de l’embouchure de la flûte : arrière de la langue, lèvres, voyelles, notes, nuances et visualisations pédagogiques.';const btn=$('lang-toggle');btn.textContent=lang==='fr'?'EN':'FR';btn.setAttribute('aria-label',lang==='fr'?'Switch to English':'Passer en français');
+ if(lang==='en'){const h=document.querySelector('h1');if(h)h.textContent='Embouchure Lab – Flute Embouchure Explorer, interactive tool for back-of-the-tongue position, lip aperture and vowel cues.';walkTranslate(document.body);for(const [attr,dict] of Object.entries(EN_ATTR))document.querySelectorAll('['+attr+']').forEach(el=>{const v=el.getAttribute(attr);if(dict[v])el.setAttribute(attr,dict[v]);});document.querySelector('main').style.setProperty('--unused','');document.querySelector('main').classList.add('english');$('badv').textContent=$('adv').hidden?'Diagrams':'Close diagrams';$('lesson-count').textContent='Step '+(lessonIndex+1)+' of '+lessonSteps.length;$('lesson-title').textContent=EN_LESSONS[lessonIndex].title;$('lesson-text').textContent=EN_LESSONS[lessonIndex].text;$('lesson-tip').innerHTML='<b>Remember:</b> '+EN_LESSONS[lessonIndex].tip;$('lesson-target').textContent=EN_LESSONS[lessonIndex].label;$('lesson-next').textContent=lessonIndex===lessonSteps.length-1?'Start again ↻':'Next step →';$('lesson-prev').textContent='← Previous';$('st').textContent='';}
+ else{location.reload();}
+}
+$('lang-toggle').addEventListener('click',()=>setLanguage(APP_LANG==='fr'?'en':'fr'));
+// Keep dynamic lesson text in the selected language.
+const _renderLessonBilingual=renderLesson;renderLesson=function(){if(APP_LANG==='en'){const x=EN_LESSONS[lessonIndex];$('lesson-count').textContent='Step '+(lessonIndex+1)+' of '+lessonSteps.length;$('lesson-progress').textContent=lessonSteps.map((_,i)=>i<=lessonIndex?'●':'○').join(' ');$('lesson-fill').style.width=((lessonIndex+1)/lessonSteps.length*100)+'%';$('lesson-title').textContent=x.title;$('lesson-text').textContent=x.text;$('lesson-tip').innerHTML='<b>Remember:</b> '+x.tip;$('lesson-target').textContent=x.label;$('lesson-prev').disabled=lessonIndex===0;$('lesson-prev').textContent='← Previous';$('lesson-next').textContent=lessonIndex===lessonSteps.length-1?'Start again ↻':'Next step →';}else _renderLessonBilingual();};
+
+// Localise values and messages produced after user interaction.
+Object.assign(EN_TEXT,{
+'Fermer les schémas':'Close diagrams','Étape':'Step','sur':'of','Régler l’arrière de la langue':'Adjust the back of the tongue','Choisir une voyelle':'Choose a vowel','Régler les lèvres':'Adjust lips','Ouvrir les schémas':'Open diagrams','Registre':'Range','de':'from','à':'to','Supprimer':'Delete','Il n’y a plus de notes disponibles après do7.':'No more notes are available above C7.','Limites incorrectes : chaque registre doit commencer après la fin du précédent, et sa première note ne peut pas dépasser sa dernière.':'Invalid limits: each register must start after the previous register ends, and its first note must not be higher than its last.','Fichier illisible.':'Unreadable file.','Aperçu indisponible :':'Preview unavailable:','La génération a échoué :':'Generation failed:','Copié.':'Copied.','Le texte est sélectionné : copiez-le manuellement.':'The text is selected: copy it manually.','Réglages restaurés.':'Settings restored.','Texte non reconnu : collez le texte complet de la sauvegarde.':'Unrecognized text: paste the complete backup text.','modèle automatique':'automatic model','réglage modifié, non enregistré':'setting changed, not saved','réglage enregistré par vous':'saved by you','réglages de l’enseignant':'teacher-set settings','modèle par défaut':'default model','enseignant + modèle par défaut':'teacher-set + default model','voyelle appliquée à':'vowel applied to','notes du registre':'notes in the register','note hors registre : réglage enregistré uniquement pour cette note':'note outside any register: setting saved for this note only','ouverture':'aperture','sur':'of'
+});
+Object.assign(EN_TEXT,{
+'<b>Repère anatomique :</b> la position de la partie postérieure du dos de la langue modifie l’espace de passage de l’air vers le pharynx et influence la configuration du conduit vocal. Le premier schéma montre le jet d’air et la cheminée d’embouchure ; le second situe la langue dans la cavité buccale et le pharynx.':'<b>Anatomical note:</b> the position of the posterior part of the tongue dorsum changes the space through which air passes towards the pharynx and influences the configuration of the vocal tract. The first diagram shows the air jet and embouchure-hole chimney; the second locates the tongue within the oral cavity and pharynx.',
+'Exporter / Importer':'Export / Import','Schémas':'Diagrams','Schémas : deux vues animées et complémentaires.':'Diagrams: two complementary animated views.',
+'Coupe du tube':'Headjoint cross-section','Coupe de la bouche':'Oral-cavity cross-section',
+'Ouverture des lèvres':'Lip aperture','ouverture':'aperture','l’ouverture':'the aperture',
+'Appliquer cette voyelle à tout le registre':'Apply this vowel cue throughout the register',
+'Appliquer cette voyelle à tout le registre (pour cette nuance)':'Apply this vowel cue throughout the register (for this dynamic)',
+'Régler les lèvres':'Adjust the lip aperture','Régler l’arrière de la langue':'Adjust the back-of-the-tongue position',
+'Choisir une voyelle':'Choose a vowel cue','Voyelle':'Vowel cue','Voyelles':'Vowel cues',
+'Registre et nuance':'Register and dynamic','Portée centrale':'Central staff','elle conserve la clé de sol et affiche les deux notes limites du registre sélectionné — la note la plus basse, une oblique, puis la note la plus haute. L’affichage suit automatiquement le registre sélectionné.':'It keeps the treble clef and shows the two limits of the selected register: the lowest note, a diagonal slash, then the highest note. The display updates automatically with the selected register.','Registres':'Registers','Registre':'Register','Choisir le registre':'Choose register','registres':'registers','registre':'register',
+'Ajouter un registre':'Add a register','Rétablir mes cinq registres':'Restore the five default registers',
+'Définissez vos registres : leur nombre (1 à 6) et les notes limites de chacun. Ils servent à la fiche vierge (PDF).':'Set up your registers: choose how many you need (1–6) and the note limits for each. They are used in the blank PDF worksheet.',
+'(dans « Plus ») : définissez le nombre de registres (1 à 6) et leurs notes limites. Ils servent à la fiche vierge.':'(under “More”): set the number of registers (1–6) and the note limits for each. These are used in the blank worksheet.',
+'Fiche d’embouchure par registres':'Embouchure worksheet by register','Fiche vierge (PDF)':'Blank worksheet (PDF)',
+'Sauvegarde des réglages':'Settings backup','Cette zone contient tous vos réglages. Copiez le texte et gardez-le (notes, courriel). Pour les retrouver, collez-le ici puis touchez « Restaurer ».':'This area contains all your settings. Copy the text and keep it somewhere safe (for example, in a note or email). To restore them, paste it here and tap “Restore”.',
+'Lien de secours':'Alternative link','Commentaires de l’enseignant':'Teacher’s notes',
+'cheminée':'embouchure-hole chimney','axe de la cheminée':'axis of the embouchure-hole chimney',
+'intérieur du tube':'inside the headjoint','Coupe du tube':'Headjoint cross-section','Jet d’air et cheminée d’embouchure':'Air jet and embouchure-hole chimney','Cavité buccale et pharynx':'Oral cavity and pharynx','Repère anatomique :':'Anatomical note:',
+'La coupe du tube montre la cheminée d’embouchure et le jet d’air (angle, épaisseur, vitesse, part d’air qui entre dans le tube). La coupe de la bouche montre la langue, le palais, la gorge, les lèvres et l’air.':'The headjoint cross-section shows the embouchure-hole chimney and the air jet (angle, thickness, speed, and the proportion of air entering the headjoint). The oral-cavity cross-section shows the tongue, palate, throat, lips, and airflow. The control shown concerns only the back of the tongue, not the tongue as a whole.',
+'Le modèle place alors les trois réglages sur les valeurs proposées pour cette combinaison.':'The model then sets the three embouchure controls to the suggested settings for that combination.',
+'Les indications sont des repères inspirés de l’anglais, et non des voyelles à prononcer à la française :':'These are shorthand cues based on English vowel sounds; do not read them according to French pronunciation:',
+'Les schémas sont simplifiés et qualitatifs : ils illustrent un principe, pas l’anatomie ou l’acoustique exactes d’une personne. L’angle du jet est donné par rapport à l’axe de la cheminée et reste entre 40° et 70°.':'The diagrams are simplified and qualitative: they illustrate a principle, not any individual player’s exact anatomy or acoustics. The air-jet angle is measured relative to the axis of the embouchure-hole chimney and remains between 40° and 70°.',
+'Le modèle par défaut s’appuie sur l’étude des ouvrages présentés ci-dessous. L’outil permet de générer des fiches PDF de repères d’embouchure à partir de ce modèle ou de réglages personnalisés par l’utilisateur.':'The default model is based on the study of the books listed below. The tool can generate PDF worksheets showing embouchure reference points, either from this model or from settings personalised by the user.',
+'Outil pédagogique librement accessible et gratuit.':'A free educational tool, freely available to all.',
+'Les contours de la clé de sol, du dièse et du bémol de cette page proviennent de la police Bravura.':'The treble-clef, sharp and flat outlines on this page are based on the Bravura font.',
+'Il n’y a plus de notes disponibles après do7.':'No more notes are available above C7.',
+'Limites incorrectes : chaque registre doit commencer après la fin du précédent, et sa première note ne peut pas dépasser sa dernière.':'Invalid limits: each register must start after the previous register ends, and its first note must not be higher than its last.',
+'Rétablir mes cinq registres':'Restore the five default registers','de':'from','à':'to','Supprimer':'Remove'
+});
+const _renderBilingual=render;render=function(){_renderBilingual();if(APP_LANG==='en'){$('o-tongue').textContent=['back','middle','front'][Math.round(S.tongue*2)];$('o-lips').textContent='aperture '+(5-Math.min(4,Math.floor(S.lips*5)))+' / 5';$('h-tongue').setAttribute('aria-valuetext',['back','middle','front'][Math.round(S.tongue*2)]);$('h-lips').setAttribute('aria-valuetext','Aperture '+(5-Math.min(4,Math.floor(S.lips*5)))+' out of 5');}};
+const _stBilingual=st;st=function(){_stBilingual();if(APP_LANG==='en'){let v=$('st').textContent;for(const [fr,en] of Object.entries(EN_TEXT))if(v.includes(fr))v=v.replaceAll(fr,en);v=v.replace('réglage modifié, non enregistré','setting changed, not saved').replace('réglage enregistré par vous','saved by you').replace('modèle automatique','automatic model').replace('registre ','register ');$('st').textContent=v;}};
+const _regBuildBilingual=regBuild;regBuild=function(){_regBuildBilingual();if(APP_LANG==='en')walkTranslate($('reglist'));};
+const _badvBilingual=$('badv').onclick;$('badv').onclick=function(){_badvBilingual();if(APP_LANG==='en')$('badv').textContent=$('adv').hidden?'Diagrams':'Close diagrams';};
+
+
+function englishNoteName(m,preferFlat=flats){const sh=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],fl=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];return (preferFlat?fl:sh)[m%12]+(Math.floor(m/12)-1);}
+function refreshEnglishNotes(){if(APP_LANG!=='en')return;for(const o of sel.options){const r=REGS[Number(o.value)];if(r)o.textContent='Register '+(Number(o.value)+1)+' · '+englishNoteName(r[0])+' – '+englishNoteName(r[1]);}for(const g of sel.querySelectorAll('optgroup'))g.label='Octave '+g.label.replace('Octave ','');}
+const _drawNoteEnglish=drawNote;drawNote=function(){_drawNoteEnglish();if(APP_LANG==='en'){const ri=regOf(midi),r=REGS[ri-1];if(r){const t='Register '+ri+' · '+englishNoteName(r[0])+' – '+englishNoteName(r[1]);$('nname').textContent=t;$('o-note').textContent=t+' · '+dyn;refreshEnglishNotes();}}};
+const _setLanguageEnglish=setLanguage;setLanguage=function(lang){try{localStorage.setItem('embouchure-lab-lang',lang);}catch(e){}_setLanguageEnglish(lang);if(lang==='en'){refreshEnglishNotes();drawNote();render();}};
+const _regBuildTerminology=regBuild;
+regBuild=function(){_regBuildTerminology();if(APP_LANG==='en'){
+  document.querySelectorAll('#reglist .regrow').forEach((row,i)=>{
+    const b=row.querySelector('b');if(b)b.textContent='Register '+(i+1);
+    const spans=row.querySelectorAll('span');if(spans[0])spans[0].textContent='from';if(spans[1])spans[1].textContent='to';
+    row.querySelectorAll('select').forEach(sel=>Array.from(sel.options).forEach(o=>{const m=Number(o.value);o.textContent=englishNoteName(m,true)+' / '+englishNoteName(m,false);}));
+    const rm=row.querySelector('button');if(rm)rm.textContent='Remove';
+  });
+}};
+const _regaddTerminology=$('regadd').onclick;$('regadd').onclick=function(){_regaddTerminology();if(APP_LANG==='en'&&$('regmsg').textContent.includes('Il n’y a plus'))$('regmsg').textContent='No more notes are available above C7.';};
+const _regokTerminology=$('regok').onclick;$('regok').onclick=function(){_regokTerminology();if(APP_LANG==='en'){if($('regmsg').textContent.includes('Limites incorrectes'))$('regmsg').textContent='Invalid limits: each register must start after the previous register ends, and its first note must not be higher than its last.';}};
+const _setLanguageBlocks=setLanguage;setLanguage=function(lang){_setLanguageBlocks(lang);if(lang!=='en')return;
+const d=$('diagram-explanation');if(d)d.innerHTML='<b>Anatomical note:</b> the position of the back of the tongue changes the space through which air passes towards the pharynx and influences the shape of the vocal tract. The first diagram shows the air jet and the embouchure-hole chimney; the second shows the tongue in the mouth and pharynx.';
+const li=document.querySelectorAll('#help-reference ul li');
+if(li[0])li[0].innerHTML='<b>Register and dynamic</b>: choose a register and a dynamic (pp to ff) from the two menus at the bottom of the panel. The central staff shows the limits of the register. The three controls move to the suggested settings for this combination.';
+if(li[1])li[1].innerHTML='<b>Central staff</b>: it shows the two limits of the selected register, the lowest note and the highest, joined by a slash. It updates with the selected register.';
+if(li[3])li[3].innerHTML='<b>Vowel cues</b> (right knob): from oo to ee, left to right. You can also tap a cue. They are based on English sounds: <i>ee</i> as in <i>bee</i>, <i>ay</i> as in <i>say</i>, <i>ah</i> as in <i>father</i>, <i>oh</i> as in <i>go</i>, <i>oo</i> as in <i>food</i>. These are approximations that vary with accent, used to explore the shape of the mouth and the position of the back of the tongue.';
+};
+try{if(localStorage.getItem('embouchure-lab-lang')==='en')setLanguage('en');}catch(e){}
+
+
+// Welcome screen: shown once on the first visit, with language matching the app.
+const WELCOME_COPY={
+ fr:{
+  title:'Explorer l’embouchure de la flûte',
+  intro:'Embouchure Lab permet d’explorer différentes combinaisons de l’embouchure et leur influence sur le son. L’outil permet de créer des fiches PDF de repères d’embouchure : à partir du modèle par défaut, fondé sur l’étude des ouvrages cités dans l’aide, ou en personnalisant les repères avec vos propres réglages.',
+  message:'La richesse du jeu repose ensuite sur la souplesse et la flexibilité : savoir passer naturellement d’une combinaison à une autre, selon le registre et l’expression recherchée, pour développer un jeu libre, riche et vivant.',
+  start:'Commencer l’exploration',help:'Lire le guide rapide'
+ },
+ en:{
+  title:'Explore flute embouchure',
+  intro:'Embouchure Lab lets you explore different flute embouchure combinations and their influence on the sound. You can create PDF worksheets showing embouchure reference points: using the default model, based on the books listed in the Help section, or by personalising the reference points with your own settings.',
+  message:'Musical richness then comes from flexibility and adaptability: learning to move naturally from one combination to another, according to the register and the desired expression, in order to develop free, rich and lively playing.',
+  start:'Start exploring',help:'Read the quick guide'
+ }
+};
+function updateWelcomeLanguage(lang){
+ const c=WELCOME_COPY[lang]||WELCOME_COPY.fr;
+ for(const key of ['title','intro','message','start','help']){const el=$('welcome-'+key);if(el)el.textContent=c[key];}
+ document.querySelectorAll('#welcome-lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+}
+function closeWelcome(){ $('welcome').hidden=true;try{localStorage.setItem('embouchure-lab-welcome-seen-v2','1');}catch(e){} }
+$('welcome-start').addEventListener('click',closeWelcome);
+$('welcome-help').addEventListener('click',()=>{closeWelcome();$('help').hidden=false;$('hclose').focus();});
+const _setLanguageWithWelcome=setLanguage;
+setLanguage=function(lang){_setLanguageWithWelcome(lang);updateWelcomeLanguage(lang);};
+updateWelcomeLanguage(APP_LANG||'fr');
+document.querySelectorAll('#welcome-lang button').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.l)));
+try{if(!localStorage.getItem('embouchure-lab-lang')&&/^en/i.test(navigator.language||''))setLanguage('en');}catch(e){}
+let showWelcome=true;
+try{showWelcome=localStorage.getItem('embouchure-lab-welcome-seen-v2')!=='1';}catch(e){}
+if(showWelcome){$('welcome').hidden=false;$('welcome-start').focus();}
+
+</script>
+<script>
+/* Lien élèves : registres et réglages codés après le # de l'adresse. */
+(function(){
+  function pack(){
+    const v=[];
+    DY.forEach((d,i)=>{let run=null;for(let m=60;m<=96;m++){const c=custom[m+'_'+d],t=c&&[c.tongue,c.lips,c.vowel].join();
+      if(run&&t===run.t){run.row[2]=m;continue;}run=null;
+      if(c){run={t,row:[i,m,m,c.tongue,c.lips,c.vowel]};v.push(run.row);}}});
+    return btoa(JSON.stringify({r:REGS,v})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  $('blink').onclick=async()=>{
+    if(!/^https?:$/.test(location.protocol)){alert('Mettez d’abord l’outil en ligne : un lien vers un fichier de votre appareil ne fonctionne pas chez vos élèves.');return;}
+    const url=location.href.split('#')[0]+'#m='+pack();
+    try{await navigator.clipboard.writeText(url);alert('Lien copié.');}catch(e){prompt('Copiez ce lien :',url);}
+  };
+  function load(){
+    const h=location.hash.match(/^#m=([\w-]+)$/);if(!h)return;
+    let o,c={};
+    try{o=JSON.parse(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')));
+      o.v.forEach(x=>{for(let m=x[1];m<=x[2];m++)c[m+'_'+DY[x[0]]]={tongue:x[3],lips:x[4],vowel:x[5]};});}catch(e){return;}
+    if(Object.keys(custom).length&&!confirm('Charger le modèle de ce lien ? Il remplacera vos réglages enregistrés.'))return;
+    applyState({custom:c,regs:o.r});
+    try{localStorage.setItem('flute-regs',JSON.stringify(REGS));}catch(e){}
+    persist();drawNote();applyNote();
+    history.replaceState(null,'',location.pathname+location.search);
+  }
+  load();window.addEventListener('hashchange',load);
+})();
+</script>
+</body>
+</html>
