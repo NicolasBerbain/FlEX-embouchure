@@ -1158,7 +1158,8 @@ function makeSheetPdf(D){
   strokec('#D8D2BF');lw(.3);for(let y=cy2-12;y>16;y-=7)L(13,y,Wm-13,y);
   fillc(GREY);T(APP_LANG==='en'?'Embouchure Lab – '+(D?'personalised worksheet':'blank worksheet')+'. Bravura notation font © 2020 Steinberg Media Technologies GmbH, SIL OFL 1.1. Version 0.1, December 2026.':'Embouchure Lab – '+(D?'fiche personnalisée':'fiche vierge')+'. Police de notation Bravura © 2020 Steinberg Media Technologies GmbH, licence SIL OFL 1.1. Version 0.1, décembre 2026.',10,3.5,6.1,'N','l');
   // Petit QR code discret en bas à droite, avec une marge de sécurité.
-  // QR code agrandi à 24 mm (×2), en conservant une marge à droite et en bas.\n  o.push('q '+X(24)+' 0 0 '+X(24)+' '+X(266)+' '+X(4)+' cm /Im1 Do Q');
+  // QR code agrandi à 24 mm (×2), en conservant une marge à droite et en bas.
+  o.push('q '+X(24)+' 0 0 '+X(24)+' '+X(266)+' '+X(4)+' cm /Im1 Do Q');
   const content=o.join('\n');lastPdfContent=content;
   const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
     '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> /ExtGState << /GS1 8 0 R >> /XObject << /Im1 9 0 R >> >> /Contents 4 0 R >>',
