@@ -428,7 +428,7 @@ body:has(#lang-toggle) main.english:after{content:"Flute embouchure explorer"}
 </svg>
 <select id="notesel" class="ctl" aria-label="Choisir un registre" style="left:9%;width:36%"></select><select id="dynsel" class="ctl" aria-label="Choisir une nuance" style="left:46.5%;width:36%"><option>pp</option><option>p</option><option selected>mf</option><option>f</option><option>ff</option></select>
 </div>
-<div id="quickactions"><button id="bsave">Enregistrer ce réglage</button><label class="stl"><input id="allregvowel" type="checkbox"> Appliquer cette voyelle à tout le registre (pour cette nuance)</label></div>
+<div id="quickactions"><button id="bsave">Enregistrer ce réglage</button></div>
 </div>
 <div id="rcol">
 <div class="cards" id="cards1">
@@ -565,7 +565,7 @@ body:has(#lang-toggle) main.english:after{content:"Flute embouchure explorer"}
 </ul>
 <h3>Vos réglages</h3>
 <ul>
-<li>Réglez les boutons, puis touchez <b>Enregistrer ce réglage</b> (sous le panneau) : il est gardé pour la note et la nuance affichées. Vous pouvez cocher <b>Appliquer cette voyelle à tout le registre</b> pour propager uniquement la voyelle choisie à toutes les notes du registre, pour la nuance sélectionnée ; les réglages de l’arrière de la langue et des lèvres des autres notes sont conservés.</li>
+<li>Réglez les boutons, puis touchez <b>Enregistrer ce réglage</b> (sous le panneau) : il est gardé pour la note et la nuance affichées.</li>
 <li><b>Rétablir le modèle</b> efface votre réglage pour cette note et cette nuance.</li>
 <li><b>Exporter / Importer</b> : sauvegarde et rechargement de tous vos réglages dans un fichier .json.</li>
 <li><b>Registres</b> (dans « Plus ») : définissez le nombre de registres (1 à 6) et leurs notes limites. Ils servent à la fiche vierge.</li>
@@ -812,21 +812,8 @@ function applyNote(now){
 function persist(){try{localStorage.setItem('flute-panel-v1',JSON.stringify(custom));}catch(e){}}
 $('dynsel').addEventListener('change',e=>{dyn=e.target.value;drawNote();applyNote();});
 $('bsave').onclick=()=>{
-  const spread=$('allregvowel').checked;
   custom[key()]={tongue:S.tongue,lips:S.lips,vowel:S.vowel};
-  let count=1;
-  if(spread){
-    const reg=REGS.find(r=>midi>=r[0]&&midi<=r[1]);
-    if(reg){
-      for(let m=reg[0];m<=reg[1];m++){
-        if(m===midi)continue;
-        const k=m+'_'+dyn,old=custom[k],base=old||model(m,dyn);
-        custom[k]={tongue:base.tongue,lips:base.lips,vowel:S.vowel};count++;
-      }
-    }
-  }
   persist();dirty=false;st();
-  if(spread){const reg=REGS.find(r=>midi>=r[0]&&midi<=r[1]);$('st').textContent+=reg?' · voyelle appliquée à '+count+' notes du registre ('+dyn+')':' · note hors registre : réglage enregistré uniquement pour cette note';}
   const b=$('bsave'),label=b.textContent;
   b.classList.add('saved');b.textContent='✓ '+(document.documentElement.lang==='en'?'Saved':'Enregistré');
   clearTimeout(b._savedT);b._savedT=setTimeout(()=>{b.classList.remove('saved');b.textContent=label;},1400);
