@@ -710,7 +710,7 @@ function syncRegSelector(){
   sel.value=String(active);
 }
 function drawNote(){
-  {const dm=$('dmark');if(dm){dm.textContent=dyn;const rg=REGS.find(r=>midi>=r[0]&&midi<=r[1]);dm.setAttribute('y',rg&&rg[0]<=62?190:180);}}
+  {const dm=$('dmark');if(dm){dm.textContent=dyn;const rg=REGS.find(r=>midi>=r[0]&&midi<=r[1]);dm.setAttribute('y',rg&&rg[0]<=62?188:180);}}
   const s=midi%12,o=Math.floor(midi/12)-1;
   const L=flats?LF[s]:LS[s];
   const acc=AC[s]?(flats?'♭':'♯'):'';
