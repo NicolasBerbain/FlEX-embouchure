@@ -185,7 +185,8 @@ main:after{content:"Flute embouchure explorer";display:block;margin:-1px 0 18px;
 #pcol{padding:10px;box-sizing:border-box;overflow:hidden}
 #wrap{width:100%;max-width:none}
 #quickactions{width:100%;max-width:510px;display:flex;flex-direction:column;gap:8px;padding:10px 2px 2px;box-sizing:border-box}
-#quickactions button{min-height:40px;padding:9px 13px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:600 14px system-ui,-apple-system,sans-serif}
+#quickactions button{min-height:40px;padding:9px 13px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:600 14px system-ui,-apple-system,sans-serif;transition:background-color .25s ease,border-color .25s ease,transform .15s ease}
+#quickactions button.saved{background:#2e7d4f;border-color:#2e7d4f;transform:scale(1.02)}
 #quickactions label{display:flex;align-items:center;gap:9px;padding:4px 2px;color:#314957;font-size:13px;line-height:1.35}
 #quickactions input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--brand)}
 #rcol{padding:14px;box-sizing:border-box}
@@ -827,6 +828,9 @@ $('bsave').onclick=()=>{
   }
   persist();dirty=false;st();
   if(spread){const reg=REGS.find(r=>midi>=r[0]&&midi<=r[1]);$('st').textContent+=reg?' · voyelle appliquée à '+count+' notes du registre ('+dyn+')':' · note hors registre : réglage enregistré uniquement pour cette note';}
+  const b=$('bsave'),label=b.textContent;
+  b.classList.add('saved');b.textContent='✓ '+(document.documentElement.lang==='en'?'Saved':'Enregistré');
+  clearTimeout(b._savedT);b._savedT=setTimeout(()=>{b.classList.remove('saved');b.textContent=label;},1400);
 };
 $('breset').onclick=()=>{const g=REGS.find(x=>midi>=x[0]&&midi<=x[1])||[midi,midi];for(let n=g[0];n<=g[1];n++)delete custom[n+'_'+dyn];persist();applyNote();};
 $('bexp').onclick=()=>{
