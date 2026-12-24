@@ -63,7 +63,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 main{padding:6px;box-sizing:border-box}
 svg text{font-size:14px}
 svg text.ts{font-size:12px}
-svg text.th{font-weight:500}
+svg text.th{font-weight:500}#dmark{font-family:Bravura,"Noto Music",Georgia,serif;font-style:italic;font-size:32px;font-weight:600;fill:#17364a}
 svg text.L{fill:#294657;stroke:#F7FAFC;stroke-width:1px;paint-order:stroke;font-family:system-ui,-apple-system,sans-serif}
 .hit{fill:transparent;cursor:grab;touch-action:none;outline:none}
 .hit:focus-visible{stroke:#2a6fdb;stroke-width:2}
@@ -385,7 +385,7 @@ body:has(#lang-toggle) main.english:after{content:"Flute embouchure explorer"}
 <rect x="8" y="8" width="364" height="544" rx="16" fill="#F7FAFC" stroke="#D8E2E8" stroke-width="1.2"/>
 <rect x="20" y="16" width="340" height="32" rx="9" fill="#EAF1F5"/>
 <text class="th" x="190" y="36" text-anchor="middle" style="fill:#17364A;font-family:system-ui,-apple-system,sans-serif;font-weight:700;letter-spacing:.3px">Flute embouchure explorer</text>
-<rect x="24" y="212" width="332" height="70" rx="6" fill="#DDE7ED" opacity=".34"/><rect x="24" y="212" width="332" height="70" rx="6" fill="none" stroke="#D6E1E7" stroke-width="1.2"/><text class="th L" x="38" y="228" text-anchor="start">Registre et nuance</text><rect x="24" y="290" width="162" height="146" rx="6" fill="#DDE7ED" opacity=".34"/><rect x="24" y="290" width="162" height="146" rx="6" fill="none" stroke="#D6E1E7" stroke-width="1.2"/><rect x="25" y="291" width="162" height="146" rx="6" fill="none" stroke="#F7FAFC" stroke-width="1" opacity=".8"/>
+<rect x="24" y="212" width="332" height="70" rx="6" fill="#DDE7ED" opacity=".34"/><rect x="24" y="212" width="332" height="70" rx="6" fill="none" stroke="#D6E1E7" stroke-width="1.2"/><text id="dmark" x="190" y="196" text-anchor="middle">mf</text><text class="th L" x="38" y="228" text-anchor="start">Registre et nuance</text><rect x="24" y="290" width="162" height="146" rx="6" fill="#DDE7ED" opacity=".34"/><rect x="24" y="290" width="162" height="146" rx="6" fill="none" stroke="#D6E1E7" stroke-width="1.2"/><rect x="25" y="291" width="162" height="146" rx="6" fill="none" stroke="#F7FAFC" stroke-width="1" opacity=".8"/>
 <text class="th L" x="38" y="310" text-anchor="start">Arrière de la langue</text>
 <g transform="translate(105 380) scale(.85)"><g stroke="#2E261B" stroke-width="2.6" stroke-linecap="round"><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(-90)"/><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(0)"/><line x1="0" y1="-40" x2="0" y2="-52" transform="rotate(90)"/></g><circle r="36" fill="url(#gB)" stroke="#C8D6DE" stroke-width="1.2"/><circle r="31" fill="url(#gK)"/><g id="tRot"><circle r="28.5" fill="none" stroke="#7894A4" stroke-width="1.2"/><circle r="21" fill="url(#gC)" stroke="#6E91A3" stroke-width="1"/><line x1="0" y1="-8" x2="0" y2="-27" stroke="#EAF3F7" stroke-width="3.5" stroke-linecap="round"/></g><circle class="hit" id="h-tongue" r="46" tabindex="0" role="slider" aria-label="Position de l’arrière de la langue" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="2"/></g>
 <g class="tseg" data-t="0" role="button" tabindex="0" aria-pressed="false" aria-label="Arrière de la langue : arrière"><rect x="24" y="358" width="50" height="24" rx="7"/><text x="49" y="374" text-anchor="middle">arrière</text></g>
@@ -710,6 +710,7 @@ function syncRegSelector(){
   sel.value=String(active);
 }
 function drawNote(){
+  {const dm=$('dmark');if(dm)dm.textContent=dyn;}
   const s=midi%12,o=Math.floor(midi/12)-1;
   const L=flats?LF[s]:LS[s];
   const acc=AC[s]?(flats?'♭':'♯'):'';
