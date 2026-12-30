@@ -522,6 +522,20 @@ body:has(#lang-toggle) main.english:after{content:"Flute embouchure explorer"}
 <div id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpt">
 <div id="helpbox">
 <div id="helphead"><h2 id="helpt">Aide – Embouchure Lab</h2><span><button id="hprint" type="button">Imprimer l’aide</button> <button id="hclose" aria-label="Fermer">✕</button></span></div>
+<h3>Parcours pédagogique</h3>
+<div id="lesson" aria-live="polite">
+  <div class="lesson-top"><span id="lesson-count">Étape 1 sur 5</span><span id="lesson-progress">● ○ ○ ○ ○</span></div>
+  <div class="lesson-track"><div id="lesson-fill"></div></div>
+  <h3 id="lesson-title">1. Choisir un registre et une nuance</h3>
+  <p id="lesson-text">Commencez par choisir une note et une nuance. Le modèle place alors les trois réglages sur les valeurs proposées pour cette combinaison.</p>
+  <div class="lesson-tip" id="lesson-tip"><b>À observer :</b> observez la position de l’arrière de la langue, la voyelle et les lèvres avant de les modifier.</div>
+  <div class="lesson-actions"><button type="button" id="lesson-target">Aller au réglage</button></div>
+  <div class="lesson-nav"><button type="button" id="lesson-prev" disabled>← Précédent</button><button type="button" id="lesson-next">Étape suivante →</button></div>
+  <p class="lesson-note">Vous pouvez avancer à votre rythme. Le parcours ne modifie aucun réglage à votre place.</p>
+</div>
+<div class="lesson-separator"></div>
+<p class="lesson-note"><b>Repère sur les voyelles :</b> quand on parle, chaque voyelle a sa forme de bouche et de gorge. En jouant, on ne la prononce pas, mais préparer cette forme comme si on allait la dire aide à placer l’intérieur. Les notations du sélecteur sont inspirées de sons de la langue anglaise, et non de la prononciation française : <i>ee</i> comme dans <i>bee</i>, <i>ay</i> comme dans <i>say</i>, <i>ah</i> comme dans <i>father</i>, <i>oh</i> comme dans <i>go</i>, <i>oo</i> comme dans <i>food</i>. <span>Ces exemples sont des approximations qui peuvent varier selon les accents.</span></p>
+<div class="lesson-separator"></div>
 <section id="help-sources" aria-labelledby="help-sources-title">
 <h3 id="help-sources-title">Sources et démarche pédagogique</h3>
 <p>Le modèle par défaut s’appuie sur l’étude des ouvrages présentés ci-dessous. L’outil permet de générer des fiches PDF de repères d’embouchure à partir de ce modèle ou de réglages personnalisés par l’utilisateur.</p>
@@ -564,20 +578,6 @@ body:has(#lang-toggle) main.english:after{content:"Flute embouchure explorer"}
 <p>Pour mieux comprendre ce qu’est la pression de l’air, imaginez que vous soufflez dans une paille plongée dans un verre d’eau. Plus vous enfoncez la paille, plus vous devez exercer de pression pour faire sortir les bulles. À 2 cm de profondeur, la pression correspond à environ 2 mbar ; à 7 cm, à environ 7 mbar.</p>
 <p>Cette expérience permet de se représenter concrètement la pression de l’air. Pour passer du grave à l’aigu, il faut donc adapter progressivement son souffle et ses lèvres, tout en conservant un souffle régulier et sans forcer.</p>
 </section>
-<div class="lesson-separator"></div>
-<h3>Parcours pédagogique</h3>
-<div id="lesson" aria-live="polite">
-  <div class="lesson-top"><span id="lesson-count">Étape 1 sur 5</span><span id="lesson-progress">● ○ ○ ○ ○</span></div>
-  <div class="lesson-track"><div id="lesson-fill"></div></div>
-  <h3 id="lesson-title">1. Choisir un registre et une nuance</h3>
-  <p id="lesson-text">Commencez par choisir une note et une nuance. Le modèle place alors les trois réglages sur les valeurs proposées pour cette combinaison.</p>
-  <div class="lesson-tip" id="lesson-tip"><b>À observer :</b> observez la position de l’arrière de la langue, la voyelle et les lèvres avant de les modifier.</div>
-  <div class="lesson-actions"><button type="button" id="lesson-target">Aller au réglage</button></div>
-  <div class="lesson-nav"><button type="button" id="lesson-prev" disabled>← Précédent</button><button type="button" id="lesson-next">Étape suivante →</button></div>
-  <p class="lesson-note">Vous pouvez avancer à votre rythme. Le parcours ne modifie aucun réglage à votre place.</p>
-</div>
-<div class="lesson-separator"></div>
-<p class="lesson-note"><b>Repère sur les voyelles :</b> quand on parle, chaque voyelle a sa forme de bouche et de gorge. En jouant, on ne la prononce pas, mais préparer cette forme comme si on allait la dire aide à placer l’intérieur. Les notations du sélecteur sont inspirées de sons de la langue anglaise, et non de la prononciation française : <i>ee</i> comme dans <i>bee</i>, <i>ay</i> comme dans <i>say</i>, <i>ah</i> comme dans <i>father</i>, <i>oh</i> comme dans <i>go</i>, <i>oo</i> comme dans <i>food</i>. <span>Ces exemples sont des approximations qui peuvent varier selon les accents.</span></p>
 <details id="help-reference"><summary>Consulter l’aide détaillée</summary>
 <h3>Mode d’emploi</h3>
 <ul>
