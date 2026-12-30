@@ -40,7 +40,7 @@ label{font-size:15px}select,input[type=number]{border:1px solid #b9a27c;border-r
 <div class="barre">
   <label>Contenu <select id="contenu"><option value="gamme">Gamme</option><option value="clair">Au clair de la lune, morceau entier</option><option value="jacques">Frère Jacques, morceau entier</option><option value="rush">Rush E, thème principal adapté à la flûte</option></select></label>
   <label>Gamme <select id="gamme"><option value="60">Do4 à Do5</option><option value="72">Do5 à Do6</option></select></label>
-  <label>Mode <select id="mode"><option value="traversee">Traversée, le mur attend</option><option value="defi">Défi, le mur passe</option><option value="rythme">Rythme, au tempo</option></select></label>
+  <label>Mode <select id="mode"><option value="traversee">Traversée, le mur attend</option><option value="defi">Défi, le mur passe</option><option value="rythme">Rythme, au tempo</option><option value="rythme-attente">Rythme, bloquer jusqu’à la note</option></select></label>
   <label>Tolérance <select id="tolerance"><option value="50">Facile, ±50 cents</option><option value="35" selected>Normale, ±35 cents</option><option value="20">Précise, ±20 cents</option></select></label>
   <label>Vitesse <select id="vitesse"><option value="0.65">Lente</option><option value="1" selected>Normale</option><option value="1.45">Rapide</option></select></label>
   <label>Tempo <input id="tempo" type="number" min="40" max="160" step="1" value="72"> bpm</label>
@@ -122,7 +122,7 @@ function construirePoints(){
 function recommencer(){
   base=Number($('gamme').value);construireSequence();index=0;etatNotes=Array(sequence.length).fill('');murX=1.08;tenue=0;fini=false;
   debutRythme=null;tempsActuel=-4;dernierCompte=null;construireBoutonsDemo();construirePoints();
-  if($('mode').value==='rythme'&&(demo||flux)){debutRythme=performance.now();message('Décompte : quatre temps, puis la première note.')}
+  if($('mode').value.startsWith('rythme')&&(demo||flux)){debutRythme=performance.now();message('Décompte : quatre temps, puis la première note.')}
   else message(demo||flux?'À toi : vise '+nomMidi(cibleMidi())+'.':'Choisis le micro, ou essaie d’abord la démo sans flûte.');
 }
 function suivant(reussi){
@@ -157,7 +157,7 @@ function dessiner(){
     ctx.fillStyle='#263238';ctx.font='700 '+Math.max(18,w*0.03)+'px Georgia';ctx.textAlign='center';ctx.fillText(evenement.label,x,Math.max(66,trouY-rayon-14));
     ctx.font='13px Georgia';ctx.fillText(evenement.duree+' temps',x,h-42);ctx.textAlign='left';ctx.globalAlpha=1;
   };
-  if(!fini&&$('mode').value==='rythme'){
+  if(!fini&&$('mode').value.startsWith('rythme')){
     const pxParTemps=w*0.16;
     ctx.strokeStyle='rgba(90,75,50,.22)';ctx.lineWidth=1;
     for(let t=Math.floor(tempsActuel)-1;t<tempsActuel+8;t++){const x=balleX+(t-tempsActuel)*pxParTemps;if(x>0&&x<w){ctx.beginPath();ctx.moveTo(x,34);ctx.lineTo(x,h-34);ctx.stroke()}}
@@ -176,12 +176,35 @@ function dessiner(){
 }
 function boucle(maintenant){
   const dt=Math.min(0.05,(maintenant-dernierTemps)/1000);dernierTemps=maintenant;
-  if((flux||demo)&&!fini&&$('mode').value==='rythme'){
+  if((flux||demo)&&!fini&&$('mode').value.startsWith('rythme')){
     if(debutRythme===null)debutRythme=maintenant;
     const msParTemps=60000/Math.max(40,Math.min(160,Number($('tempo').value)||72));
     tempsActuel=(maintenant-debutRythme)/msParTemps-4;
     if(tempsActuel<0){const compte=Math.ceil(-tempsActuel);if(compte!==dernierCompte){dernierCompte=compte;message('Décompte : '+compte+'…')}}
     const juste=centsCible!==null&&Math.abs(centsCible)<=tolerance();
+    const evenementActuel=sequence[index];
+    if($('mode').value==='rythme-attente'&&evenementActuel&&!evenementActuel.silence&&tempsActuel>=evenementActuel.debut){
+      // Le défilement se fige sur le mur tant que la note n’est pas tenue juste.
+      debutRythme+=dt*1000;tempsActuel=evenementActuel.debut;
+      const seuil=Math.max(0.18,evenementActuel.duree*0.4,0.25/(msParTemps/1000));
+      if(juste){
+        evenementActuel.tempsJuste+=dt/(msParTemps/1000);
+        message('Tiens '+nomMidi(cibleMidi())+' encore un instant, le défilement attend…');
+        if(evenementActuel.tempsJuste>=seuil){
+          evenementActuel.evalue=true;etatNotes[index]='ok';
+          const prochain=sequence.findIndex(e=>!e.evalue);
+          // Reprend juste après la note passée, sans rattraper le temps d’attente.
+          debutRythme=maintenant-(evenementActuel.debut+evenementActuel.duree+4)*msParTemps;
+          tempsActuel=evenementActuel.debut+evenementActuel.duree;
+          if(prochain===-1){fini=true;message('Morceau terminé, note après note.')}
+          else{index=prochain;message('Passé. Vise maintenant '+nomMidi(cibleMidi())+'.')}
+          construirePoints();
+        }
+      }else{
+        evenementActuel.tempsJuste=0;
+        message('Défilement bloqué : cherche '+nomMidi(cibleMidi())+', puis tiens-la pour passer.');
+      }
+    }else{
     let changement=false;
     sequence.forEach((e,i)=>{
       if(e.evalue)return;
@@ -193,6 +216,7 @@ function boucle(maintenant){
     const prochain=sequence.findIndex(e=>!e.evalue);
     if(prochain===-1){fini=true;index=sequence.length-1;message('Morceau terminé. Les notes vertes sont traversées, les roses sont à retravailler.');construirePoints()}
     else if(prochain!==index||changement){index=prochain;construirePoints();if(tempsActuel>=0)message(sequence[index].silence?'Respiration. Prépare '+nomMidi(cibleMidi())+'.':'Vise '+nomMidi(cibleMidi())+', '+sequence[index].duree+' temps.')}
+    }
   }else if((flux||demo)&&!fini){
     const balleX=0.24,vitesse=0.085*Number($('vitesse').value);
     const juste=centsCible!==null&&Math.abs(centsCible)<=tolerance();
@@ -240,7 +264,7 @@ async function basculerMicro(){
     if(contexteAudio.state==='suspended')await contexteAudio.resume();
     const source=contexteAudio.createMediaStreamSource(flux);analyseur=contexteAudio.createAnalyser();analyseur.fftSize=4096;source.connect(analyseur);
     demo=false;$('demo').classList.remove('visible');$('demo-bouton').classList.remove('actif');
-    $('micro').textContent='Couper le micro';$('micro').classList.add('actif');if($('mode').value==='rythme')recommencer();else message('Micro actif. Joue '+nomMidi(cibleMidi())+', téléphone à environ un mètre.');
+    $('micro').textContent='Couper le micro';$('micro').classList.add('actif');if($('mode').value.startsWith('rythme'))recommencer();else message('Micro actif. Joue '+nomMidi(cibleMidi())+', téléphone à environ un mètre.');
     const tampon=new Float32Array(analyseur.fftSize);
     const analyser=maintenant=>{
       if(!flux)return;rafMicro=requestAnimationFrame(analyser);
@@ -260,7 +284,7 @@ function arreterMicro(){
 }
 function basculerDemo(){
   demo=!demo;$('demo').classList.toggle('visible',demo);$('demo-bouton').classList.toggle('actif',demo);
-  if(demo){if(flux)arreterMicro();majLecture(base+Number($('curseur').value));if($('mode').value==='rythme')recommencer();else message('Démo : déplace le curseur ou touche une note pour guider la balle.')}
+  if(demo){if(flux)arreterMicro();majLecture(base+Number($('curseur').value));if($('mode').value.startsWith('rythme'))recommencer();else message('Démo : déplace le curseur ou touche une note pour guider la balle.')}
   else{majLecture(null);message('Démo arrêtée.')}
 }
 function entendre(){
@@ -279,7 +303,7 @@ function construireBoutonsDemo(){
 }
 $('curseur').addEventListener('input',e=>{if(demo)majLecture(base+Number(e.target.value))});
 $('micro').onclick=basculerMicro;$('demo-bouton').onclick=basculerDemo;$('recommencer').onclick=recommencer;$('entendre').onclick=entendre;
-$('contenu').addEventListener('change',()=>{if($('contenu').value!=='gamme'){$('mode').value='rythme';$('tempo').value=$('contenu').value==='jacques'?84:$('contenu').value==='rush'?132:72}recommencer()});
+$('contenu').addEventListener('change',()=>{if($('contenu').value!=='gamme'){$('mode').value='rythme-attente';$('tempo').value=$('contenu').value==='jacques'?84:$('contenu').value==='rush'?132:72}recommencer()});
 ['gamme','mode','tolerance','vitesse','tempo'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='gamme'||id==='mode'||id==='tempo')recommencer();else construirePoints()}));
 window.addEventListener('pagehide',()=>{if(flux)flux.getTracks().forEach(t=>t.stop())});
 recommencer();requestAnimationFrame(boucle);
