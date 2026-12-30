@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FlEX, enregistreur A/B, prototype privé</title>
+<style>
+body{font-family:Georgia,serif;background:#faf6ec;color:#2b2620;margin:0;padding:24px;line-height:1.5}
+main{max-width:720px;margin:auto}
+section{background:#fffdf7;border:1px solid #ddd2bd;border-radius:12px;padding:20px;margin:20px 0}
+button{font:inherit;padding:10px 16px;margin:0 8px 12px 0;border-radius:8px;border:1px solid #8a7a5c;background:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+audio{display:block;width:100%;margin:12px 0}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #cbbfa5;border-radius:8px;background:#fff}
+label{display:block;margin-top:12px}
+.etat{min-height:1.5em;font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<h1>Comparer deux essais</h1>
+<p>Prototype privé. Le son reste sur votre appareil : rien n’est envoyé, rien n’est conservé sur un serveur, et aucun score n’est calculé.</p>
+<p>Enregistrez un premier essai, puis un second, et écoutez-les pour comparer vos sensations.</p>
+<section aria-labelledby="titre-a">
+<h2 id="titre-a">Essai A</h2>
+<button type="button" id="enregistrer-a">Enregistrer</button>
+<button type="button" id="arreter-a" disabled>Arrêter</button>
+<p class="etat" id="etat-a" aria-live="polite"></p>
+<audio id="audio-a" controls></audio>
+<label for="sensations-a">Mes sensations (essai A)</label>
+<textarea id="sensations-a" rows="4" placeholder="Ce que je ressens, ce que j’entends…"></textarea>
+</section>
+<section aria-labelledby="titre-b">
+<h2 id="titre-b">Essai B</h2>
+<button type="button" id="enregistrer-b">Enregistrer</button>
+<button type="button" id="arreter-b" disabled>Arrêter</button>
+<p class="etat" id="etat-b" aria-live="polite"></p>
+<audio id="audio-b" controls></audio>
+<label for="sensations-b">Mes sensations (essai B)</label>
+<textarea id="sensations-b" rows="4" placeholder="Ce que je ressens, ce que j’entends…"></textarea>
+</section>
+</main>
+<script>
+function preparer(suffixe){
+var boutonEnregistrer=document.getElementById('enregistrer-'+suffixe);
+var boutonArreter=document.getElementById('arreter-'+suffixe);
+var audio=document.getElementById('audio-'+suffixe);
+var etat=document.getElementById('etat-'+suffixe);
+var enregistreur=null;
+var flux=null;
+var morceaux=[];
+var adresse=null;
+boutonEnregistrer.addEventListener('click',async function(){
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+etat.textContent='Microphone indisponible sur cet appareil ou ce navigateur.';
+return;
+}
+try{
+flux=await navigator.mediaDevices.getUserMedia({audio:true});
+}catch(erreur){
+etat.textContent='Microphone refusé ou indisponible. Vérifiez l’autorisation du navigateur, puis réessayez.';
+return;
+}
+morceaux=[];
+enregistreur=new MediaRecorder(flux);
+enregistreur.addEventListener('dataavailable',function(evenement){
+if(evenement.data&&evenement.data.size>0){morceaux.push(evenement.data);}
+});
+enregistreur.addEventListener('stop',function(){
+if(adresse){URL.revokeObjectURL(adresse);}
+adresse=URL.createObjectURL(new Blob(morceaux,{type:enregistreur.mimeType||'audio/webm'}));
+audio.src=adresse;
+if(flux){flux.getTracks().forEach(function(piste){piste.stop();});flux=null;}
+boutonEnregistrer.disabled=false;
+boutonArreter.disabled=true;
+etat.textContent='Enregistrement prêt. Vous pouvez l’écouter ci-dessous.';
+});
+enregistreur.start();
+boutonEnregistrer.disabled=true;
+boutonArreter.disabled=false;
+etat.textContent='Enregistrement en cours…';
+});
+boutonArreter.addEventListener('click',function(){
+if(enregistreur&&enregistreur.state!=='inactive'){enregistreur.stop();}
+});
+}
+preparer('a');
+preparer('b');
+</script>
+</body>
+</html>
