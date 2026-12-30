@@ -1459,7 +1459,7 @@ if(li[3])li[3].innerHTML='<b>Vowel cues</b> (right knob): from oo to ee, left to
 try{if(localStorage.getItem('embouchure-lab-lang')==='en')setLanguage('en');}catch(e){}
 
 
-// Welcome screen: shown once on the first visit, with language matching the app.
+// Welcome screen: shown on every opening, with language matching the app.
 const WELCOME_COPY={
  fr:{
   title:'Explorer l’embouchure de la flûte',
@@ -1479,7 +1479,7 @@ function updateWelcomeLanguage(lang){
  for(const key of ['title','intro','message','start','help']){const el=$('welcome-'+key);if(el)el.textContent=c[key];}
  document.querySelectorAll('#welcome-lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
 }
-function closeWelcome(){ $('welcome').hidden=true;try{localStorage.setItem('embouchure-lab-welcome-seen-v2','1');}catch(e){} }
+function closeWelcome(){ $('welcome').hidden=true; }
 $('welcome-start').addEventListener('click',closeWelcome);
 $('welcome-help').addEventListener('click',()=>{closeWelcome();$('help').hidden=false;$('hclose').focus();});
 const _setLanguageWithWelcome=setLanguage;
@@ -1487,9 +1487,9 @@ setLanguage=function(lang){_setLanguageWithWelcome(lang);updateWelcomeLanguage(l
 updateWelcomeLanguage(APP_LANG||'fr');
 document.querySelectorAll('#welcome-lang button').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.l)));
 try{if(!localStorage.getItem('embouchure-lab-lang')&&/^en/i.test(navigator.language||''))setLanguage('en');}catch(e){}
-let showWelcome=true;
-try{showWelcome=localStorage.getItem('embouchure-lab-welcome-seen-v2')!=='1';}catch(e){}
-if(showWelcome){$('welcome').hidden=false;$('welcome-start').focus();}
+try{localStorage.removeItem('embouchure-lab-welcome-seen-v2');}catch(e){}
+$('welcome').hidden=false;$('welcome-start').focus();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('welcome').hidden)closeWelcome();});
 
 </script>
 <script>
