@@ -38,7 +38,7 @@ label{font-size:15px}select,input[type=number]{border:1px solid #b9a27c;border-r
   <button id="entendre">Entendre la note cible</button>
 </div>
 <div class="barre">
-  <label>Contenu <select id="contenu"><option value="gamme">Gamme</option><option value="clair">Au clair de la lune, morceau entier</option><option value="jacques">Frère Jacques, morceau entier</option><option value="rush">Rush E, thème principal adapté à la flûte</option></select></label>
+  <label>Contenu <select id="contenu"><option value="gamme">Gamme</option><option value="clair">Au clair de la lune, morceau entier</option><option value="jacques">Frère Jacques, morceau entier</option><option value="rush">Rush E, thème principal adapté à la flûte</option><option value="mega">Megalovania, riff adapté à la flûte</option><option value="tetris">Thème de Tetris, Korobeiniki</option></select></label>
   <label>Gamme <select id="gamme"><option value="60">Do4 à Do5</option><option value="72">Do5 à Do6</option></select></label>
   <label>Mode <select id="mode"><option value="traversee">Traversée, le mur attend</option><option value="defi">Défi, le mur passe</option><option value="rythme">Rythme, au tempo</option><option value="rythme-attente">Rythme, bloquer jusqu’à la note</option></select></label>
   <label>Tolérance <select id="tolerance"><option value="50">Facile, ±50 cents</option><option value="35" selected>Normale, ±35 cents</option><option value="20">Précise, ±20 cents</option></select></label>
@@ -98,11 +98,28 @@ const morceauRush=[
  ...repete(12,'Do',5,0.5),{degre:11,label:'Si',duree:0.5},{degre:9,label:'La',duree:0.5},{degre:12,label:'Do',duree:0.5},
  ...repete(11,'Si',4,0.5),{degre:6,label:'Fa♯',duree:0.5},{degre:11,label:'Si',duree:0.5},{degre:8,label:'Sol♯',duree:2}
 ];
+const barreMega=(degre,label)=>[
+ {degre,label,duree:0.5},{degre,label,duree:0.5},{degre:14,label:'Ré',duree:1},
+ {degre:9,label:'La',duree:0.5},{degre:8,label:'Sol♯',duree:0.5},{degre:7,label:'Sol',duree:0.5},
+ {degre:5,label:'Fa',duree:0.5},{degre:2,label:'Ré',duree:0.5},{degre:5,label:'Fa',duree:0.5},{degre:7,label:'Sol',duree:1}
+];
+const riffMega=[...barreMega(2,'Ré'),...barreMega(0,'Do'),...barreMega(11,'Si'),...barreMega(10,'Si♭')];
+const morceauMega=[...riffMega,...riffMega];
+const morceauTetris=[
+ {degre:11,label:'Si',duree:1},{degre:6,label:'Fa♯',duree:0.5},{degre:7,label:'Sol',duree:0.5},{degre:9,label:'La',duree:1},{degre:7,label:'Sol',duree:0.5},{degre:6,label:'Fa♯',duree:0.5},
+ {degre:4,label:'Mi',duree:1},{degre:4,label:'Mi',duree:0.5},{degre:7,label:'Sol',duree:0.5},{degre:11,label:'Si',duree:1},{degre:9,label:'La',duree:0.5},{degre:7,label:'Sol',duree:0.5},
+ {degre:6,label:'Fa♯',duree:1.5},{degre:7,label:'Sol',duree:0.5},{degre:9,label:'La',duree:1},{degre:11,label:'Si',duree:1},
+ {degre:7,label:'Sol',duree:1},{degre:4,label:'Mi',duree:1},{degre:4,label:'Mi',duree:1},{silence:true,label:'𝄽',duree:1},
+ {degre:9,label:'La',duree:1},{degre:12,label:'Do',duree:0.5},{degre:16,label:'Mi',duree:1},{degre:14,label:'Ré',duree:0.5},{degre:12,label:'Do',duree:1},
+ {degre:11,label:'Si',duree:1},{degre:7,label:'Sol',duree:0.5},{degre:11,label:'Si',duree:0.5},{degre:9,label:'La',duree:1},{degre:7,label:'Sol',duree:0.5},{degre:6,label:'Fa♯',duree:0.5},
+ {degre:6,label:'Fa♯',duree:1},{degre:6,label:'Fa♯',duree:0.5},{degre:7,label:'Sol',duree:0.5},{degre:9,label:'La',duree:1},{degre:11,label:'Si',duree:1},
+ {degre:7,label:'Sol',duree:1},{degre:4,label:'Mi',duree:1},{degre:4,label:'Mi',duree:2}
+];
 let sequence=[],debutRythme=null,tempsActuel=-4,dernierCompte=null;
 let base=60,index=0,etatNotes=Array(8).fill(''),murX=1.08,dernierTemps=performance.now(),tenue=0,fini=false;
 let midiLisse=null,midiBrut=null,centsCible=null,flux=null,contexteAudio=null,analyseur=null,rafMicro=0,dernierAnalyse=0,historique=[],demo=false,ignoreJusqua=0;
 function construireSequence(){
-  const source=$('contenu').value==='clair'?morceauClair:$('contenu').value==='jacques'?morceauJacques:$('contenu').value==='rush'?morceauRush:degres.map((d,i)=>({degre:d,label:syllabes[i],duree:1}));
+  const source=$('contenu').value==='clair'?morceauClair:$('contenu').value==='jacques'?morceauJacques:$('contenu').value==='rush'?morceauRush:$('contenu').value==='mega'?morceauMega:$('contenu').value==='tetris'?morceauTetris:degres.map((d,i)=>({degre:d,label:syllabes[i],duree:1}));
   let debut=0;sequence=source.map(n=>{const e={...n,debut,tempsJuste:0,evalue:false};debut+=n.duree;return e});
 }
 function cibleMidi(){
@@ -303,7 +320,7 @@ function construireBoutonsDemo(){
 }
 $('curseur').addEventListener('input',e=>{if(demo)majLecture(base+Number(e.target.value))});
 $('micro').onclick=basculerMicro;$('demo-bouton').onclick=basculerDemo;$('recommencer').onclick=recommencer;$('entendre').onclick=entendre;
-$('contenu').addEventListener('change',()=>{if($('contenu').value!=='gamme'){$('mode').value='rythme-attente';$('tempo').value=$('contenu').value==='jacques'?84:$('contenu').value==='rush'?132:72}recommencer()});
+$('contenu').addEventListener('change',()=>{if($('contenu').value!=='gamme'){$('mode').value='rythme-attente';$('tempo').value=$('contenu').value==='jacques'?84:$('contenu').value==='rush'?132:$('contenu').value==='mega'?120:$('contenu').value==='tetris'?144:72}recommencer()});
 ['gamme','mode','tolerance','vitesse','tempo'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='gamme'||id==='mode'||id==='tempo')recommencer();else construirePoints()}));
 window.addEventListener('pagehide',()=>{if(flux)flux.getTracks().forEach(t=>t.stop())});
 recommencer();requestAnimationFrame(boucle);
