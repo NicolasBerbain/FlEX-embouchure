@@ -36,6 +36,10 @@ label{font-size:15px}select,input[type=number]{border:1px solid #b9a27c;border-r
   <button id="recommencer">Recommencer</button>
   <button id="entendre">Entendre la note cible</button>
 </div>
+<div class="demo" id="demo">
+  <label for="curseur">Hauteur de démonstration, du grave vers l’aigu</label>
+  <input id="curseur" type="range" min="-1" max="16" step="0.01" value="0">
+  <div class="barre" id="notes-demo"></div>
 <div class="barre">
   <label>Contenu <select id="contenu"><option value="gamme">Gamme</option><option value="clair">Au clair de la lune, morceau entier</option><option value="jacques">Frère Jacques, morceau entier</option><option value="korobeiniki">Korobeiniki, mélodie traditionnelle russe</option><option value="rushy">Rushy, course originale pour flûtiste pressé</option></select></label>
   <label>Gamme <select id="gamme"><option value="60">Do4 à Do5</option><option value="72">Do5 à Do6</option></select></label>
@@ -45,10 +49,6 @@ label{font-size:15px}select,input[type=number]{border:1px solid #b9a27c;border-r
   <label>Tempo <input id="tempo" type="number" min="40" max="160" step="1" value="72"> bpm</label>
   <label>Diapason <input id="diapason" type="number" min="415" max="466" step="1" value="442"> Hz</label>
 </div>
-<div class="demo" id="demo">
-  <label for="curseur">Hauteur de démonstration, du grave vers l’aigu</label>
-  <input id="curseur" type="range" min="-1" max="16" step="0.01" value="0">
-  <div class="barre" id="notes-demo"></div>
 </div>
 <p class="petit">Le son est analysé localement dans le navigateur, rien n’est envoyé ni enregistré. Aucun score : seulement la traversée, note après note. Sur iPhone, le micro demande une page HTTPS ouverte dans Safari ou Chrome.</p>
 </section>
