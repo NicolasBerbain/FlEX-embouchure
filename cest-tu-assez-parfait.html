@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C’est-tu assez parfait, ta hauteur de flûte ? Le défi, là là</title>
+<style>
+:root{--fond:#f7f1e5;--encre:#263238;--bois:#c99a5b;--bois2:#a97a3f;--orange:#e67e22;--vert:#2e7d32;--kaki:#4b5320;--rouge:#b3261e;--carte:#fffaf0}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font-family:Georgia,'Times New Roman',serif}
+main{max-width:980px;margin:0 auto;padding:18px 14px 34px}h1{font-size:clamp(28px,6vw,48px);font-weight:500;margin:8px 0 4px}.sous{font-style:italic;margin:0 0 16px}
+.carte{background:var(--carte);border:1px solid #d8c7a8;border-radius:18px;padding:14px;box-shadow:0 8px 28px rgba(60,45,20,.08)}
+canvas{display:block;width:100%;height:min(58vh,560px);min-height:380px;border-radius:14px;background:linear-gradient(#fdf8ec,#f1e4cb);touch-action:none}
+.barre{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:13px 0}button,select,input{font:inherit}button{border:1px solid #8a6d3b;background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer}button.principal{background:var(--encre);color:white;border-color:var(--encre)}button.actif{background:var(--vert);color:white}
+label{font-size:15px}select,input[type=number]{border:1px solid #b9a27c;border-radius:9px;padding:8px;background:white}input[type=number]{width:76px}
+.etat{display:flex;flex-wrap:wrap;gap:14px;align-items:center;min-height:42px}.note{font-size:30px;min-width:92px}.message{font-style:italic}.lumieres{display:flex;flex-direction:column;gap:4px}.lumiere{width:17px;height:17px;border-radius:50%;background:#ddd;border:1px solid #aaa}.lumiere.haut.on{background:var(--rouge)}.lumiere.juste.on{background:#35a852}.lumiere.bas.on{background:var(--kaki)}
+.points{display:flex;gap:7px;flex-wrap:wrap}.point{width:34px;height:34px;border-radius:50%;border:1px solid #a98d61;display:grid;place-items:center;background:white;font-size:13px}.point.ok{background:#dcefd9}.point.rate{background:#f3d7d2}.point.actuel{outline:3px solid var(--orange)}
+.demo{display:none;border-top:1px solid #e0d0ae;padding-top:12px}.demo.visible{display:block}.demo input[type=range]{width:100%}
+.petit{font-size:14px;line-height:1.45}.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}.grille div{border-top:1px solid #d8c7a8;padding-top:8px}
+@media(max-width:620px){canvas{height:54vh;min-height:360px}.note{font-size:25px;min-width:76px}button{padding:9px 13px}}
+</style>
+</head>
+<body><main>
+<h1>C’est-tu assez parfait,<br>ta hauteur de flûte ?<br>Le défi, là là</h1>
+<p class="sous">Le jeu de flûte où chaque note trouve son trou, tsé. En gamme ou dans un petit morceau rythmé, le mur peut même attendre que tu sois prêt.</p>
+<section class="carte" aria-label="Jeu de hauteur à la flûte">
+<canvas id="jeu" aria-label="Note bleue et murs portant les notes à jouer"></canvas>
+<div class="etat" aria-live="polite">
+  <div class="lumieres" aria-hidden="true"><span class="lumiere haut" id="lum-haut"></span><span class="lumiere juste" id="lum-juste"></span><span class="lumiere bas" id="lum-bas"></span></div>
+  <div class="note" id="note-lue">—</div>
+  <div><strong id="cible">Cible : Do4</strong><br><span class="message" id="message">Choisis le micro, ou essaie d’abord la démo sans flûte.</span></div>
+</div>
+<div class="points" id="points" aria-label="Progression de la gamme"></div>
+<div class="barre">
+  <button class="principal" id="micro">Activer le micro</button>
+  <button id="demo-bouton">Démo sans flûte</button>
+  <button id="recommencer">Recommencer la gamme</button>
+  <button id="entendre">Entendre la note cible</button>
+</div>
+<div class="barre">
+  <label>Contenu <select id="contenu"><option value="gamme">Gamme</option><option value="clair">Au clair de la lune, morceau entier</option><option value="jacques">Frère Jacques, morceau entier</option><option value="korobeiniki">Korobeiniki, mélodie traditionnelle russe</option></select></label>
+  <label>Gamme <select id="gamme"><option value="60">Do4 à Do5</option><option value="72">Do5 à Do6</option></select></label>
+  <label>Mode <select id="mode"><option value="traversee">Traversée, le mur attend</option><option value="defi">Défi, le mur passe</option><option value="rythme">Rythme, au tempo</option><option value="rythme-attente">Rythme, bloquer jusqu’à la note</option></select></label>
+  <label>Tolérance <select id="tolerance"><option value="50">Facile, ±50 cents</option><option value="35" selected>Normale, ±35 cents</option><option value="20">Précise, ±20 cents</option></select></label>
+  <label>Vitesse <select id="vitesse"><option value="0.65">Lente</option><option value="1" selected>Normale</option><option value="1.45">Rapide</option></select></label>
+  <label>Tempo <input id="tempo" type="number" min="40" max="160" step="1" value="72"> bpm</label>
+  <label>Diapason <input id="diapason" type="number" min="415" max="466" step="1" value="442"> Hz</label>
+</div>
+<div class="demo" id="demo">
+  <label for="curseur">Hauteur de démonstration, du grave vers l’aigu</label>
+  <input id="curseur" type="range" min="-1" max="16" step="0.01" value="0">
+  <div class="barre" id="notes-demo"></div>
+</div>
+<p class="petit">Le son est analysé localement dans le navigateur, rien n’est envoyé ni enregistré. Aucun score : seulement la traversée, note après note. Sur iPhone, le micro demande une page HTTPS ouverte dans Safari ou Chrome.</p>
+</section>
+<section class="grille petit">
+<div><strong>Traversée</strong><br>Le mur s’arrête devant la balle et attend que la note soit tenue juste un court instant.</div>
+<div><strong>Défi</strong><br>Le mur continue. Si la balle ne passe pas dans le trou, la note est marquée à retravailler.</div>
+<div><strong>À éprouver</strong><br>Réaction du micro, harmoniques, tenue dans le grave et l’aigu, distance du téléphone.</div>
+</section>
+<p class="sous">Mélodies traditionnelles. Le son est traité localement sur l’appareil, rien n’est envoyé ni enregistré. Aucun score.</p></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=$('jeu'),ctx=canvas.getContext('2d');
+const noms=['Do','Do♯','Ré','Ré♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const degres=[0,2,4,5,7,9,11,12];
+const syllabes=['Do','Ré','Mi','Fa','Sol','La','Ti','Do'];
+const phraseClair=dureeFinale=>[
+ {degre:7,label:'Sol',duree:1},{degre:7,label:'Sol',duree:1},{degre:7,label:'Sol',duree:1},{degre:9,label:'La',duree:1},
+ {degre:11,label:'Si',duree:2},{degre:9,label:'La',duree:2},
+ {degre:7,label:'Sol',duree:1},{degre:11,label:'Si',duree:1},{degre:9,label:'La',duree:1},{degre:9,label:'La',duree:1},
+ {degre:7,label:'Sol',duree:dureeFinale}
+];
+const morceauClair=[
+ ...phraseClair(3),{silence:true,label:'𝄽',duree:1},
+ ...phraseClair(3),{silence:true,label:'𝄽',duree:1},
+ {degre:9,label:'La',duree:1},{degre:9,label:'La',duree:1},{degre:9,label:'La',duree:1},{degre:9,label:'La',duree:1},
+ {degre:4,label:'Mi',duree:2},{degre:4,label:'Mi',duree:2},
+ {degre:9,label:'La',duree:1},{degre:7,label:'Sol',duree:1},{degre:6,label:'Fa♯',duree:1},{degre:4,label:'Mi',duree:1},
+ {degre:2,label:'Ré',duree:4},
+ ...phraseClair(4)
+];
+const motifJacques1=[{degre:7,label:'Sol',duree:1},{degre:9,label:'La',duree:1},{degre:11,label:'Si',duree:1},{degre:7,label:'Sol',duree:1}];
+const motifJacques2=[{degre:11,label:'Si',duree:1},{degre:12,label:'Do',duree:1},{degre:14,label:'Ré',duree:2}];
+const motifJacques3=[
+ {degre:14,label:'Ré',duree:0.5},{degre:16,label:'Mi',duree:0.5},{degre:14,label:'Ré',duree:0.5},{degre:12,label:'Do',duree:0.5},
+ {degre:11,label:'Si',duree:1},{degre:7,label:'Sol',duree:1}
+];
+const motifJacques4=[{degre:7,label:'Sol',duree:1},{degre:2,label:'Ré',duree:1},{degre:7,label:'Sol',duree:2}];
+const morceauJacques=[...motifJacques1,...motifJacques1,...motifJacques2,...motifJacques2,...motifJacques3,...motifJacques3,...motifJacques4,...motifJacques4];
+const repete=(degre,label,n,duree)=>Array.from({length:n},()=>({degre,label,duree}));
+const morceauKorobeiniki=[
+ {degre:11,label:'Si',duree:1},{degre:6,label:'Fa♯',duree:0.5},{degre:7,label:'Sol',duree:0.5},{degre:9,label:'La',duree:1},{degre:7,label:'Sol',duree:0.5},{degre:6,label:'Fa♯',duree:0.5},
+ {degre:4,label:'Mi',duree:1},{degre:4,label:'Mi',duree:0.5},{degre:7,label:'Sol',duree:0.5},{degre:11,label:'Si',duree:1},{degre:9,label:'La',duree:0.5},{degre:7,label:'Sol',duree:0.5},
+ {degre:6,label:'Fa♯',duree:1.5},{degre:7,label:'Sol',duree:0.5},{degre:9,label:'La',duree:1},{degre:11,label:'Si',duree:1},
+ {degre:7,label:'Sol',duree:1},{degre:4,label:'Mi',duree:1},{degre:4,label:'Mi',duree:1},{silence:true,label:'𝄽',duree:1},
+ {degre:9,label:'La',duree:1},{degre:12,label:'Do',duree:0.5},{degre:16,label:'Mi',duree:1},{degre:14,label:'Ré',duree:0.5},{degre:12,label:'Do',duree:1},
+ {degre:11,label:'Si',duree:1},{degre:7,label:'Sol',duree:0.5},{degre:11,label:'Si',duree:0.5},{degre:9,label:'La',duree:1},{degre:7,label:'Sol',duree:0.5},{degre:6,label:'Fa♯',duree:0.5},
+ {degre:6,label:'Fa♯',duree:1},{degre:6,label:'Fa♯',duree:0.5},{degre:7,label:'Sol',duree:0.5},{degre:9,label:'La',duree:1},{degre:11,label:'Si',duree:1},
+ {degre:7,label:'Sol',duree:1},{degre:4,label:'Mi',duree:1},{degre:4,label:'Mi',duree:2}
+];
+let sequence=[],debutRythme=null,tempsActuel=-4,dernierCompte=null;
+let base=60,index=0,etatNotes=Array(8).fill(''),murX=1.08,dernierTemps=performance.now(),tenue=0,fini=false;
+let midiLisse=null,midiBrut=null,centsCible=null,flux=null,contexteAudio=null,analyseur=null,rafMicro=0,dernierAnalyse=0,historique=[],demo=false,ignoreJusqua=0;
+function construireSequence(){
+  const source=$('contenu').value==='clair'?morceauClair:$('contenu').value==='jacques'?morceauJacques:$('contenu').value==='korobeiniki'?morceauKorobeiniki:degres.map((d,i)=>({degre:d,label:syllabes[i],duree:1}));
+  let debut=0;sequence=source.map(n=>{const e={...n,debut,tempsJuste:0,evalue:false};debut+=n.duree;return e});
+}
+function cibleMidi(){
+  const e=sequence[index];
+  if(e&&!e.silence)return base+e.degre;
+  const suivant=sequence.slice(index+1).find(n=>!n.silence);
+  return base+(suivant?suivant.degre:0);
+}
+function nomMidi(m){return noms[((m%12)+12)%12]+(Math.floor(m/12)-1)}
+function tolerance(){return Number($('tolerance').value)}
+function message(t){$('message').textContent=t}
+function construirePoints(){
+  const p=$('points');p.innerHTML='';
+  sequence.forEach((n,i)=>{const d=document.createElement('span');d.className='point'+(etatNotes[i]==='ok'?' ok':etatNotes[i]==='rate'?' rate':'')+(i===index&&!fini?' actuel':'');d.textContent=n.label;d.title=n.silence?'Respiration, '+n.duree+' temps':nomMidi(base+n.degre)+', '+n.duree+' temps';p.appendChild(d)});
+  $('cible').textContent=fini?($('contenu').value==='clair'?'Morceau terminé':'Gamme traversée'):'Cible : '+nomMidi(cibleMidi());
+}
+function recommencer(){
+  base=Number($('gamme').value);construireSequence();index=0;etatNotes=Array(sequence.length).fill('');murX=1.08;tenue=0;fini=false;
+  debutRythme=null;tempsActuel=-4;dernierCompte=null;construireBoutonsDemo();construirePoints();
+  if($('mode').value.startsWith('rythme')&&(demo||flux)){debutRythme=performance.now();message('Décompte : quatre temps, puis la première note.')}
+  else message(demo||flux?'À toi : vise '+nomMidi(cibleMidi())+'.':'Choisis le micro, ou essaie d’abord la démo sans flûte.');
+}
+function suivant(reussi){
+  etatNotes[index]=reussi?'ok':'rate';index++;murX=1.08;tenue=0;
+  if(index>=sequence.length){fini=true;message('Traversée terminée. Recommence, ou change de contenu, de tolérance, de vitesse.')}
+  else message(reussi?'Passé. Vise maintenant '+nomMidi(cibleMidi())+'.':'Manqué. Vise maintenant '+nomMidi(cibleMidi())+', sans te crisper.');
+  construirePoints();
+}
+function tailleCanvas(){
+  const r=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  return{w:r.width,h:r.height,dpr};
+}
+function yPourMidi(m,h){const haut=54,bas=h-54;const rel=Math.max(-1,Math.min(16,m-base));return bas-(rel+1)/18*(bas-haut)}
+function dessiner(){
+  const{w,h,dpr}=tailleCanvas();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#fdf8ec';ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='rgba(120,95,55,.18)';ctx.lineWidth=1;ctx.fillStyle='rgba(70,55,35,.55)';ctx.font='12px Georgia';
+  for(let d=0;d<=16;d++){const y=yPourMidi(base+d,h);ctx.beginPath();ctx.moveTo(44,y);ctx.lineTo(w-18,y);ctx.stroke();if([0,2,4,5,7,9,11,12,14,16].includes(d))ctx.fillText(nomMidi(base+d),6,y+4)}
+  const balleX=w*0.24,balleY=midiLisse===null?yPourMidi(base,h):yPourMidi(midiLisse,h);
+  ctx.strokeStyle='rgba(90,75,50,.45)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(30,h-28);ctx.lineTo(w-24,h-28);ctx.stroke();
+  const dessinerMur=(x,evenement,actuel)=>{
+    const largeur=Math.max(46,Math.min(150,w*(0.07+evenement.duree*0.025))),trouY=yPourMidi(base+evenement.degre,h);
+    const ecart=yPourMidi(base,h)-yPourMidi(base+1,h),rayon=Math.max(19,Math.abs(ecart)*tolerance()/100);
+    ctx.globalAlpha=evenement.evalue?0.45:1;
+    ctx.fillStyle=evenement.evalue?(etatNotes[sequence.indexOf(evenement)]==='ok'?'#9dbb8f':'#c99a8f'):'#c99a5b';
+    ctx.fillRect(x-largeur/2,34,largeur,Math.max(0,trouY-rayon-34));ctx.fillRect(x-largeur/2,trouY+rayon,largeur,Math.max(0,h-34-(trouY+rayon)));
+    ctx.strokeStyle=actuel?'#263238':'#8a6232';ctx.lineWidth=actuel?3:2;ctx.strokeRect(x-largeur/2,34,largeur,h-68);
+    ctx.strokeStyle='rgba(120,80,35,.35)';ctx.lineWidth=1;for(let yy=58;yy<h-40;yy+=34){ctx.beginPath();ctx.moveTo(x-largeur/2,yy);ctx.lineTo(x+largeur/2,yy);ctx.stroke()}
+    ctx.fillStyle='#fff8e8';ctx.beginPath();ctx.ellipse(x,trouY,largeur*0.34,rayon,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#7c5a2d';ctx.stroke();
+    ctx.fillStyle='#263238';ctx.font='700 '+Math.max(18,w*0.03)+'px Georgia';ctx.textAlign='center';ctx.fillText(evenement.label,x,Math.max(66,trouY-rayon-14));
+    ctx.font='13px Georgia';ctx.fillText(evenement.duree+' temps',x,h-42);ctx.textAlign='left';ctx.globalAlpha=1;
+  };
+  if(!fini&&$('mode').value.startsWith('rythme')){
+    const pxParTemps=w*0.16;
+    ctx.strokeStyle='rgba(90,75,50,.22)';ctx.lineWidth=1;
+    for(let t=Math.floor(tempsActuel)-1;t<tempsActuel+8;t++){const x=balleX+(t-tempsActuel)*pxParTemps;if(x>0&&x<w){ctx.beginPath();ctx.moveTo(x,34);ctx.lineTo(x,h-34);ctx.stroke()}}
+    sequence.forEach((e,i)=>{const x=balleX+(e.debut-tempsActuel)*pxParTemps;if(x<=-90||x>=w+90)return;
+      if(e.silence){ctx.fillStyle='rgba(70,55,35,.65)';ctx.font='italic 15px Georgia';ctx.textAlign='center';ctx.fillText('respiration',x,h/2);ctx.textAlign='left'}
+      else dessinerMur(x,e,i===index)});
+    if(tempsActuel<0){ctx.fillStyle='#263238';ctx.font='500 72px Georgia';ctx.textAlign='center';ctx.fillText(String(Math.ceil(-tempsActuel)),w/2,h/2);ctx.textAlign='left'}
+  }else if(!fini){
+    dessinerMur(murX*w,sequence[index],true);
+  }else{
+    ctx.fillStyle='#263238';ctx.font='500 34px Georgia';ctx.textAlign='center';ctx.fillText($('contenu').value==='clair'?'Morceau terminé':'Gamme traversée',w/2,h/2);ctx.textAlign='left';
+  }
+  const grad=ctx.createRadialGradient(balleX-7,balleY-8,3,balleX,balleY,24);grad.addColorStop(0,'#dff2ff');grad.addColorStop(1,'#1769aa');
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(balleX,balleY,21,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#0d3f66';ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(balleX-7,balleY-8,5,0,Math.PI*2);ctx.fill();
+}
+function boucle(maintenant){
+  const dt=Math.min(0.05,(maintenant-dernierTemps)/1000);dernierTemps=maintenant;
+  if((flux||demo)&&!fini&&$('mode').value.startsWith('rythme')){
+    if(debutRythme===null)debutRythme=maintenant;
+    const msParTemps=60000/Math.max(40,Math.min(160,Number($('tempo').value)||72));
+    tempsActuel=(maintenant-debutRythme)/msParTemps-4;
+    if(tempsActuel<0){const compte=Math.ceil(-tempsActuel);if(compte!==dernierCompte){dernierCompte=compte;message('Décompte : '+compte+'…')}}
+    const juste=centsCible!==null&&Math.abs(centsCible)<=tolerance();
+    const evenementActuel=sequence[index];
+    if($('mode').value==='rythme-attente'&&evenementActuel&&!evenementActuel.silence&&tempsActuel>=evenementActuel.debut){
+      // Le défilement se fige sur le mur tant que la note n’est pas tenue juste.
+      debutRythme+=dt*1000;tempsActuel=evenementActuel.debut;
+      const seuil=Math.max(0.18,evenementActuel.duree*0.4,0.25/(msParTemps/1000));
+      if(juste){
+        evenementActuel.tempsJuste+=dt/(msParTemps/1000);
+        message('Tiens '+nomMidi(cibleMidi())+' encore un instant, le défilement attend…');
+        if(evenementActuel.tempsJuste>=seuil){
+          evenementActuel.evalue=true;etatNotes[index]='ok';
+          const prochain=sequence.findIndex(e=>!e.evalue);
+          // Reprend juste après la note passée, sans rattraper le temps d’attente.
+          debutRythme=maintenant-(evenementActuel.debut+evenementActuel.duree+4)*msParTemps;
+          tempsActuel=evenementActuel.debut+evenementActuel.duree;
+          if(prochain===-1){fini=true;message('Morceau terminé, note après note.')}
+          else{index=prochain;message('Passé. Vise maintenant '+nomMidi(cibleMidi())+'.')}
+          construirePoints();
+        }
+      }else{
+        evenementActuel.tempsJuste=0;
+        message('Défilement bloqué : cherche '+nomMidi(cibleMidi())+', puis tiens-la pour passer.');
+      }
+    }else{
+    let changement=false;
+    sequence.forEach((e,i)=>{
+      if(e.evalue)return;
+      if(tempsActuel>=e.debut&&tempsActuel<e.debut+e.duree&&juste&&i===index)e.tempsJuste+=dt/(msParTemps/1000);
+      if(tempsActuel>=e.debut+e.duree){
+        e.evalue=true;etatNotes[i]=e.silence?'ok':(e.tempsJuste>=Math.max(0.18,e.duree*0.4)?'ok':'rate');changement=true;
+      }
+    });
+    const prochain=sequence.findIndex(e=>!e.evalue);
+    if(prochain===-1){fini=true;index=sequence.length-1;message('Morceau terminé. Les notes vertes sont traversées, les roses sont à retravailler.');construirePoints()}
+    else if(prochain!==index||changement){index=prochain;construirePoints();if(tempsActuel>=0)message(sequence[index].silence?'Respiration. Prépare '+nomMidi(cibleMidi())+'.':'Vise '+nomMidi(cibleMidi())+', '+sequence[index].duree+' temps.')}
+    }
+  }else if((flux||demo)&&!fini){
+    const balleX=0.24,vitesse=0.085*Number($('vitesse').value);
+    const juste=centsCible!==null&&Math.abs(centsCible)<=tolerance();
+    if($('mode').value==='traversee'&&murX<=balleX+0.015){
+      murX=balleX+0.015;
+      if(juste){tenue+=dt;message('Tiens '+nomMidi(cibleMidi())+' encore un instant…');if(tenue>=0.35)suivant(true)}
+      else{tenue=0;message('Le mur attend. Cherche '+nomMidi(cibleMidi())+' à l’oreille, puis tiens-la.')}
+    }else{
+      murX-=vitesse*dt;
+      if($('mode').value==='defi'&&murX<=balleX)suivant(juste);
+    }
+  }
+  dessiner();requestAnimationFrame(boucle);
+}
+function majLecture(midi){
+  midiBrut=midi;
+  if(midi===null){midiLisse=null;centsCible=null;$('note-lue').textContent='—';['haut','juste','bas'].forEach(x=>$('lum-'+x).classList.remove('on'));return}
+  midiLisse=midiLisse===null?midi:midiLisse*0.62+midi*0.38;
+  const arrondi=Math.round(midi),cents=Math.round((midi-arrondi)*100);
+  $('note-lue').textContent=nomMidi(arrondi)+(cents?' '+(cents>0?'+':'')+cents+'¢':'');
+  centsCible=fini?null:(midi-cibleMidi())*100;
+  const etat=centsCible===null?null:centsCible>tolerance()?'haut':centsCible<-tolerance()?'bas':'juste';
+  ['haut','juste','bas'].forEach(x=>$('lum-'+x).classList.toggle('on',x===etat));
+}
+function estimerHauteur(x,sr){
+  const n=x.length;let somme=0;for(let i=0;i<n;i++)somme+=x[i]*x[i];
+  if(Math.sqrt(somme/n)<0.008)return null;
+  const lagMin=Math.max(2,Math.floor(sr/1700)),lagMax=Math.min(n-2,Math.ceil(sr/180));
+  const diff=new Float32Array(lagMax+1),cmndf=new Float32Array(lagMax+1);cmndf[0]=1;
+  for(let lag=1;lag<=lagMax;lag++){let s=0;for(let i=0;i<n-lag;i++){const d=x[i]-x[i+lag];s+=d*d}diff[lag]=s}
+  let cumul=0;for(let lag=1;lag<=lagMax;lag++){cumul+=diff[lag];cmndf[lag]=cumul>0?diff[lag]*lag/cumul:1}
+  let choisi=-1;
+  for(let lag=lagMin;lag<=lagMax;lag++)if(cmndf[lag]<0.15){while(lag+1<=lagMax&&cmndf[lag+1]<cmndf[lag])lag++;choisi=lag;break}
+  if(choisi<0){let meilleur=1;for(let lag=lagMin;lag<=lagMax;lag++)if(cmndf[lag]<meilleur){meilleur=cmndf[lag];choisi=lag}if(meilleur>0.35)return null}
+  let fin=choisi;
+  if(choisi>1&&choisi<lagMax){const a=cmndf[choisi-1],b=cmndf[choisi],c=cmndf[choisi+1],den=a-2*b+c;if(den!==0)fin=choisi+0.5*(a-c)/den}
+  return sr/fin;
+}
+async function basculerMicro(){
+  if(flux){arreterMicro();return}
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){message('Micro indisponible ici. Ouvre cette page en HTTPS dans Safari ou Chrome.');return}
+  try{
+    flux=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    contexteAudio=contexteAudio||new(window.AudioContext||window.webkitAudioContext)();
+    if(contexteAudio.state==='suspended')await contexteAudio.resume();
+    const source=contexteAudio.createMediaStreamSource(flux);analyseur=contexteAudio.createAnalyser();analyseur.fftSize=4096;source.connect(analyseur);
+    demo=false;$('demo').classList.remove('visible');$('demo-bouton').classList.remove('actif');
+    $('micro').textContent='Couper le micro';$('micro').classList.add('actif');if($('mode').value.startsWith('rythme'))recommencer();else message('Micro actif. Joue '+nomMidi(cibleMidi())+', téléphone à environ un mètre.');
+    const tampon=new Float32Array(analyseur.fftSize);
+    const analyser=maintenant=>{
+      if(!flux)return;rafMicro=requestAnimationFrame(analyser);
+      if(maintenant-dernierAnalyse<70)return;dernierAnalyse=maintenant;
+      if(maintenant<ignoreJusqua){majLecture(null);return}
+      analyseur.getFloatTimeDomainData(tampon);
+      const f=estimerHauteur(tampon,contexteAudio.sampleRate);
+      if(f){historique.push(f);if(historique.length>5)historique.shift();const triees=[...historique].sort((a,b)=>a-b);const med=triees[Math.floor(triees.length/2)];majLecture(69+12*Math.log2(med/Number($('diapason').value)))}
+      else{historique=[];majLecture(null)}
+    };
+    rafMicro=requestAnimationFrame(analyser);
+  }catch(e){flux=null;message('Micro refusé ou indisponible. Vérifie l’autorisation du navigateur.')}
+}
+function arreterMicro(){
+  if(flux)flux.getTracks().forEach(t=>t.stop());flux=null;cancelAnimationFrame(rafMicro);historique=[];majLecture(null);
+  $('micro').textContent='Activer le micro';$('micro').classList.remove('actif');message('Micro coupé.');
+}
+function basculerDemo(){
+  demo=!demo;$('demo').classList.toggle('visible',demo);$('demo-bouton').classList.toggle('actif',demo);
+  if(demo){if(flux)arreterMicro();majLecture(base+Number($('curseur').value));if($('mode').value.startsWith('rythme'))recommencer();else message('Démo : déplace le curseur ou touche une note pour guider la balle.')}
+  else{majLecture(null);message('Démo arrêtée.')}
+}
+function entendre(){
+  contexteAudio=contexteAudio||new(window.AudioContext||window.webkitAudioContext)();
+  if(contexteAudio.state==='suspended')contexteAudio.resume();
+  const f=Number($('diapason').value)*Math.pow(2,(cibleMidi()-69)/12);
+  const osc=contexteAudio.createOscillator(),gain=contexteAudio.createGain();osc.type='sine';osc.frequency.value=f;
+  gain.gain.setValueAtTime(0.0001,contexteAudio.currentTime);gain.gain.exponentialRampToValueAtTime(0.16,contexteAudio.currentTime+0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001,contexteAudio.currentTime+1.25);osc.connect(gain).connect(contexteAudio.destination);
+  ignoreJusqua=performance.now()+1450;osc.start();osc.stop(contexteAudio.currentTime+1.3);message('Repère sonore : '+nomMidi(cibleMidi())+'.');
+}
+function construireBoutonsDemo(){
+  const zone=$('notes-demo');zone.innerHTML='';const vus=new Map();
+  sequence.forEach(n=>{if(!n.silence&&!vus.has(n.degre))vus.set(n.degre,n.label)});
+  [...vus.entries()].sort((a,b)=>a[0]-b[0]).forEach(([d,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{$('curseur').value=d;majLecture(base+d)};zone.appendChild(b)});
+}
+$('curseur').addEventListener('input',e=>{if(demo)majLecture(base+Number(e.target.value))});
+$('micro').onclick=basculerMicro;$('demo-bouton').onclick=basculerDemo;$('recommencer').onclick=recommencer;$('entendre').onclick=entendre;
+$('contenu').addEventListener('change',()=>{if($('contenu').value!=='gamme'){$('mode').value='rythme-attente';$('tempo').value=$('contenu').value==='jacques'?84:$('contenu').value==='korobeiniki'?144:72}recommencer()});
+['gamme','mode','tolerance','vitesse','tempo'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='gamme'||id==='mode'||id==='tempo')recommencer();else construirePoints()}));
+window.addEventListener('pagehide',()=>{if(flux)flux.getTracks().forEach(t=>t.stop())});
+recommencer();requestAnimationFrame(boucle);
+</script>
+</body></html>
