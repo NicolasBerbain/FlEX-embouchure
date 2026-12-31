@@ -325,9 +325,10 @@ body:has(#lang-toggle) main.english:after{content:"Flute embouchure explorer"}
 #welcome-intro,#welcome-message{font-size:14px;line-height:1.65;margin:0 0 13px;color:#35434b}
 #welcome-message{margin-bottom:0}
 .welcome-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
-.welcome-actions button{min-height:42px;border-radius:8px;padding:9px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.welcome-actions button,.welcome-actions a{min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;border-radius:8px;padding:9px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 #welcome-start{background:#173f55;color:#fff;border:1px solid #173f55;flex:1}
 #welcome-help{background:#fff;color:#173f55;border:1px solid #aebbc1}
+#welcome-article{background:#987746;color:#fff;border:1px solid #987746;flex-basis:100%}
 @media(max-width:520px){#welcome{padding:8px}#welcome-card{padding:21px 17px 17px;max-height:95vh;max-height:95dvh}.welcome-actions{flex-direction:column}#welcome-start,#welcome-help{width:100%}}
 
 /* Corrections téléphone */
@@ -400,6 +401,7 @@ body:has(#lang-toggle) main.english:after{content:"Flute embouchure explorer"}
     <div class="welcome-actions">
       <button type="button" id="welcome-start">Commencer l’exploration</button>
       <button type="button" id="welcome-help">Lire le guide rapide</button>
+      <a id="welcome-article" href="parler-la-flute.pdf" target="_blank" rel="noopener noreferrer">« Parler la flûte » — l’article pour les testeurs (PDF)</a>
     </div>
   </div>
 </div>
@@ -1475,18 +1477,18 @@ const WELCOME_COPY={
   title:'Explorer l’embouchure de la flûte',
   intro:'Embouchure Lab permet d’explorer différentes combinaisons de l’embouchure et leur influence sur le son. L’outil permet de créer des fiches PDF de repères d’embouchure : à partir du modèle par défaut, fondé sur l’étude des ouvrages cités dans l’aide, ou en personnalisant les repères avec vos propres réglages.',
   message:'La richesse du jeu repose ensuite sur la souplesse et la flexibilité : savoir passer naturellement d’une combinaison à une autre, selon le registre et l’expression recherchée, pour développer un jeu libre, riche et vivant.',
-  start:'Commencer l’exploration',help:'Lire le guide rapide'
+  start:'Commencer l’exploration',help:'Lire le guide rapide',article:'« Parler la flûte » — l’article pour les testeurs (PDF)'
  },
  en:{
   title:'Explore flute embouchure',
   intro:'Embouchure Lab lets you explore different flute embouchure combinations and their influence on the sound. You can create PDF worksheets showing embouchure reference points: using the default model, based on the books listed in the Help section, or by personalising the reference points with your own settings.',
   message:'Musical richness then comes from flexibility and adaptability: learning to move naturally from one combination to another, according to the register and the desired expression, in order to develop free, rich and lively playing.',
-  start:'Start exploring',help:'Read the quick guide'
+  start:'Start exploring',help:'Read the quick guide',article:'“Parler la flûte” — the article for testers (PDF, in French)'
  }
 };
 function updateWelcomeLanguage(lang){
  const c=WELCOME_COPY[lang]||WELCOME_COPY.fr;
- for(const key of ['title','intro','message','start','help']){const el=$('welcome-'+key);if(el)el.textContent=c[key];}
+ for(const key of ['title','intro','message','start','help','article']){const el=$('welcome-'+key);if(el)el.textContent=c[key];}
  document.querySelectorAll('#welcome-lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
 }
 function closeWelcome(){ $('welcome').hidden=true; }
